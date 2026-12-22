@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../auth/session.dart';
 import '../theme/tokens.dart';
 import 'barre_laterale.dart';
 import 'section.dart';
@@ -11,7 +13,7 @@ import 'section.dart';
 /// * Téléphone : barre du bas, le reste sous « Plus ».
 /// * Tablette : barre latérale réduite aux icônes.
 /// * Bureau : barre latérale avec les libellés.
-class Coquille extends StatelessWidget {
+class Coquille extends ConsumerWidget {
   const Coquille({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
@@ -23,20 +25,27 @@ class Coquille extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final session = ref.watch(sessionProvider);
+    final sections = Section.values.where((s) => s.ouverteA(session)).toList();
     final largeur = MediaQuery.sizeOf(context).width;
     final active = Section.values[shell.currentIndex];
 
     if (largeur < Largeur.moyen) {
       return Scaffold(
         body: shell,
-        bottomNavigationBar: _BarreDuBas(active: active, onOuvrir: _ouvrir),
+        bottomNavigationBar: _BarreDuBas(
+          sections: sections,
+          active: active,
+          onOuvrir: _ouvrir,
+        ),
       );
     }
     return Scaffold(
       body: Row(
         children: [
           BarreLaterale(
+            sections: sections,
             active: active,
             etendue: largeur >= Largeur.bureau,
             onOuvrir: _ouvrir,
@@ -49,13 +58,18 @@ class Coquille extends StatelessWidget {
 }
 
 class _BarreDuBas extends StatelessWidget {
-  const _BarreDuBas({required this.active, required this.onOuvrir});
+  const _BarreDuBas({
+    required this.sections,
+    required this.active,
+    required this.onOuvrir,
+  });
 
+  final List<Section> sections;
   final Section active;
   final ValueChanged<Section> onOuvrir;
 
-  static final _enBas = Section.values.where((s) => s.enBas).toList();
-  static final _sousPlus = Section.values.where((s) => !s.enBas).toList();
+  List<Section> get _enBas => sections.where((s) => s.enBas).toList();
+  Iterable<Section> get _sousPlus => sections.where((s) => !s.enBas);
 
   Future<void> _plus(BuildContext context) async {
     final choisie = await showModalBottomSheet<Section>(

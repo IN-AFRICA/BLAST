@@ -19,10 +19,10 @@ void main() {
     for (final (section, contenu) in [
       ('Contacts', 'Rechercher un contact'),
       ('Segments', 'Entreprises minières du Katanga'),
-      ('Campagnes', 'Aucune campagne'),
+      ('Campagnes', 'Formation pour les mines'),
       ('Modèles', 'Nouvelles du mois'),
-      ('Statistiques', 'Aucune statistique'),
-      ('Administration', 'Aucun utilisateur'),
+      ('Statistiques', 'Taux de clic par campagne'),
+      ('Administration', 'gestion@blast.example'),
       ('Paramètres', 'Langue de l’appareil'),
     ]) {
       await tester.tap(
@@ -59,7 +59,7 @@ void main() {
 
     await tester.tap(find.text('Campagnes'));
     await tester.pumpAndSettle();
-    expect(find.text('Aucune campagne'), findsOneWidget);
+    expect(find.text('Formation pour les mines'), findsOneWidget);
 
     await tester.tap(find.text('Plus'));
     await tester.pumpAndSettle();

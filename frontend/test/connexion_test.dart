@@ -54,12 +54,65 @@ void main() {
     await lancer(tester, enregistre: _fr);
     await tester.tap(find.byTooltip('Paramètres'));
     await tester.pumpAndSettle();
-    expect(find.text('Connecté avec test@example.com'), findsOneWidget);
+    expect(find.text('test@example.com, Administrateur'), findsOneWidget);
+    await tester.ensureVisible(find.text('Se déconnecter'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Se déconnecter'));
     await tester.pumpAndSettle();
     expect(find.byType(ConnexionPage), findsOneWidget);
 
     await _remplir(tester, 'autre@example.com', 'mot-de-passe');
     expect(find.text('Accueil'), findsOneWidget);
+  });
+
+  testWidgets('Avec la double authentification, un code est demandé', (
+    tester,
+  ) async {
+    await lancer(tester, enregistre: _fr, connecte: false);
+    await _remplir(tester, 'admin@blast.example', 'mot-de-passe');
+    expect(find.text('Code de vérification'), findsOneWidget);
+
+    Future<void> code(String valeur) async {
+      await tester.enterText(find.byType(TextFormField), valeur);
+      await tester.tap(find.text('Se connecter'));
+      await tester.pumpAndSettle();
+    }
+
+    await code('123');
+    expect(find.text('Entrez les 6 chiffres du code.'), findsOneWidget);
+    await code('000000');
+    expect(find.text('Ce code n’est pas valide.'), findsOneWidget);
+    await code('123456');
+    expect(find.byType(ConnexionPage), findsNothing);
+  });
+
+  testWidgets('Cinq échecs bloquent même le bon mot de passe', (tester) async {
+    await lancer(tester, enregistre: _fr, connecte: false);
+    for (var i = 0; i < 5; i++) {
+      await _remplir(tester, 'test@example.com', 'court');
+    }
+    await _remplir(tester, 'test@example.com', 'mot-de-passe');
+    expect(find.textContaining('Trop d’essais'), findsOneWidget);
+  });
+
+  testWidgets('La double authentification s’active avec un code juste', (
+    tester,
+  ) async {
+    await lancer(tester, enregistre: _fr, ecran: const Size(1280, 900));
+    await tester.tap(find.text('Paramètres'));
+    await attendre(tester);
+    await tester.tap(find.text('Double authentification'));
+    await attendre(tester);
+    await tester.enterText(find.byType(TextField), '000000');
+    await tester.tap(find.text('Activer'));
+    await attendre(tester);
+    expect(find.text('Ce code n’est pas valide.'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '123456');
+    await tester.tap(find.text('Activer'));
+    await attendre(tester);
+    expect(
+      find.text('Un code est demandé à chaque connexion.'),
+      findsOneWidget,
+    );
   });
 }

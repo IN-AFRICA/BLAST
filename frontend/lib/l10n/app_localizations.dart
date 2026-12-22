@@ -272,18 +272,6 @@ abstract class AppLocalizations {
   /// **'Les envois, clics, rebonds et désabonnements s’afficheront ici après la première campagne.'**
   String get statistiquesVideMessage;
 
-  /// No description provided for @administrationVideTitre.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucun utilisateur'**
-  String get administrationVideTitre;
-
-  /// No description provided for @administrationVideMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les utilisateurs, leurs rôles et le journal d’audit s’afficheront ici.'**
-  String get administrationVideMessage;
-
   /// No description provided for @connexionTitre.
   ///
   /// In fr, this message translates to:
@@ -361,12 +349,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Compte'**
   String get compte;
-
-  /// No description provided for @compteConnecte.
-  ///
-  /// In fr, this message translates to:
-  /// **'Connecté avec {email}'**
-  String compteConnecte(String email);
 
   /// No description provided for @seDeconnecter.
   ///
@@ -947,7 +929,7 @@ abstract class AppLocalizations {
   /// No description provided for @importAvecConsentement.
   ///
   /// In fr, this message translates to:
-  /// **'La preuve du consentement est enregistrée sur chaque fiche.'**
+  /// **'La preuve est enregistrée sur chaque fiche.'**
   String get importAvecConsentement;
 
   /// No description provided for @importSansConsentement.
@@ -1496,11 +1478,11 @@ abstract class AppLocalizations {
   /// **'L’émetteur et le lien de désabonnement sont ajoutés à chaque message.'**
   String get piedMessageAide;
 
-  /// No description provided for @modeleInvalide.
+  /// No description provided for @champsACorriger.
   ///
   /// In fr, this message translates to:
   /// **'Corrigez les champs signalés.'**
-  String get modeleInvalide;
+  String get champsACorriger;
 
   /// No description provided for @modificationsNonEnregistrees.
   ///
@@ -1543,6 +1525,1260 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Les campagnes déjà envoyées ne changent pas.'**
   String get supprimerModeleMessage;
+
+  /// No description provided for @compteConnecteRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'{email}, {role}'**
+  String compteConnecteRole(String email, String role);
+
+  /// No description provided for @roleAdministrateur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Administrateur'**
+  String get roleAdministrateur;
+
+  /// No description provided for @roleGestionnaire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gestionnaire'**
+  String get roleGestionnaire;
+
+  /// No description provided for @roleAnalyste.
+  ///
+  /// In fr, this message translates to:
+  /// **'Analyste'**
+  String get roleAnalyste;
+
+  /// No description provided for @codeTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de vérification'**
+  String get codeTitre;
+
+  /// No description provided for @codeAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez votre application d’authentification et entrez le code à 6 chiffres.'**
+  String get codeAide;
+
+  /// No description provided for @code.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code'**
+  String get code;
+
+  /// No description provided for @codeSixChiffres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez les 6 chiffres du code.'**
+  String get codeSixChiffres;
+
+  /// No description provided for @codeRefuse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce code n’est pas valide.'**
+  String get codeRefuse;
+
+  /// No description provided for @tropDEssais.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop d’essais. Attendez quelques minutes avant de réessayer.'**
+  String get tropDEssais;
+
+  /// No description provided for @doubleAuth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double authentification'**
+  String get doubleAuth;
+
+  /// No description provided for @doubleAuthActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un code est demandé à chaque connexion.'**
+  String get doubleAuthActive;
+
+  /// No description provided for @doubleAuthInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Protège votre compte même si votre mot de passe est volé.'**
+  String get doubleAuthInactive;
+
+  /// No description provided for @doubleAuthCle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez cette clé dans votre application d’authentification, puis entrez le code affiché.'**
+  String get doubleAuthCle;
+
+  /// No description provided for @activer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer'**
+  String get activer;
+
+  /// No description provided for @desactiver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver'**
+  String get desactiver;
+
+  /// No description provided for @copier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier'**
+  String get copier;
+
+  /// No description provided for @copie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copié.'**
+  String get copie;
+
+  /// No description provided for @desactiverDoubleAuthTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver la double authentification ?'**
+  String get desactiverDoubleAuthTitre;
+
+  /// No description provided for @desactiverDoubleAuthMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre mot de passe suffira pour vous connecter.'**
+  String get desactiverDoubleAuthMessage;
+
+  /// No description provided for @consentementException.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exception'**
+  String get consentementException;
+
+  /// No description provided for @exceptionClient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exception : client existant'**
+  String get exceptionClient;
+
+  /// No description provided for @exceptionClientDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse reçue lors d’une vente ou d’une prestation, pour des offres analogues.'**
+  String get exceptionClientDetail;
+
+  /// No description provided for @exceptionImpersonnelle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exception : adresse d’entreprise impersonnelle'**
+  String get exceptionImpersonnelle;
+
+  /// No description provided for @exceptionImpersonnelleDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse générale, comme contact@, sans nom de personne.'**
+  String get exceptionImpersonnelleDetail;
+
+  /// No description provided for @justification.
+  ///
+  /// In fr, this message translates to:
+  /// **'Justification'**
+  String get justification;
+
+  /// No description provided for @justificationAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par exemple : le numéro de la facture ou l’origine de l’adresse.'**
+  String get justificationAide;
+
+  /// No description provided for @motif.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif'**
+  String get motif;
+
+  /// No description provided for @enregistrerDesabonnement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer un désabonnement'**
+  String get enregistrerDesabonnement;
+
+  /// No description provided for @desabonner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désabonner'**
+  String get desabonner;
+
+  /// No description provided for @desabonnerTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désabonner ce contact ?'**
+  String get desabonnerTitre;
+
+  /// No description provided for @desabonnerMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'À utiliser quand la personne le demande par téléphone ou par courrier. Elle ne recevra plus aucune campagne, et vous ne pourrez pas annuler.'**
+  String get desabonnerMessage;
+
+  /// No description provided for @desabonnementEnregistre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désabonnement enregistré.'**
+  String get desabonnementEnregistre;
+
+  /// No description provided for @adressesBloquees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresses bloquées'**
+  String get adressesBloquees;
+
+  /// No description provided for @adressesBloqueesAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces adresses ne recevront plus aucune campagne, même si le contact est ajouté de nouveau.'**
+  String get adressesBloqueesAide;
+
+  /// No description provided for @aucuneAdresseBloquee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune adresse bloquée'**
+  String get aucuneAdresseBloquee;
+
+  /// No description provided for @bloquer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer'**
+  String get bloquer;
+
+  /// No description provided for @bloquerAdresseTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer une adresse'**
+  String get bloquerAdresseTitre;
+
+  /// No description provided for @bloquerAdresseMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle ne recevra plus aucune campagne. Vous ne pourrez pas annuler.'**
+  String get bloquerAdresseMessage;
+
+  /// No description provided for @adresseBloquee.
+  ///
+  /// In fr, this message translates to:
+  /// **'{email} est bloquée.'**
+  String adresseBloquee(String email);
+
+  /// No description provided for @autresActions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres actions'**
+  String get autresActions;
+
+  /// No description provided for @exporterTout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter tous les contacts'**
+  String get exporterTout;
+
+  /// No description provided for @exporterResultats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter ces résultats'**
+  String get exporterResultats;
+
+  /// No description provided for @contactsExportes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contacts exportés.'**
+  String get contactsExportes;
+
+  /// No description provided for @dateEtHeure.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} à {heure}'**
+  String dateEtHeure(String date, String heure);
+
+  /// No description provided for @campagne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne'**
+  String get campagne;
+
+  /// No description provided for @creerCampagne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une campagne'**
+  String get creerCampagne;
+
+  /// No description provided for @nouvelleCampagne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle campagne'**
+  String get nouvelleCampagne;
+
+  /// No description provided for @modifierCampagne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la campagne'**
+  String get modifierCampagne;
+
+  /// No description provided for @nomCampagne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la campagne'**
+  String get nomCampagne;
+
+  /// No description provided for @nomCampagneAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour vous seulement : les destinataires ne le voient pas.'**
+  String get nomCampagneAide;
+
+  /// No description provided for @modele.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle'**
+  String get modele;
+
+  /// No description provided for @destinataires.
+  ///
+  /// In fr, this message translates to:
+  /// **'Destinataires'**
+  String get destinataires;
+
+  /// No description provided for @destinatairesAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les contacts joignables recevront le message.'**
+  String get destinatairesAide;
+
+  /// No description provided for @tousLesContacts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les contacts'**
+  String get tousLesContacts;
+
+  /// No description provided for @segmentSupprimeChoisi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Segment supprimé'**
+  String get segmentSupprimeChoisi;
+
+  /// No description provided for @modeleSupprimeChoisi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle supprimé'**
+  String get modeleSupprimeChoisi;
+
+  /// No description provided for @rythmeEnvoi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rythme d’envoi'**
+  String get rythmeEnvoi;
+
+  /// No description provided for @rythmeEnvoiAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un envoi progressif protège la réputation de votre domaine.'**
+  String get rythmeEnvoiAide;
+
+  /// No description provided for @parLot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages par lot'**
+  String get parLot;
+
+  /// No description provided for @pauseMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause entre deux lots (minutes)'**
+  String get pauseMinutes;
+
+  /// No description provided for @rythme.
+  ///
+  /// In fr, this message translates to:
+  /// **'{messages} messages, puis {minutes} min de pause'**
+  String rythme(String messages, String minutes);
+
+  /// No description provided for @nombreEntre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez un nombre entre {min} et {max}.'**
+  String nombreEntre(String min, String max);
+
+  /// No description provided for @campagneEnregistrerAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien ne part avant le lancement.'**
+  String get campagneEnregistrerAide;
+
+  /// No description provided for @campagneEnregistree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne enregistrée.'**
+  String get campagneEnregistree;
+
+  /// No description provided for @campagneSansModele.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une campagne envoie un modèle : créez en un d’abord.'**
+  String get campagneSansModele;
+
+  /// No description provided for @campagneNonModifiable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette campagne ne se modifie plus'**
+  String get campagneNonModifiable;
+
+  /// No description provided for @campagneNonModifiableMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seul un brouillon peut être modifié.'**
+  String get campagneNonModifiableMessage;
+
+  /// No description provided for @campagneIntrouvable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne introuvable'**
+  String get campagneIntrouvable;
+
+  /// No description provided for @campagneIntrouvableMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle a peut-être été supprimée.'**
+  String get campagneIntrouvableMessage;
+
+  /// No description provided for @supprimerCampagneTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette campagne ?'**
+  String get supprimerCampagneTitre;
+
+  /// No description provided for @supprimerCampagneMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le brouillon sera supprimé. Le modèle et le segment sont conservés.'**
+  String get supprimerCampagneMessage;
+
+  /// No description provided for @campagneSupprimee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne supprimée.'**
+  String get campagneSupprimee;
+
+  /// No description provided for @etatBrouillon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get etatBrouillon;
+
+  /// No description provided for @etatProgrammee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmée'**
+  String get etatProgrammee;
+
+  /// No description provided for @etatEnCours.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get etatEnCours;
+
+  /// No description provided for @etatEnPause.
+  ///
+  /// In fr, this message translates to:
+  /// **'En pause'**
+  String get etatEnPause;
+
+  /// No description provided for @etatTerminee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminée'**
+  String get etatTerminee;
+
+  /// No description provided for @etatAnnulee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêtée'**
+  String get etatAnnulee;
+
+  /// No description provided for @envoiEnAttente.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get envoiEnAttente;
+
+  /// No description provided for @envoiEnvoye.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyé'**
+  String get envoiEnvoye;
+
+  /// No description provided for @envoiRebond.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rebond'**
+  String get envoiRebond;
+
+  /// No description provided for @envoiIgnore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non envoyé'**
+  String get envoiIgnore;
+
+  /// No description provided for @envoiAnnule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé'**
+  String get envoiAnnule;
+
+  /// No description provided for @departLe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ le {date}'**
+  String departLe(String date);
+
+  /// No description provided for @traitesSur.
+  ///
+  /// In fr, this message translates to:
+  /// **'{traites} sur {total} destinataires traités'**
+  String traitesSur(int traites, int total);
+
+  /// No description provided for @envoyesLe.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nombre, plural, =0{Aucun message envoyé} one{{nombre} message envoyé} other{{nombre} messages envoyés}}, lancement le {date}'**
+  String envoyesLe(int nombre, String date);
+
+  /// No description provided for @resume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résumé'**
+  String get resume;
+
+  /// No description provided for @dernierTest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier test'**
+  String get dernierTest;
+
+  /// No description provided for @lanceeLe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancée le'**
+  String get lanceeLe;
+
+  /// No description provided for @termineeLe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminée le'**
+  String get termineeLe;
+
+  /// No description provided for @annuleeLe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêtée le'**
+  String get annuleeLe;
+
+  /// No description provided for @envoyer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get envoyer;
+
+  /// No description provided for @envoyerTest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer un test'**
+  String get envoyerTest;
+
+  /// No description provided for @testAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le message part avec les données d’un contact d’exemple. Vérifiez le rendu et les liens.'**
+  String get testAide;
+
+  /// No description provided for @testAdresses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresses, séparées par des virgules'**
+  String get testAdresses;
+
+  /// No description provided for @testMaximum.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cinq adresses au plus.'**
+  String get testMaximum;
+
+  /// No description provided for @testEnvoye.
+  ///
+  /// In fr, this message translates to:
+  /// **'Test envoyé à {adresses}.'**
+  String testEnvoye(String adresses);
+
+  /// No description provided for @lancer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancer'**
+  String get lancer;
+
+  /// No description provided for @programmer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmer'**
+  String get programmer;
+
+  /// No description provided for @lancerTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancer la campagne ?'**
+  String get lancerTitre;
+
+  /// No description provided for @lancerMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{joignables, plural, one{{joignables} contact recevra ce message.} other{{joignables} contacts recevront ce message.}} Un message parti ne peut pas être rattrapé.'**
+  String lancerMessage(int joignables);
+
+  /// No description provided for @sansTest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun test n’a été envoyé avec le contenu actuel.'**
+  String get sansTest;
+
+  /// No description provided for @lancerMaintenant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maintenant'**
+  String get lancerMaintenant;
+
+  /// No description provided for @lancerPlusTard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get lancerPlusTard;
+
+  /// No description provided for @choisirDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir la date et l’heure'**
+  String get choisirDate;
+
+  /// No description provided for @heureAppareil.
+  ///
+  /// In fr, this message translates to:
+  /// **'À l’heure de cet appareil.'**
+  String get heureAppareil;
+
+  /// No description provided for @dateFuture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une date à venir.'**
+  String get dateFuture;
+
+  /// No description provided for @campagneLancee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne lancée.'**
+  String get campagneLancee;
+
+  /// No description provided for @campagneProgrammee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne programmée.'**
+  String get campagneProgrammee;
+
+  /// No description provided for @lancementSansModele.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le modèle a été supprimé. Modifiez la campagne pour en choisir un autre.'**
+  String get lancementSansModele;
+
+  /// No description provided for @lancementSansSegment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le segment a été supprimé. Modifiez la campagne pour en choisir un autre.'**
+  String get lancementSansSegment;
+
+  /// No description provided for @lancementSansContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun contact de ce segment ne peut recevoir le message.'**
+  String get lancementSansContact;
+
+  /// No description provided for @suspendre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre en pause'**
+  String get suspendre;
+
+  /// No description provided for @reprendre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre'**
+  String get reprendre;
+
+  /// No description provided for @arreterEnvoi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter l’envoi'**
+  String get arreterEnvoi;
+
+  /// No description provided for @annulerEnvoiTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter l’envoi ?'**
+  String get annulerEnvoiTitre;
+
+  /// No description provided for @annulerEnvoiMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les messages en attente ne partiront pas, et vous ne pourrez pas reprendre. Pour une interruption, mettez plutôt en pause.'**
+  String get annulerEnvoiMessage;
+
+  /// No description provided for @envoiArrete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi arrêté.'**
+  String get envoiArrete;
+
+  /// No description provided for @envoiSuspendu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi en pause.'**
+  String get envoiSuspendu;
+
+  /// No description provided for @envoiRepris.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi repris.'**
+  String get envoiRepris;
+
+  /// No description provided for @annulerProgrammation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la programmation'**
+  String get annulerProgrammation;
+
+  /// No description provided for @programmationAnnulee.
+  ///
+  /// In fr, this message translates to:
+  /// **'La campagne est de nouveau un brouillon.'**
+  String get programmationAnnulee;
+
+  /// No description provided for @aucunDestinataire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun destinataire dans cet état.'**
+  String get aucunDestinataire;
+
+  /// No description provided for @aClique.
+  ///
+  /// In fr, this message translates to:
+  /// **'A cliqué'**
+  String get aClique;
+
+  /// No description provided for @statEnvoyes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyés'**
+  String get statEnvoyes;
+
+  /// No description provided for @statClics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clics'**
+  String get statClics;
+
+  /// No description provided for @statDesabonnements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désabonnements'**
+  String get statDesabonnements;
+
+  /// No description provided for @statRebonds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rebonds'**
+  String get statRebonds;
+
+  /// No description provided for @statPlaintes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plaintes'**
+  String get statPlaintes;
+
+  /// No description provided for @statOuvertures.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvertures'**
+  String get statOuvertures;
+
+  /// No description provided for @dontRemis.
+  ///
+  /// In fr, this message translates to:
+  /// **'dont {nombre} remis'**
+  String dontRemis(int nombre);
+
+  /// No description provided for @partDesRemis.
+  ///
+  /// In fr, this message translates to:
+  /// **'{taux} des remis'**
+  String partDesRemis(String taux);
+
+  /// No description provided for @partDesEnvoyes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{taux} des envoyés'**
+  String partDesEnvoyes(String taux);
+
+  /// No description provided for @indicatif.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indicatif'**
+  String get indicatif;
+
+  /// No description provided for @toutVoir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get toutVoir;
+
+  /// No description provided for @campagnesRecentes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagnes récentes'**
+  String get campagnesRecentes;
+
+  /// No description provided for @periodeMois.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 derniers jours'**
+  String get periodeMois;
+
+  /// No description provided for @periodeTrimestre.
+  ///
+  /// In fr, this message translates to:
+  /// **'90 derniers jours'**
+  String get periodeTrimestre;
+
+  /// No description provided for @periodeAnnee.
+  ///
+  /// In fr, this message translates to:
+  /// **'12 derniers mois'**
+  String get periodeAnnee;
+
+  /// No description provided for @tauxClicTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux de clic par campagne'**
+  String get tauxClicTitre;
+
+  /// No description provided for @tauxClicAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part des messages remis qui ont reçu au moins un clic.'**
+  String get tauxClicAide;
+
+  /// No description provided for @clicsSurRemis.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nombre} sur {total} messages remis'**
+  String clicsSurRemis(int nombre, int total);
+
+  /// No description provided for @detailCampagnes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détail par campagne'**
+  String get detailCampagnes;
+
+  /// No description provided for @ouverturesAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les ouvertures sont indicatives : beaucoup de messageries les bloquent ou les faussent. Fiez-vous plutôt aux clics.'**
+  String get ouverturesAide;
+
+  /// No description provided for @plaintesASurveiller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plaintes à surveiller'**
+  String get plaintesASurveiller;
+
+  /// No description provided for @plaintesGraves.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop de plaintes'**
+  String get plaintesGraves;
+
+  /// No description provided for @plaintesAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'{taux} des messages remis ont été signalés comme indésirables. Restez sous 0,1 % : à partir de 0,3 %, les messageries bloquent les envois.'**
+  String plaintesAide(String taux);
+
+  /// No description provided for @utilisateurs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateurs'**
+  String get utilisateurs;
+
+  /// No description provided for @utilisateursAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez un compte pour changer son rôle ou le désactiver.'**
+  String get utilisateursAide;
+
+  /// No description provided for @inviter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inviter'**
+  String get inviter;
+
+  /// No description provided for @inviterTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inviter une personne'**
+  String get inviterTitre;
+
+  /// No description provided for @inviterAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle recevra un lien pour choisir son mot de passe.'**
+  String get inviterAide;
+
+  /// No description provided for @envoyerInvitation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer l’invitation'**
+  String get envoyerInvitation;
+
+  /// No description provided for @invitationEnvoyee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation envoyée.'**
+  String get invitationEnvoyee;
+
+  /// No description provided for @nomComplet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom complet'**
+  String get nomComplet;
+
+  /// No description provided for @votreCompte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte'**
+  String get votreCompte;
+
+  /// No description provided for @compteActif.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte actif'**
+  String get compteActif;
+
+  /// No description provided for @compteActifAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte désactivé ne peut plus se connecter.'**
+  String get compteActifAide;
+
+  /// No description provided for @compteDesactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivé'**
+  String get compteDesactive;
+
+  /// No description provided for @compteModifie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte modifié.'**
+  String get compteModifie;
+
+  /// No description provided for @compteExistant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte utilise déjà cette adresse.'**
+  String get compteExistant;
+
+  /// No description provided for @dernierAdministrateur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il doit rester au moins un administrateur actif.'**
+  String get dernierAdministrateur;
+
+  /// No description provided for @roleAdministrateurDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout, y compris l’export, les utilisateurs et le journal.'**
+  String get roleAdministrateurDetail;
+
+  /// No description provided for @roleGestionnaireDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contacts, segments, modèles, campagnes et statistiques.'**
+  String get roleGestionnaireDetail;
+
+  /// No description provided for @roleAnalysteDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statistiques seulement.'**
+  String get roleAnalysteDetail;
+
+  /// No description provided for @domaines.
+  ///
+  /// In fr, this message translates to:
+  /// **'Domaines d’envoi'**
+  String get domaines;
+
+  /// No description provided for @domainesAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les messageries vérifient que vos messages viennent bien de votre domaine.'**
+  String get domainesAide;
+
+  /// No description provided for @domaine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Domaine'**
+  String get domaine;
+
+  /// No description provided for @domaineAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un sous-domaine réservé aux campagnes protège votre adresse habituelle, par exemple news.votredomaine.com.'**
+  String get domaineAide;
+
+  /// No description provided for @domaineInvalide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez un domaine, par exemple news.votredomaine.com.'**
+  String get domaineInvalide;
+
+  /// No description provided for @domaineExistant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce domaine est déjà dans la liste.'**
+  String get domaineExistant;
+
+  /// No description provided for @ajouterDomaine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un domaine'**
+  String get ajouterDomaine;
+
+  /// No description provided for @aucunDomaine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun domaine. Ajoutez-en un pour envoyer des campagnes.'**
+  String get aucunDomaine;
+
+  /// No description provided for @aConfigurer.
+  ///
+  /// In fr, this message translates to:
+  /// **'À configurer'**
+  String get aConfigurer;
+
+  /// No description provided for @verifie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifié'**
+  String get verifie;
+
+  /// No description provided for @dnsAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez ces enregistrements chez l’hébergeur de votre domaine, puis vérifiez. La prise en compte peut demander quelques heures.'**
+  String get dnsAide;
+
+  /// No description provided for @supprimerDomaineTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce domaine ?'**
+  String get supprimerDomaineTitre;
+
+  /// No description provided for @supprimerDomaineMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Blast n’enverra plus de messages depuis ce domaine.'**
+  String get supprimerDomaineMessage;
+
+  /// No description provided for @domaineSupprime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Domaine supprimé.'**
+  String get domaineSupprime;
+
+  /// No description provided for @journal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journal d’audit'**
+  String get journal;
+
+  /// No description provided for @journalAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui a fait quoi, et quand. Le journal ne peut pas être modifié.'**
+  String get journalAide;
+
+  /// No description provided for @journalVide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune action de ce type.'**
+  String get journalVide;
+
+  /// No description provided for @actualiser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualiser'**
+  String get actualiser;
+
+  /// No description provided for @action.
+  ///
+  /// In fr, this message translates to:
+  /// **'Action'**
+  String get action;
+
+  /// No description provided for @auteurEtDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'{auteur}, le {date}'**
+  String auteurEtDate(String auteur, String date);
+
+  /// No description provided for @auditConnexion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion'**
+  String get auditConnexion;
+
+  /// No description provided for @auditContactEnregistre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact enregistré'**
+  String get auditContactEnregistre;
+
+  /// No description provided for @auditContactSupprime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact supprimé'**
+  String get auditContactSupprime;
+
+  /// No description provided for @auditContactDesabonne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact désabonné'**
+  String get auditContactDesabonne;
+
+  /// No description provided for @auditAdresseBloquee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse bloquée'**
+  String get auditAdresseBloquee;
+
+  /// No description provided for @auditContactsImportes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contacts importés'**
+  String get auditContactsImportes;
+
+  /// No description provided for @auditContactsExportes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contacts exportés'**
+  String get auditContactsExportes;
+
+  /// No description provided for @auditSegmentEnregistre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Segment enregistré'**
+  String get auditSegmentEnregistre;
+
+  /// No description provided for @auditSegmentSupprime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Segment supprimé'**
+  String get auditSegmentSupprime;
+
+  /// No description provided for @auditModeleEnregistre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle enregistré'**
+  String get auditModeleEnregistre;
+
+  /// No description provided for @auditModeleSupprime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle supprimé'**
+  String get auditModeleSupprime;
+
+  /// No description provided for @auditCampagneEnregistree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne enregistrée'**
+  String get auditCampagneEnregistree;
+
+  /// No description provided for @auditCampagneSupprimee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne supprimée'**
+  String get auditCampagneSupprimee;
+
+  /// No description provided for @auditCampagneTestee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Test envoyé'**
+  String get auditCampagneTestee;
+
+  /// No description provided for @auditCampagneLancee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne lancée'**
+  String get auditCampagneLancee;
+
+  /// No description provided for @auditCampagneProgrammee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne programmée'**
+  String get auditCampagneProgrammee;
+
+  /// No description provided for @auditCampagneSuspendue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne mise en pause'**
+  String get auditCampagneSuspendue;
+
+  /// No description provided for @auditCampagneReprise.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne reprise'**
+  String get auditCampagneReprise;
+
+  /// No description provided for @auditCampagneAnnulee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne arrêtée'**
+  String get auditCampagneAnnulee;
+
+  /// No description provided for @auditUtilisateurInvite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateur invité'**
+  String get auditUtilisateurInvite;
+
+  /// No description provided for @auditUtilisateurModifie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateur modifié'**
+  String get auditUtilisateurModifie;
+
+  /// No description provided for @auditDomaineAjoute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Domaine ajouté'**
+  String get auditDomaineAjoute;
+
+  /// No description provided for @auditDomaineSupprime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Domaine supprimé'**
+  String get auditDomaineSupprime;
 }
 
 class _AppLocalizationsDelegate

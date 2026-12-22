@@ -197,7 +197,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
       ),
       _Etape.verification => (
         l10n.importVerificationTitre,
-        _Rapport(rapport!, consenti: _consentement.recu),
+        _Rapport(rapport!, consenti: _consentement.base != null),
         [
           _retour(_Etape.consentement),
           FilledButton(
@@ -211,7 +211,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
       _Etape.termine => (
         l10n.importTermine(rapport!.nouveaux),
         Text(
-          _consentement.recu
+          (_consentement.base != null)
               ? l10n.importAvecConsentement
               : l10n.importSansConsentement,
           style: text.bodyMedium,

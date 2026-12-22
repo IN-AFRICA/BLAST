@@ -1,4 +1,5 @@
 import '../../core/texte.dart';
+import '../administration/journal.dart';
 import '../contacts/contact.dart';
 import '../contacts/contacts_fictifs.dart';
 import 'segment.dart';
@@ -6,9 +7,10 @@ import 'segments_repository.dart';
 
 /// Segments calculés sur les contacts fictifs.
 class SegmentsFictifs implements SegmentsRepository {
-  SegmentsFictifs(this._contacts);
+  SegmentsFictifs(this._contacts, [this._journal]);
 
   final ContactsFictifs _contacts;
+  final JournalFictif? _journal;
 
   static const _delai = Duration(milliseconds: 300);
 
@@ -48,7 +50,10 @@ class SegmentsFictifs implements SegmentsRepository {
     ),
   ];
 
-  Audience _audience(Groupe regles) {
+  /// Pour les campagnes fictives.
+  Segment? parId(String id) => _segments.where((s) => s.id == id).firstOrNull;
+
+  Audience audience(Groupe regles) {
     final trouves = _contacts.tous.where((c) => correspond(regles, c)).toList();
     return (
       total: trouves.length,
@@ -60,7 +65,7 @@ class SegmentsFictifs implements SegmentsRepository {
     id: s.id,
     nom: s.nom,
     regles: s.regles,
-    audience: _audience(s.regles),
+    audience: audience(s.regles),
   );
 
   @override
@@ -78,6 +83,7 @@ class SegmentsFictifs implements SegmentsRepository {
   @override
   Future<Segment> enregistrer(Segment segment) async {
     await Future<void>.delayed(_delai);
+    _journal?.noter(ActionAudit.segmentEnregistre, segment.nom);
     if (segment.id.isEmpty) {
       final nouveau = Segment(
         id: '${++_dernierId}',
@@ -96,13 +102,16 @@ class SegmentsFictifs implements SegmentsRepository {
   @override
   Future<void> supprimer(String id) async {
     await Future<void>.delayed(_delai);
+    for (final s in _segments.where((s) => s.id == id)) {
+      _journal?.noter(ActionAudit.segmentSupprime, s.nom);
+    }
     _segments.removeWhere((s) => s.id == id);
   }
 
   @override
   Future<Audience> compter(Groupe regles) async {
     await Future<void>.delayed(_delai);
-    return _audience(regles);
+    return audience(regles);
   }
 }
 

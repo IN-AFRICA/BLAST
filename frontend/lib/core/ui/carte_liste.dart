@@ -10,12 +10,16 @@ class CarteListe extends StatelessWidget {
     required this.titre,
     required this.detail,
     required this.pied,
+    this.etiquette,
     required this.onTap,
   });
 
   final String titre;
   final String detail;
   final String pied;
+
+  /// État affiché au-dessus du titre.
+  final Widget? etiquette;
   final VoidCallback onTap;
 
   @override
@@ -37,6 +41,10 @@ class CarteListe extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        if (etiquette case final etiquette?) ...[
+                          etiquette,
+                          const SizedBox(height: Espace.xs),
+                        ],
                         Text(titre, style: text.titleLarge),
                         const SizedBox(height: Espace.xs),
                         Text(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/auth/auth_service.dart';
@@ -68,10 +69,15 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
   bool _enCours = false;
   String? _erreur;
 
+  /// Présente quand il faut encore le code de double authentification.
+  CodeDemande? _demande;
+  final _code = TextEditingController();
+
   @override
   void dispose() {
     _email.dispose();
     _motDePasse.dispose();
+    _code.dispose();
     super.dispose();
   }
 
@@ -83,12 +89,24 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
       _erreur = null;
     });
     String? erreur;
+    final controller = ref.read(sessionProvider.notifier);
+    final demande = _demande;
+    CodeDemande? suite = demande;
     try {
-      await ref
-          .read(sessionProvider.notifier)
-          .connecter(email: _email.text.trim(), motDePasse: _motDePasse.text);
+      if (demande == null) {
+        suite = await controller.connecter(
+          email: _email.text.trim(),
+          motDePasse: _motDePasse.text,
+        );
+      } else {
+        await controller.verifierCode(demande, _code.text.trim());
+      }
     } on IdentifiantsInvalides {
       erreur = l10n.connexionRefusee;
+    } on CodeInvalide {
+      erreur = l10n.codeRefuse;
+    } on TropDEssais {
+      erreur = l10n.tropDEssais;
     } on Exception {
       erreur = l10n.connexionImpossible;
     }
@@ -96,6 +114,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
     setState(() {
       _enCours = false;
       _erreur = erreur;
+      _demande = suite;
     });
   }
 
@@ -109,46 +128,66 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.connexionTitre, style: text.headlineMedium),
-            const SizedBox(height: Espace.xl),
-            TextFormField(
-              controller: _email,
-              decoration: InputDecoration(labelText: l10n.email),
-              keyboardType: TextInputType.emailAddress,
-              textInputAction: TextInputAction.next,
-              autofillHints: const [AutofillHints.username],
-              autocorrect: false,
-              validator: (valeur) => emailValide((valeur ?? '').trim())
-                  ? null
-                  : l10n.emailInvalide,
+            Text(
+              _demande == null ? l10n.connexionTitre : l10n.codeTitre,
+              style: text.headlineMedium,
             ),
-            const SizedBox(height: Espace.m),
-            TextFormField(
-              controller: _motDePasse,
-              decoration: InputDecoration(
-                labelText: l10n.motDePasse,
-                suffixIcon: Padding(
-                  padding: const EdgeInsets.only(right: Espace.xxs),
-                  child: IconButton(
-                    tooltip: _visible
-                        ? l10n.masquerMotDePasse
-                        : l10n.afficherMotDePasse,
-                    icon: Icon(
-                      _visible
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
+            const SizedBox(height: Espace.xl),
+            if (_demande == null) ...[
+              TextFormField(
+                controller: _email,
+                decoration: InputDecoration(labelText: l10n.email),
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                autofillHints: const [AutofillHints.username],
+                autocorrect: false,
+                validator: (valeur) => emailValide((valeur ?? '').trim())
+                    ? null
+                    : l10n.emailInvalide,
+              ),
+              const SizedBox(height: Espace.m),
+              TextFormField(
+                controller: _motDePasse,
+                decoration: InputDecoration(
+                  labelText: l10n.motDePasse,
+                  suffixIcon: Padding(
+                    padding: const EdgeInsets.only(right: Espace.xxs),
+                    child: IconButton(
+                      tooltip: _visible
+                          ? l10n.masquerMotDePasse
+                          : l10n.afficherMotDePasse,
+                      icon: Icon(
+                        _visible
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                      ),
+                      onPressed: () => setState(() => _visible = !_visible),
                     ),
-                    onPressed: () => setState(() => _visible = !_visible),
                   ),
                 ),
+                obscureText: !_visible,
+                textInputAction: TextInputAction.done,
+                autofillHints: const [AutofillHints.password],
+                onFieldSubmitted: (_) => _connecter(),
+                validator: (valeur) =>
+                    (valeur ?? '').isEmpty ? l10n.motDePasseObligatoire : null,
               ),
-              obscureText: !_visible,
-              textInputAction: TextInputAction.done,
-              autofillHints: const [AutofillHints.password],
-              onFieldSubmitted: (_) => _connecter(),
-              validator: (valeur) =>
-                  (valeur ?? '').isEmpty ? l10n.motDePasseObligatoire : null,
-            ),
+            ] else ...[
+              Text(l10n.codeAide, style: text.bodyMedium),
+              const SizedBox(height: Espace.m),
+              TextFormField(
+                controller: _code,
+                autofocus: true,
+                keyboardType: TextInputType.number,
+                autofillHints: const [AutofillHints.oneTimeCode],
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                maxLength: 6,
+                onFieldSubmitted: (_) => _connecter(),
+                validator: (v) =>
+                    (v ?? '').length == 6 ? null : l10n.codeSixChiffres,
+                decoration: InputDecoration(labelText: l10n.code),
+              ),
+            ],
             if (_erreur != null) ...[
               const SizedBox(height: Espace.m),
               Semantics(
@@ -173,7 +212,22 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                   : Text(l10n.seConnecter),
             ),
             const SizedBox(height: Espace.l),
-            Text(l10n.motDePasseOublie, style: text.bodySmall),
+            if (_demande == null)
+              Text(l10n.motDePasseOublie, style: text.bodySmall)
+            else
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: _enCours
+                      ? null
+                      : () => setState(() {
+                          _demande = null;
+                          _erreur = null;
+                          _code.clear();
+                        }),
+                  child: Text(l10n.retour),
+                ),
+              ),
           ],
         ),
       ),

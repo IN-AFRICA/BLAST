@@ -5,8 +5,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/accueil/accueil_page.dart';
 import '../../features/administration/administration_page.dart';
+import '../../features/campagnes/campagne_form_page.dart';
+import '../../features/campagnes/campagne_page.dart';
 import '../../features/campagnes/campagnes_page.dart';
 import '../../features/connexion/connexion_page.dart';
+import '../../features/contacts/adresses_bloquees_page.dart';
 import '../../features/contacts/contact_form_page.dart';
 import '../../features/contacts/contact_page.dart';
 import '../../features/contacts/contacts_page.dart';
@@ -52,6 +55,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         return suite != null && suite.startsWith('/') && !suite.startsWith('//')
             ? suite
             : Routes.accueil;
+      }
+      final section = Section.de(state.matchedLocation);
+      if (section != null && !section.ouverteA(ref.read(sessionProvider))) {
+        return Routes.accueil;
       }
       return null;
     },
@@ -104,6 +111,7 @@ List<RouteBase> _sousPages(Section section) => switch (section) {
     // Avant « :id », sinon « import » serait pris pour un contact.
     GoRoute(path: 'import', builder: (_, _) => const ImportPage()),
     GoRoute(path: 'nouveau', builder: (_, _) => const ContactFormPage()),
+    GoRoute(path: 'bloquees', builder: (_, _) => const AdressesBloqueesPage()),
     GoRoute(
       path: ':id',
       builder: (_, state) => ContactPage(id: state.pathParameters['id']!),
@@ -121,6 +129,20 @@ List<RouteBase> _sousPages(Section section) => switch (section) {
     GoRoute(
       path: ':id',
       builder: (_, state) => SegmentFormPage(id: state.pathParameters['id']),
+    ),
+  ],
+  Section.campagnes => [
+    GoRoute(path: 'nouvelle', builder: (_, _) => const CampagneFormPage()),
+    GoRoute(
+      path: ':id',
+      builder: (_, state) => CampagnePage(id: state.pathParameters['id']!),
+      routes: [
+        GoRoute(
+          path: 'modifier',
+          builder: (_, state) =>
+              CampagneFormPage(id: state.pathParameters['id']),
+        ),
+      ],
     ),
   ],
   Section.modeles => [

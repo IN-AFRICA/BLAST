@@ -23,8 +23,17 @@ extension StatutContactLibelle on StatutContact {
 extension EtatConsentementLibelle on EtatConsentement {
   String libelle(AppLocalizations l10n) => switch (this) {
     EtatConsentement.recu => l10n.consentementRecu,
+    EtatConsentement.exception => l10n.consentementException,
     EtatConsentement.manquant => l10n.consentementManquant,
     EtatConsentement.retire => l10n.consentementRetire,
+  };
+}
+
+extension BaseLegaleLibelle on BaseLegale {
+  String libelle(AppLocalizations l10n) => switch (this) {
+    BaseLegale.consentement => l10n.consentement,
+    BaseLegale.clientExistant => l10n.exceptionClient,
+    BaseLegale.adresseImpersonnelle => l10n.exceptionImpersonnelle,
   };
 }
 

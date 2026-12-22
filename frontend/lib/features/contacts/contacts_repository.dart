@@ -1,5 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../administration/journal.dart';
 import 'contact.dart';
 import 'contacts_fictifs.dart';
 import 'import/import_contacts.dart';
@@ -26,6 +29,19 @@ abstract interface class ContactsRepository {
   /// Supprime la fiche. Une adresse bloquée reste dans la liste de suppression.
   Future<void> supprimer(String id);
 
+  /// Enregistre une demande reçue par téléphone ou par courrier. Définitif.
+  Future<void> desabonner(String id);
+
+  Future<({List<AdresseBloquee> adresses, int total})> adressesBloquees(
+    int page,
+  );
+
+  /// Ajoute une adresse à la liste de suppression, avec ou sans fiche.
+  Future<void> bloquer(String email);
+
+  /// Fichier CSV des contacts trouvés par ce filtre, toutes pages comprises.
+  Future<Uint8List> exporter(FiltreContacts filtre);
+
   /// Importe un fichier. Avec `simulation`, rend le rapport sans rien écrire.
   /// Un contact déjà présent n’est jamais modifié : son désabonnement reste.
   Future<RapportImport> importer(
@@ -36,7 +52,9 @@ abstract interface class ContactsRepository {
 
 /// PROVISOIRE : données fictives, à remplacer par l’API Django. Les segments
 /// s’en servent aussi.
-final contactsFictifsProvider = Provider((ref) => ContactsFictifs());
+final contactsFictifsProvider = Provider(
+  (ref) => ContactsFictifs(ref.watch(journalFictifProvider)),
+);
 
 final contactsRepositoryProvider = Provider<ContactsRepository>(
   (ref) => ref.watch(contactsFictifsProvider),
@@ -84,3 +102,9 @@ final choixFiltresProvider = FutureProvider.autoDispose<ChoixFiltres>((ref) {
 final contactProvider = FutureProvider.autoDispose.family<Contact?, String>(
   (ref, id) => ref.watch(contactsRepositoryProvider).trouver(id),
 );
+
+final adressesBloqueesProvider = FutureProvider.autoDispose
+    .family<({List<AdresseBloquee> adresses, int total}), int>((ref, page) {
+      ref.watch(revisionContactsProvider);
+      return ref.watch(contactsRepositoryProvider).adressesBloquees(page);
+    });

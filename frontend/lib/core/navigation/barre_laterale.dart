@@ -10,11 +10,14 @@ import 'section.dart';
 class BarreLaterale extends StatelessWidget {
   const BarreLaterale({
     super.key,
+    required this.sections,
     required this.active,
     required this.etendue,
     required this.onOuvrir,
   });
 
+  /// Celles que la personne connectée peut ouvrir.
+  final List<Section> sections;
   final Section active;
 
   /// Avec les libellés ; sinon les icônes seules, avec une info-bulle.
@@ -55,7 +58,7 @@ class BarreLaterale extends StatelessWidget {
                 child: ListView(
                   padding: const EdgeInsets.symmetric(horizontal: Espace.s),
                   children: [
-                    for (final section in Section.values)
+                    for (final section in sections)
                       if (section != Section.parametres) entree(section),
                   ],
                 ),

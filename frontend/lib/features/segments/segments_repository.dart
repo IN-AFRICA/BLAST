@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../administration/journal.dart';
 import '../contacts/contacts_repository.dart';
 import 'segment.dart';
 import 'segments_fictifs.dart';
@@ -20,8 +21,15 @@ abstract interface class SegmentsRepository {
 }
 
 /// PROVISOIRE : données fictives, à remplacer par l’API Django.
+final segmentsFictifsProvider = Provider(
+  (ref) => SegmentsFictifs(
+    ref.watch(contactsFictifsProvider),
+    ref.watch(journalFictifProvider),
+  ),
+);
+
 final segmentsRepositoryProvider = Provider<SegmentsRepository>(
-  (ref) => SegmentsFictifs(ref.watch(contactsFictifsProvider)),
+  (ref) => ref.watch(segmentsFictifsProvider),
 );
 
 final segmentsProvider = FutureProvider.autoDispose<List<Segment>>((ref) {

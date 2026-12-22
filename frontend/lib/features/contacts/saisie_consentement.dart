@@ -7,12 +7,15 @@ import 'contact.dart';
 /// Réponse en cours de saisie, gardée par l’écran qui l’affiche.
 class ConsentementController extends ChangeNotifier {
   final canal = TextEditingController();
+
+  /// Texte accepté, ou justification de l’exception.
   final texte = TextEditingController();
 
-  bool get recu => _recu;
-  bool _recu = false;
-  set recu(bool valeur) {
-    _recu = valeur;
+  /// Null : ni consentement ni exception.
+  BaseLegale? get base => _base;
+  BaseLegale? _base;
+  set base(BaseLegale? valeur) {
+    _base = valeur;
     notifyListeners();
   }
 
@@ -23,20 +26,22 @@ class ConsentementController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// La preuve saisie, ou null si la réponse est non. À lire une fois le
-  /// formulaire validé.
-  Consentement? get valeur => _recu
-      ? Consentement(
-          date: _date!,
-          canal: canal.text.trim(),
-          texte: texte.text.trim(),
-        )
-      : null;
+  /// La preuve saisie, ou null s’il n’y en a pas. À lire une fois le formulaire
+  /// validé.
+  Consentement? get valeur => switch (_base) {
+    null => null,
+    final base => Consentement(
+      base: base,
+      date: _date!,
+      canal: base == BaseLegale.consentement ? canal.text.trim() : '',
+      texte: texte.text.trim(),
+    ),
+  };
 
   void vider() {
     canal.clear();
     texte.clear();
-    _recu = false;
+    _base = null;
     _date = null;
     notifyListeners();
   }
@@ -49,8 +54,20 @@ class ConsentementController extends ChangeNotifier {
   }
 }
 
-/// Demande si le consentement a été donné, et sa preuve si oui. À placer dans
-/// un [Form] : les trois informations de la preuve sont obligatoires.
+/// [RadioGroup] ne sait pas choisir null.
+enum _Choix {
+  non(null),
+  oui(BaseLegale.consentement),
+  client(BaseLegale.clientExistant),
+  impersonnelle(BaseLegale.adresseImpersonnelle);
+
+  const _Choix(this.base);
+  final BaseLegale? base;
+}
+
+/// Demande si l’on peut écrire à ces personnes, et pourquoi : consentement, ou
+/// exception prévue par la loi. À placer dans un [Form] : la preuve est alors
+/// obligatoire.
 class SaisieConsentement extends StatelessWidget {
   const SaisieConsentement({
     super.key,
@@ -71,56 +88,77 @@ class SaisieConsentement extends StatelessWidget {
 
     return ListenableBuilder(
       listenable: controller,
-      builder: (context, _) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Card(
-            clipBehavior: Clip.antiAlias,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: Espace.xs),
-              child: RadioGroup<bool>(
-                groupValue: controller.recu,
-                onChanged: (valeur) => controller.recu = valeur!,
-                child: Column(
-                  children: [
-                    RadioListTile(
-                      value: false,
-                      title: Text(l10n.consentementNon),
-                      subtitle: Text(detailNon),
-                    ),
-                    RadioListTile(
-                      value: true,
-                      title: Text(l10n.consentementOui),
-                      subtitle: Text(detailOui),
-                    ),
-                  ],
+      builder: (context, _) {
+        final base = controller.base;
+        final consentement = base == BaseLegale.consentement;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: Espace.xs),
+                child: RadioGroup<_Choix>(
+                  groupValue: _Choix.values.firstWhere((c) => c.base == base),
+                  onChanged: (choix) => controller.base = choix!.base,
+                  child: Column(
+                    children: [
+                      for (final (choix, titre, detail) in [
+                        (_Choix.non, l10n.consentementNon, detailNon),
+                        (_Choix.oui, l10n.consentementOui, detailOui),
+                        (
+                          _Choix.client,
+                          l10n.exceptionClient,
+                          l10n.exceptionClientDetail,
+                        ),
+                        (
+                          _Choix.impersonnelle,
+                          l10n.exceptionImpersonnelle,
+                          l10n.exceptionImpersonnelleDetail,
+                        ),
+                      ])
+                        RadioListTile(
+                          value: choix,
+                          title: Text(titre),
+                          subtitle: Text(detail),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          if (controller.recu) ...[
-            const SizedBox(height: Espace.l),
-            _ChampDate(controller),
-            const SizedBox(height: Espace.m),
-            TextFormField(
-              controller: controller.canal,
-              validator: obligatoire,
-              decoration: InputDecoration(
-                labelText: l10n.canal,
-                helperText: l10n.canalAide,
+            if (base != null) ...[
+              const SizedBox(height: Espace.l),
+              _ChampDate(controller),
+              if (consentement) ...[
+                const SizedBox(height: Espace.m),
+                TextFormField(
+                  controller: controller.canal,
+                  validator: obligatoire,
+                  decoration: InputDecoration(
+                    labelText: l10n.canal,
+                    helperText: l10n.canalAide,
+                  ),
+                ),
+              ],
+              const SizedBox(height: Espace.m),
+              TextFormField(
+                controller: controller.texte,
+                validator: obligatoire,
+                minLines: 2,
+                maxLines: 5,
+                decoration: InputDecoration(
+                  labelText: consentement
+                      ? l10n.texteAccepte
+                      : l10n.justification,
+                  helperText: consentement ? null : l10n.justificationAide,
+                  helperMaxLines: 2,
+                ),
               ),
-            ),
-            const SizedBox(height: Espace.m),
-            TextFormField(
-              controller: controller.texte,
-              validator: obligatoire,
-              minLines: 2,
-              maxLines: 5,
-              decoration: InputDecoration(labelText: l10n.texteAccepte),
-            ),
+            ],
           ],
-        ],
-      ),
+        );
+      },
     );
   }
 }
@@ -154,7 +192,9 @@ class _ChampDate extends StatelessWidget {
         child: InputDecorator(
           isEmpty: date == null,
           decoration: InputDecoration(
-            labelText: l10n.dateConsentement,
+            labelText: controller.base == BaseLegale.consentement
+                ? l10n.dateConsentement
+                : l10n.date,
             errorText: champ.errorText,
             suffixIcon: const Icon(Icons.calendar_today_outlined),
           ),

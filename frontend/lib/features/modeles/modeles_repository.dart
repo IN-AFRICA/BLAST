@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../administration/journal.dart';
 import 'modele.dart';
 import 'modeles_fictifs.dart';
 
@@ -16,8 +17,12 @@ abstract interface class ModelesRepository {
 }
 
 /// PROVISOIRE : données fictives, à remplacer par l’API Django.
+final modelesFictifsProvider = Provider(
+  (ref) => ModelesFictifs(ref.watch(journalFictifProvider)),
+);
+
 final modelesRepositoryProvider = Provider<ModelesRepository>(
-  (ref) => ModelesFictifs(),
+  (ref) => ref.watch(modelesFictifsProvider),
 );
 
 final modelesProvider = FutureProvider.autoDispose<List<Modele>>(

@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/auth/role.dart';
+import '../../core/auth/session.dart';
+import '../../core/fichiers.dart';
 import '../../core/navigation/section.dart';
 import '../../core/routing/routes.dart';
 import '../../core/theme/bouton_styles.dart';
@@ -13,6 +16,7 @@ import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../core/ui/etiquette.dart';
 import '../../core/ui/filtre_menu.dart';
+import '../../core/ui/pagination.dart';
 import '../../l10n/app_localizations.dart';
 import 'contact.dart';
 import 'contact_libelles.dart';
@@ -93,7 +97,8 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
               icon: const Icon(Icons.add),
             ),
           ],
-          const SizedBox(width: Espace.m),
+          _Menu(filtre: filtre),
+          const SizedBox(width: Espace.xs),
         ],
       ),
       body: LayoutBuilder(
@@ -188,7 +193,8 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
             itemCount: contacts.length + 1,
             separatorBuilder: (_, _) => const Divider(),
             itemBuilder: (context, i) => i == contacts.length
-                ? _Pagination(
+                ? Pagination(
+                    parPage: ContactsRepository.parPage,
                     page: filtre.page,
                     total: resultats.total,
                     marge: marge,
@@ -198,6 +204,61 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Actions moins courantes : adresses bloquées et export.
+class _Menu extends ConsumerWidget {
+  const _Menu({required this.filtre});
+
+  final FiltreContacts filtre;
+
+  Future<void> _exporter(
+    BuildContext context,
+    WidgetRef ref,
+    EnregistrerFichier enregistrer,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final messages = ScaffoldMessenger.of(context);
+    try {
+      final octets = await ref
+          .read(contactsRepositoryProvider)
+          .exporter(filtre);
+      if (await enregistrer('contacts.csv', octets)) {
+        messages.showSnackBar(SnackBar(content: Text(l10n.contactsExportes)));
+      }
+    } on Exception {
+      messages.showSnackBar(SnackBar(content: Text(l10n.operationImpossible)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final enregistrer = ref.watch(enregistrerFichierProvider);
+    final peut =
+        ref.watch(sessionProvider)?.peut(Droit.exporterContacts) ?? false;
+    return MenuAnchor(
+      consumeOutsideTap: true,
+      menuChildren: [
+        MenuItemButton(
+          onPressed: () => context.go(Routes.adressesBloquees),
+          child: Text(l10n.adressesBloquees),
+        ),
+        if (peut && enregistrer != null)
+          MenuItemButton(
+            onPressed: () => _exporter(context, ref, enregistrer),
+            child: Text(
+              filtre.estVide ? l10n.exporterTout : l10n.exporterResultats,
+            ),
+          ),
+      ],
+      builder: (context, menu, _) => IconButton(
+        tooltip: l10n.autresActions,
+        onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+        icon: const Icon(Icons.more_vert),
+      ),
     );
   }
 }
@@ -389,51 +450,6 @@ class _Ligne extends StatelessWidget {
                 ]
               : [Expanded(child: identite), etiquette],
         ),
-      ),
-    );
-  }
-}
-
-class _Pagination extends StatelessWidget {
-  const _Pagination({
-    required this.page,
-    required this.total,
-    required this.marge,
-    required this.onPage,
-  });
-
-  final int page;
-  final int total;
-  final double marge;
-  final ValueChanged<int> onPage;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    const parPage = ContactsRepository.parPage;
-    final debut = page * parPage + 1;
-    final fin = (debut + parPage - 1).clamp(0, total);
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: marge, vertical: Espace.s),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              l10n.plagePagination(debut, fin, total),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
-          IconButton(
-            tooltip: l10n.pagePrecedente,
-            onPressed: page == 0 ? null : () => onPage(page - 1),
-            icon: const Icon(Icons.chevron_left),
-          ),
-          IconButton(
-            tooltip: l10n.pageSuivante,
-            onPressed: fin >= total ? null : () => onPage(page + 1),
-            icon: const Icon(Icons.chevron_right),
-          ),
-        ],
       ),
     );
   }

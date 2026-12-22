@@ -8,6 +8,8 @@ import '../../core/routing/routes.dart';
 import '../../core/settings/langue.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../administration/administration_libelles.dart';
+import 'double_auth.dart';
 
 /// Valeur de la liste pour « langue de l’appareil » (RadioGroup refuse null
 /// comme choix distinct).
@@ -88,7 +90,15 @@ class ParametresPage extends ConsumerWidget {
                 const SizedBox(height: Espace.xl),
                 Text(l10n.compte, style: text.headlineSmall),
                 const SizedBox(height: Espace.xxs),
-                Text(l10n.compteConnecte(session.email), style: text.bodySmall),
+                Text(
+                  l10n.compteConnecteRole(
+                    session.email,
+                    session.role.libelle(l10n),
+                  ),
+                  style: text.bodySmall,
+                ),
+                const SizedBox(height: Espace.m),
+                const DoubleAuth(),
                 const SizedBox(height: Espace.m),
                 Align(
                   alignment: Alignment.centerLeft,

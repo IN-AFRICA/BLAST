@@ -1,7 +1,12 @@
+import '../administration/journal.dart';
 import 'modele.dart';
 import 'modeles_repository.dart';
 
 class ModelesFictifs implements ModelesRepository {
+  ModelesFictifs([this._journal]);
+
+  final JournalFictif? _journal;
+
   static const _delai = Duration(milliseconds: 300);
 
   int _dernierId = 2;
@@ -36,6 +41,9 @@ class ModelesFictifs implements ModelesRepository {
     ),
   ];
 
+  /// Pour les campagnes fictives.
+  Modele? parId(String id) => _modeles.where((m) => m.id == id).firstOrNull;
+
   @override
   Future<List<Modele>> lister() async {
     await Future<void>.delayed(_delai);
@@ -45,7 +53,7 @@ class ModelesFictifs implements ModelesRepository {
   @override
   Future<Modele?> trouver(String id) async {
     await Future<void>.delayed(_delai);
-    return _modeles.where((m) => m.id == id).firstOrNull;
+    return parId(id);
   }
 
   @override
@@ -61,6 +69,7 @@ class ModelesFictifs implements ModelesRepository {
       modifieLe: DateTime.now(),
     );
     if (index >= 0) _modeles.removeAt(index);
+    _journal?.noter(ActionAudit.modeleEnregistre, enregistre.nom);
     // Le dernier modifié en tête de liste.
     _modeles.insert(0, enregistre);
     return enregistre;
@@ -69,6 +78,9 @@ class ModelesFictifs implements ModelesRepository {
   @override
   Future<void> supprimer(String id) async {
     await Future<void>.delayed(_delai);
+    for (final m in _modeles.where((m) => m.id == id)) {
+      _journal?.noter(ActionAudit.modeleSupprime, m.nom);
+    }
     _modeles.removeWhere((m) => m.id == id);
   }
 }

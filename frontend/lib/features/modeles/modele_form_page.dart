@@ -243,7 +243,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
           ),
           BarreEnregistrer(
             message: _invalide
-                ? l10n.modeleInvalide
+                ? l10n.champsACorriger
                 : _modifie
                 ? l10n.modificationsNonEnregistrees
                 : '',

@@ -1,12 +1,18 @@
+import 'dart:typed_data';
+
 import '../../core/texte.dart';
+import '../administration/journal.dart';
 import 'contact.dart';
 import 'contacts_repository.dart';
+import 'export_csv.dart';
 import 'import/import_contacts.dart';
 
 /// Contacts inventés, toujours les mêmes d’un lancement à l’autre. Les
 /// adresses finissent par .example, un domaine réservé qui n’existe pas.
 class ContactsFictifs implements ContactsRepository {
-  ContactsFictifs();
+  ContactsFictifs([this._journal]);
+
+  final JournalFictif? _journal;
 
   final List<Contact> _contacts = List.generate(64, _contact);
 
@@ -20,11 +26,9 @@ class ContactsFictifs implements ContactsRepository {
 
   static const _delai = Duration(milliseconds: 300);
 
-  @override
-  Future<PageContacts> chercher(FiltreContacts filtre) async {
-    await Future<void>.delayed(_delai);
+  List<Contact> _filtrer(FiltreContacts filtre) {
     final mots = simplifier(filtre.recherche).split(RegExp(r'\s+'));
-    final trouves = [
+    return [
       for (final c in _contacts)
         if ((filtre.statut == null || c.statut == filtre.statut) &&
             (filtre.consentement == null ||
@@ -38,6 +42,12 @@ class ContactsFictifs implements ContactsRepository {
             ))
           c,
     ];
+  }
+
+  @override
+  Future<PageContacts> chercher(FiltreContacts filtre) async {
+    await Future<void>.delayed(_delai);
+    final trouves = _filtrer(filtre);
     const parPage = ContactsRepository.parPage;
     return (
       contacts: trouves.skip(filtre.page * parPage).take(parPage).toList(),
@@ -73,6 +83,7 @@ class ContactsFictifs implements ContactsRepository {
     if (_contacts.any((c) => c.email == contact.email && c.id != contact.id)) {
       throw const AdresseDejaUtilisee();
     }
+    _journal?.noter(ActionAudit.contactEnregistre, contact.email);
     final index = _contacts.indexWhere((c) => c.id == contact.id);
     if (index < 0) {
       if (contact.id.isNotEmpty) throw Exception('Contact supprimé');
@@ -99,8 +110,90 @@ class ContactsFictifs implements ContactsRepository {
   @override
   Future<void> supprimer(String id) async {
     await Future<void>.delayed(_delai);
-    _contacts.where((c) => c.id == id).forEach(_bloquer);
+    for (final contact in _contacts.where((c) => c.id == id)) {
+      _bloquer(contact);
+      _journal?.noter(ActionAudit.contactSupprime, contact.email);
+    }
     _contacts.removeWhere((c) => c.id == id);
+  }
+
+  @override
+  Future<void> desabonner(String id) async {
+    await Future<void>.delayed(_delai);
+    final index = _contacts.indexWhere((c) => c.id == id);
+    if (index < 0) throw Exception('Contact supprimé');
+    _desabonner(index);
+    _journal?.noter(ActionAudit.contactDesabonne, _contacts[index].email);
+  }
+
+  /// Pour les campagnes fictives : ce que le serveur mail remonte.
+  void signaler(String id, StatutContact statut) {
+    final index = _contacts.indexWhere((c) => c.id == id);
+    if (index < 0) return;
+    if (statut == StatutContact.desabonne) {
+      _desabonner(index);
+    } else {
+      _contacts[index] = _contacts[index].avecStatut(statut);
+    }
+  }
+
+  void _desabonner(int index) {
+    final contact = _contacts[index];
+    _contacts[index] = contact.avecStatut(
+      StatutContact.desabonne,
+      consentement: switch (contact.consentement) {
+        null => null,
+        final c => Consentement(
+          base: c.base,
+          date: c.date,
+          canal: c.canal,
+          texte: c.texte,
+          retrait: c.retrait ?? DateTime.now(),
+        ),
+      },
+    );
+  }
+
+  @override
+  Future<({List<AdresseBloquee> adresses, int total})> adressesBloquees(
+    int page,
+  ) async {
+    await Future<void>.delayed(_delai);
+    final toutes = {
+      ..._suppressions,
+      for (final c in _contacts)
+        if (c.statut != StatutContact.actif) c.email: c.statut,
+    };
+    return (
+      adresses: [
+        for (final e
+            in toutes.entries
+                .skip(page * ContactsRepository.parPage)
+                .take(ContactsRepository.parPage))
+          (email: e.key, raison: e.value),
+      ],
+      total: toutes.length,
+    );
+  }
+
+  @override
+  Future<void> bloquer(String email) async {
+    await Future<void>.delayed(_delai);
+    final index = _contacts.indexWhere((c) => c.email == email);
+    if (index < 0) {
+      _suppressions.putIfAbsent(email, () => StatutContact.desabonne);
+    } else if (_contacts[index].statut == StatutContact.actif) {
+      _desabonner(index);
+    }
+    _journal?.noter(ActionAudit.adresseBloquee, email);
+  }
+
+  @override
+  Future<Uint8List> exporter(FiltreContacts filtre) async {
+    await Future<void>.delayed(_delai);
+    final trouves = _filtrer(filtre);
+    _journal?.noter(ActionAudit.contactsExportes, '${trouves.length}');
+    return contactsEnCsv(trouves);
   }
 
   void _bloquer(Contact contact) {
@@ -166,6 +259,7 @@ class ContactsFictifs implements ContactsRepository {
     if (!simulation) {
       _contacts.insertAll(0, nouveaux);
       _dernierId += nouveaux.length;
+      _journal?.noter(ActionAudit.contactsImportes, '${nouveaux.length}');
     }
     return RapportImport(
       nouveaux: nouveaux.length,
@@ -176,7 +270,11 @@ class ContactsFictifs implements ContactsRepository {
 }
 
 extension on Contact {
-  Contact avecStatut(StatutContact statut, {String? id}) => Contact(
+  Contact avecStatut(
+    StatutContact statut, {
+    String? id,
+    Consentement? consentement,
+  }) => Contact(
     id: id ?? this.id,
     email: email,
     prenom: prenom,
@@ -191,7 +289,7 @@ extension on Contact {
     ville: ville,
     tags: tags,
     statut: statut,
-    consentement: consentement,
+    consentement: consentement ?? this.consentement,
   );
 }
 

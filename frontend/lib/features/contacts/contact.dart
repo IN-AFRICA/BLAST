@@ -3,22 +3,43 @@ import 'package:flutter/foundation.dart';
 /// Statut d’envoi d’un contact, tenu à jour par le serveur.
 enum StatutContact { actif, desabonne, rebond, plainte }
 
-enum EtatConsentement { recu, manquant, retire }
+enum EtatConsentement {
+  recu,
 
-/// Preuve du consentement : quand, où et sur quel texte.
+  /// Pas de consentement, mais une exception justifiée.
+  exception,
+  manquant,
+  retire,
+}
+
+/// Ce qui autorise à écrire à une personne (Code du numérique, art. 68 et 69).
+enum BaseLegale {
+  consentement,
+
+  /// Adresse reçue lors d’une vente ou d’une prestation, offres analogues.
+  clientExistant,
+
+  /// Adresse générale d’une personne morale, comme contact@.
+  adresseImpersonnelle,
+}
+
+/// Preuve du consentement : quand, où et sur quel texte. Pour une exception,
+/// [texte] est la justification et [canal] est vide.
 @immutable
 class Consentement {
   const Consentement({
+    this.base = BaseLegale.consentement,
     required this.date,
     required this.canal,
     required this.texte,
     this.retrait,
   });
 
+  final BaseLegale base;
   final DateTime date;
   final String canal;
 
-  /// Texte exact accepté par la personne.
+  /// Texte exact accepté par la personne, ou justification.
   final String texte;
 
   /// Date du retrait, s’il a eu lieu.
@@ -74,12 +95,14 @@ class Contact {
   /// Peut recevoir une campagne. Le serveur le revérifie avant chaque envoi.
   bool get joignable =>
       statut == StatutContact.actif &&
-      etatConsentement == EtatConsentement.recu;
+      (etatConsentement == EtatConsentement.recu ||
+          etatConsentement == EtatConsentement.exception);
 
   EtatConsentement get etatConsentement => switch (consentement) {
     null => EtatConsentement.manquant,
     Consentement(retrait: _?) => EtatConsentement.retire,
-    _ => EtatConsentement.recu,
+    Consentement(base: BaseLegale.consentement) => EtatConsentement.recu,
+    _ => EtatConsentement.exception,
   };
 }
 
@@ -139,6 +162,9 @@ class FiltreContacts {
 class AdresseDejaUtilisee implements Exception {
   const AdresseDejaUtilisee();
 }
+
+/// Adresse de la liste de suppression, et pourquoi elle y est.
+typedef AdresseBloquee = ({String email, StatutContact raison});
 
 /// Une page de résultats, et le nombre total de contacts trouvés.
 typedef PageContacts = ({List<Contact> contacts, int total});

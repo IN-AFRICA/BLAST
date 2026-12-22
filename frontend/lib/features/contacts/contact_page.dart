@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/routing/routes.dart';
+import '../../core/theme/bouton_styles.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/ui/bloc_infos.dart';
 import '../../core/ui/confirmer.dart';
 import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
@@ -86,7 +88,7 @@ class ChargementContact extends ConsumerWidget {
   }
 }
 
-class _Fiche extends StatelessWidget {
+class _Fiche extends ConsumerWidget {
   const _Fiche(this.contact);
 
   final Contact contact;
@@ -100,12 +102,37 @@ class _Fiche extends StatelessWidget {
     StatutContact.actif => switch (contact.etatConsentement) {
       EtatConsentement.manquant => l10n.blocageSansConsentement,
       EtatConsentement.retire => l10n.blocageConsentementRetire,
-      EtatConsentement.recu => null,
+      EtatConsentement.recu || EtatConsentement.exception => null,
     },
   };
 
+  Future<void> _desabonner(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messages = ScaffoldMessenger.of(context);
+    final oui = await confirmer(
+      context,
+      titre: l10n.desabonnerTitre,
+      message: l10n.desabonnerMessage,
+      action: l10n.desabonner,
+      danger: true,
+    );
+    if (!oui || !context.mounted) return;
+    try {
+      await ref.read(contactsRepositoryProvider).desabonner(contact.id);
+    } on Exception {
+      messages.showSnackBar(SnackBar(content: Text(l10n.operationImpossible)));
+      return;
+    }
+    if (!context.mounted) return;
+    ref.read(revisionContactsProvider.notifier).augmenter();
+    ref.invalidate(contactProvider(contact.id));
+    messages.showSnackBar(
+      SnackBar(content: Text(l10n.desabonnementEnregistre)),
+    );
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final dates = MaterialLocalizations.of(context);
@@ -160,85 +187,45 @@ class _Fiche extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: Espace.l),
-              _Bloc(l10n.activite, [
+              BlocInfos(l10n.activite, [
                 (l10n.entreprise, contact.entreprise),
                 (l10n.poste, contact.poste),
                 (l10n.secteur, contact.secteur),
                 (l10n.tailleEntreprise, contact.taille),
                 (l10n.categorie, contact.categorie),
               ]),
-              _Bloc(l10n.localisation, [
+              BlocInfos(l10n.localisation, [
                 (l10n.ville, contact.ville),
                 (l10n.province, contact.province),
                 (l10n.pays, contact.pays),
               ]),
-              _Bloc(l10n.centresInteret, [
+              BlocInfos(l10n.centresInteret, [
                 (l10n.centresInteret, contact.tags.join(', ')),
               ]),
-              _Bloc(l10n.consentement, [
+              BlocInfos(l10n.consentement, [
                 (l10n.etat, contact.etatConsentement.libelle(l10n)),
                 if (consentement != null) ...[
                   (l10n.date, dates.formatShortDate(consentement.date)),
-                  (l10n.canal, consentement.canal),
-                  (l10n.texteAccepte, consentement.texte),
+                  if (consentement.base == BaseLegale.consentement) ...[
+                    (l10n.canal, consentement.canal),
+                    (l10n.texteAccepte, consentement.texte),
+                  ] else ...[
+                    (l10n.motif, consentement.base.libelle(l10n)),
+                    (l10n.justification, consentement.texte),
+                  ],
                   if (consentement.retrait case final retrait?)
                     (l10n.dateRetrait, dates.formatShortDate(retrait)),
                 ],
               ]),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Carte titrée d’informations, sous la forme libellé et valeur.
-class _Bloc extends StatelessWidget {
-  const _Bloc(this.titre, this.lignes);
-
-  final String titre;
-  final List<(String, String)> lignes;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Espace.m),
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(Espace.l),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(titre, style: text.titleLarge),
-              for (final (libelle, valeur) in lignes) ...[
-                const SizedBox(height: Espace.s),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Espace.m,
-                  children: [
-                    // Le titre suffit quand la carte n’a que cette valeur.
-                    if (libelle != titre)
-                      Expanded(
-                        flex: 2,
-                        child: Text(libelle, style: text.bodySmall),
-                      ),
-                    Expanded(
-                      flex: 3,
-                      child: Text(
-                        valeur.isEmpty ? l10n.nonRenseigne : valeur,
-                        style: text.bodySmall!.copyWith(
-                          color: valeur.isEmpty
-                              ? BrandColors.encreIndice
-                              : BrandColors.encre,
-                        ),
-                      ),
-                    ),
-                  ],
+              if (contact.statut == StatutContact.actif)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    style: BoutonStyles.lienDanger,
+                    onPressed: () => _desabonner(context, ref),
+                    child: Text(l10n.enregistrerDesabonnement),
+                  ),
                 ),
-              ],
             ],
           ),
         ),

@@ -104,13 +104,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sends, clicks, bounces and unsubscribes will appear here after the first campaign.';
 
   @override
-  String get administrationVideTitre => 'No users';
-
-  @override
-  String get administrationVideMessage =>
-      'Users, their roles and the audit log will appear here.';
-
-  @override
   String get connexionTitre => 'Sign in';
 
   @override
@@ -150,11 +143,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compte => 'Account';
-
-  @override
-  String compteConnecte(String email) {
-    return 'Signed in as $email';
-  }
 
   @override
   String get seDeconnecter => 'Sign out';
@@ -588,8 +576,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get importAvecConsentement =>
-      'Proof of consent is recorded on each contact.';
+  String get importAvecConsentement => 'The proof is recorded on each contact.';
 
   @override
   String get importSansConsentement =>
@@ -909,7 +896,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The sender and the unsubscribe link are added to every message.';
 
   @override
-  String get modeleInvalide => 'Fix the highlighted fields.';
+  String get champsACorriger => 'Fix the highlighted fields.';
 
   @override
   String get modificationsNonEnregistrees => 'Unsaved changes';
@@ -931,4 +918,735 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supprimerModeleMessage => 'Campaigns already sent do not change.';
+
+  @override
+  String compteConnecteRole(String email, String role) {
+    return '$email, $role';
+  }
+
+  @override
+  String get roleAdministrateur => 'Administrator';
+
+  @override
+  String get roleGestionnaire => 'Manager';
+
+  @override
+  String get roleAnalyste => 'Analyst';
+
+  @override
+  String get codeTitre => 'Verification code';
+
+  @override
+  String get codeAide =>
+      'Open your authenticator app and enter the 6 digit code.';
+
+  @override
+  String get code => 'Code';
+
+  @override
+  String get codeSixChiffres => 'Enter the 6 digits of the code.';
+
+  @override
+  String get codeRefuse => 'This code is not valid.';
+
+  @override
+  String get tropDEssais =>
+      'Too many attempts. Wait a few minutes before trying again.';
+
+  @override
+  String get doubleAuth => 'Two factor authentication';
+
+  @override
+  String get doubleAuthActive => 'A code is required at each sign in.';
+
+  @override
+  String get doubleAuthInactive =>
+      'Protects your account even if your password is stolen.';
+
+  @override
+  String get doubleAuthCle =>
+      'Add this key to your authenticator app, then enter the code it shows.';
+
+  @override
+  String get activer => 'Turn on';
+
+  @override
+  String get desactiver => 'Turn off';
+
+  @override
+  String get copier => 'Copy';
+
+  @override
+  String get copie => 'Copied.';
+
+  @override
+  String get desactiverDoubleAuthTitre => 'Turn off two factor authentication?';
+
+  @override
+  String get desactiverDoubleAuthMessage =>
+      'Your password alone will be enough to sign in.';
+
+  @override
+  String get consentementException => 'Exception';
+
+  @override
+  String get exceptionClient => 'Exception: existing customer';
+
+  @override
+  String get exceptionClientDetail =>
+      'Address received during a sale or service, for similar offers.';
+
+  @override
+  String get exceptionImpersonnelle => 'Exception: generic company address';
+
+  @override
+  String get exceptionImpersonnelleDetail =>
+      'General address, such as contact@, with no personal name.';
+
+  @override
+  String get justification => 'Justification';
+
+  @override
+  String get justificationAide =>
+      'For example: the invoice number or where the address comes from.';
+
+  @override
+  String get motif => 'Reason';
+
+  @override
+  String get enregistrerDesabonnement => 'Record an unsubscribe request';
+
+  @override
+  String get desabonner => 'Unsubscribe';
+
+  @override
+  String get desabonnerTitre => 'Unsubscribe this contact?';
+
+  @override
+  String get desabonnerMessage =>
+      'Use this when the person asks by phone or by post. They will no longer receive any campaign, and you cannot undo this.';
+
+  @override
+  String get desabonnementEnregistre => 'Unsubscribe request recorded.';
+
+  @override
+  String get adressesBloquees => 'Blocked addresses';
+
+  @override
+  String get adressesBloqueesAide =>
+      'These addresses will no longer receive any campaign, even if the contact is added again.';
+
+  @override
+  String get aucuneAdresseBloquee => 'No blocked addresses';
+
+  @override
+  String get bloquer => 'Block';
+
+  @override
+  String get bloquerAdresseTitre => 'Block an address';
+
+  @override
+  String get bloquerAdresseMessage =>
+      'It will no longer receive any campaign. You cannot undo this.';
+
+  @override
+  String adresseBloquee(String email) {
+    return '$email is blocked.';
+  }
+
+  @override
+  String get autresActions => 'More actions';
+
+  @override
+  String get exporterTout => 'Export all contacts';
+
+  @override
+  String get exporterResultats => 'Export these results';
+
+  @override
+  String get contactsExportes => 'Contacts exported.';
+
+  @override
+  String dateEtHeure(String date, String heure) {
+    return '$date at $heure';
+  }
+
+  @override
+  String get campagne => 'Campaign';
+
+  @override
+  String get creerCampagne => 'Create a campaign';
+
+  @override
+  String get nouvelleCampagne => 'New campaign';
+
+  @override
+  String get modifierCampagne => 'Edit campaign';
+
+  @override
+  String get nomCampagne => 'Campaign name';
+
+  @override
+  String get nomCampagneAide => 'For you only: recipients do not see it.';
+
+  @override
+  String get modele => 'Template';
+
+  @override
+  String get destinataires => 'Recipients';
+
+  @override
+  String get destinatairesAide =>
+      'Only reachable contacts will receive the message.';
+
+  @override
+  String get tousLesContacts => 'All contacts';
+
+  @override
+  String get segmentSupprimeChoisi => 'Deleted segment';
+
+  @override
+  String get modeleSupprimeChoisi => 'Deleted template';
+
+  @override
+  String get rythmeEnvoi => 'Sending pace';
+
+  @override
+  String get rythmeEnvoiAide =>
+      'Sending gradually protects your domain’s reputation.';
+
+  @override
+  String get parLot => 'Messages per batch';
+
+  @override
+  String get pauseMinutes => 'Pause between batches (minutes)';
+
+  @override
+  String rythme(String messages, String minutes) {
+    return '$messages messages, then a $minutes min pause';
+  }
+
+  @override
+  String nombreEntre(String min, String max) {
+    return 'Enter a number between $min and $max.';
+  }
+
+  @override
+  String get campagneEnregistrerAide => 'Nothing is sent before you launch.';
+
+  @override
+  String get campagneEnregistree => 'Campaign saved.';
+
+  @override
+  String get campagneSansModele =>
+      'A campaign sends a template: create one first.';
+
+  @override
+  String get campagneNonModifiable => 'This campaign can no longer be edited';
+
+  @override
+  String get campagneNonModifiableMessage => 'Only a draft can be edited.';
+
+  @override
+  String get campagneIntrouvable => 'Campaign not found';
+
+  @override
+  String get campagneIntrouvableMessage => 'It may have been deleted.';
+
+  @override
+  String get supprimerCampagneTitre => 'Delete this campaign?';
+
+  @override
+  String get supprimerCampagneMessage =>
+      'The draft will be deleted. The template and the segment are kept.';
+
+  @override
+  String get campagneSupprimee => 'Campaign deleted.';
+
+  @override
+  String get etatBrouillon => 'Draft';
+
+  @override
+  String get etatProgrammee => 'Scheduled';
+
+  @override
+  String get etatEnCours => 'Sending';
+
+  @override
+  String get etatEnPause => 'Paused';
+
+  @override
+  String get etatTerminee => 'Finished';
+
+  @override
+  String get etatAnnulee => 'Stopped';
+
+  @override
+  String get envoiEnAttente => 'Pending';
+
+  @override
+  String get envoiEnvoye => 'Sent';
+
+  @override
+  String get envoiRebond => 'Bounced';
+
+  @override
+  String get envoiIgnore => 'Not sent';
+
+  @override
+  String get envoiAnnule => 'Cancelled';
+
+  @override
+  String departLe(String date) {
+    return 'Starts on $date';
+  }
+
+  @override
+  String traitesSur(int traites, int total) {
+    final intl.NumberFormat traitesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String traitesString = traitesNumberFormat.format(traites);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$traitesString of $totalString recipients processed';
+  }
+
+  @override
+  String envoyesLe(int nombre, String date) {
+    final intl.NumberFormat nombreNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String nombreString = nombreNumberFormat.format(nombre);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      nombre,
+      locale: localeName,
+      other: '$nombreString messages sent',
+      one: '$nombreString message sent',
+      zero: 'No messages sent',
+    );
+    return '$_temp0, launched on $date';
+  }
+
+  @override
+  String get resume => 'Summary';
+
+  @override
+  String get dernierTest => 'Last test';
+
+  @override
+  String get lanceeLe => 'Launched on';
+
+  @override
+  String get termineeLe => 'Finished on';
+
+  @override
+  String get annuleeLe => 'Stopped on';
+
+  @override
+  String get envoyer => 'Send';
+
+  @override
+  String get envoyerTest => 'Send a test';
+
+  @override
+  String get testAide =>
+      'The message is sent with the details of a sample contact. Check the layout and the links.';
+
+  @override
+  String get testAdresses => 'Addresses, separated by commas';
+
+  @override
+  String get testMaximum => 'Five addresses at most.';
+
+  @override
+  String testEnvoye(String adresses) {
+    return 'Test sent to $adresses.';
+  }
+
+  @override
+  String get lancer => 'Launch';
+
+  @override
+  String get programmer => 'Schedule';
+
+  @override
+  String get lancerTitre => 'Launch the campaign?';
+
+  @override
+  String lancerMessage(int joignables) {
+    final intl.NumberFormat joignablesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String joignablesString = joignablesNumberFormat.format(joignables);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      joignables,
+      locale: localeName,
+      other: '$joignablesString contacts will receive this message.',
+      one: '$joignablesString contact will receive this message.',
+    );
+    return '$_temp0 A message cannot be recalled once sent.';
+  }
+
+  @override
+  String get sansTest => 'No test has been sent with the current content.';
+
+  @override
+  String get lancerMaintenant => 'Now';
+
+  @override
+  String get lancerPlusTard => 'Later';
+
+  @override
+  String get choisirDate => 'Choose the date and time';
+
+  @override
+  String get heureAppareil => 'In this device’s time zone.';
+
+  @override
+  String get dateFuture => 'Choose a date in the future.';
+
+  @override
+  String get campagneLancee => 'Campaign launched.';
+
+  @override
+  String get campagneProgrammee => 'Campaign scheduled.';
+
+  @override
+  String get lancementSansModele =>
+      'The template was deleted. Edit the campaign to choose another one.';
+
+  @override
+  String get lancementSansSegment =>
+      'The segment was deleted. Edit the campaign to choose another one.';
+
+  @override
+  String get lancementSansContact =>
+      'No contact in this segment can receive the message.';
+
+  @override
+  String get suspendre => 'Pause';
+
+  @override
+  String get reprendre => 'Resume';
+
+  @override
+  String get arreterEnvoi => 'Stop sending';
+
+  @override
+  String get annulerEnvoiTitre => 'Stop sending?';
+
+  @override
+  String get annulerEnvoiMessage =>
+      'Pending messages will not be sent, and you cannot resume. For an interruption, pause instead.';
+
+  @override
+  String get envoiArrete => 'Sending stopped.';
+
+  @override
+  String get envoiSuspendu => 'Sending paused.';
+
+  @override
+  String get envoiRepris => 'Sending resumed.';
+
+  @override
+  String get annulerProgrammation => 'Cancel schedule';
+
+  @override
+  String get programmationAnnulee => 'The campaign is a draft again.';
+
+  @override
+  String get aucunDestinataire => 'No recipients in this state.';
+
+  @override
+  String get aClique => 'Clicked';
+
+  @override
+  String get statEnvoyes => 'Sent';
+
+  @override
+  String get statClics => 'Clicks';
+
+  @override
+  String get statDesabonnements => 'Unsubscribes';
+
+  @override
+  String get statRebonds => 'Bounces';
+
+  @override
+  String get statPlaintes => 'Complaints';
+
+  @override
+  String get statOuvertures => 'Opens';
+
+  @override
+  String dontRemis(int nombre) {
+    final intl.NumberFormat nombreNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String nombreString = nombreNumberFormat.format(nombre);
+
+    return '$nombreString delivered';
+  }
+
+  @override
+  String partDesRemis(String taux) {
+    return '$taux of delivered';
+  }
+
+  @override
+  String partDesEnvoyes(String taux) {
+    return '$taux of sent';
+  }
+
+  @override
+  String get indicatif => 'Indicative';
+
+  @override
+  String get toutVoir => 'View all';
+
+  @override
+  String get campagnesRecentes => 'Recent campaigns';
+
+  @override
+  String get periodeMois => 'Last 30 days';
+
+  @override
+  String get periodeTrimestre => 'Last 90 days';
+
+  @override
+  String get periodeAnnee => 'Last 12 months';
+
+  @override
+  String get tauxClicTitre => 'Click rate by campaign';
+
+  @override
+  String get tauxClicAide =>
+      'Share of delivered messages with at least one click.';
+
+  @override
+  String clicsSurRemis(int nombre, int total) {
+    final intl.NumberFormat nombreNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String nombreString = nombreNumberFormat.format(nombre);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$nombreString of $totalString delivered messages';
+  }
+
+  @override
+  String get detailCampagnes => 'Details by campaign';
+
+  @override
+  String get ouverturesAide =>
+      'Opens are indicative: many mail services block or distort them. Rely on clicks instead.';
+
+  @override
+  String get plaintesASurveiller => 'Complaints to watch';
+
+  @override
+  String get plaintesGraves => 'Too many complaints';
+
+  @override
+  String plaintesAide(String taux) {
+    return '$taux of delivered messages were reported as spam. Stay under 0.1%: from 0.3%, mail services block your messages.';
+  }
+
+  @override
+  String get utilisateurs => 'Users';
+
+  @override
+  String get utilisateursAide =>
+      'Tap an account to change its role or turn it off.';
+
+  @override
+  String get inviter => 'Invite';
+
+  @override
+  String get inviterTitre => 'Invite someone';
+
+  @override
+  String get inviterAide =>
+      'They will receive a link to choose their password.';
+
+  @override
+  String get envoyerInvitation => 'Send invitation';
+
+  @override
+  String get invitationEnvoyee => 'Invitation sent.';
+
+  @override
+  String get nomComplet => 'Full name';
+
+  @override
+  String get votreCompte => 'Your account';
+
+  @override
+  String get compteActif => 'Account active';
+
+  @override
+  String get compteActifAide => 'A deactivated account can no longer sign in.';
+
+  @override
+  String get compteDesactive => 'Deactivated';
+
+  @override
+  String get compteModifie => 'Account updated.';
+
+  @override
+  String get compteExistant => 'An account already uses this address.';
+
+  @override
+  String get dernierAdministrateur =>
+      'At least one active administrator must remain.';
+
+  @override
+  String get roleAdministrateurDetail =>
+      'Everything, including export, users and the log.';
+
+  @override
+  String get roleGestionnaireDetail =>
+      'Contacts, segments, templates, campaigns and statistics.';
+
+  @override
+  String get roleAnalysteDetail => 'Statistics only.';
+
+  @override
+  String get domaines => 'Sending domains';
+
+  @override
+  String get domainesAide =>
+      'Mail services check that your messages really come from your domain.';
+
+  @override
+  String get domaine => 'Domain';
+
+  @override
+  String get domaineAide =>
+      'A subdomain used only for campaigns protects your usual address, for example news.yourdomain.com.';
+
+  @override
+  String get domaineInvalide =>
+      'Enter a domain, for example news.yourdomain.com.';
+
+  @override
+  String get domaineExistant => 'This domain is already in the list.';
+
+  @override
+  String get ajouterDomaine => 'Add a domain';
+
+  @override
+  String get aucunDomaine => 'No domain. Add one to send campaigns.';
+
+  @override
+  String get aConfigurer => 'To set up';
+
+  @override
+  String get verifie => 'Verified';
+
+  @override
+  String get dnsAide =>
+      'Create these records with your domain host, then verify. It may take a few hours.';
+
+  @override
+  String get supprimerDomaineTitre => 'Delete this domain?';
+
+  @override
+  String get supprimerDomaineMessage =>
+      'Blast will no longer send messages from this domain.';
+
+  @override
+  String get domaineSupprime => 'Domain deleted.';
+
+  @override
+  String get journal => 'Audit log';
+
+  @override
+  String get journalAide =>
+      'Who did what, and when. The log cannot be changed.';
+
+  @override
+  String get journalVide => 'No action of this kind.';
+
+  @override
+  String get actualiser => 'Refresh';
+
+  @override
+  String get action => 'Action';
+
+  @override
+  String auteurEtDate(String auteur, String date) {
+    return '$auteur, on $date';
+  }
+
+  @override
+  String get auditConnexion => 'Sign in';
+
+  @override
+  String get auditContactEnregistre => 'Contact saved';
+
+  @override
+  String get auditContactSupprime => 'Contact deleted';
+
+  @override
+  String get auditContactDesabonne => 'Contact unsubscribed';
+
+  @override
+  String get auditAdresseBloquee => 'Address blocked';
+
+  @override
+  String get auditContactsImportes => 'Contacts imported';
+
+  @override
+  String get auditContactsExportes => 'Contacts exported';
+
+  @override
+  String get auditSegmentEnregistre => 'Segment saved';
+
+  @override
+  String get auditSegmentSupprime => 'Segment deleted';
+
+  @override
+  String get auditModeleEnregistre => 'Template saved';
+
+  @override
+  String get auditModeleSupprime => 'Template deleted';
+
+  @override
+  String get auditCampagneEnregistree => 'Campaign saved';
+
+  @override
+  String get auditCampagneSupprimee => 'Campaign deleted';
+
+  @override
+  String get auditCampagneTestee => 'Test sent';
+
+  @override
+  String get auditCampagneLancee => 'Campaign launched';
+
+  @override
+  String get auditCampagneProgrammee => 'Campaign scheduled';
+
+  @override
+  String get auditCampagneSuspendue => 'Campaign paused';
+
+  @override
+  String get auditCampagneReprise => 'Campaign resumed';
+
+  @override
+  String get auditCampagneAnnulee => 'Campaign stopped';
+
+  @override
+  String get auditUtilisateurInvite => 'User invited';
+
+  @override
+  String get auditUtilisateurModifie => 'User updated';
+
+  @override
+  String get auditDomaineAjoute => 'Domain added';
+
+  @override
+  String get auditDomaineSupprime => 'Domain deleted';
 }
