@@ -1,11 +1,11 @@
 {
-    "name": "blast",
-    "short_name": "blast",
+    "name": "Blast",
+    "short_name": "Blast",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#004AAD",
+    "description": "Blast, la diffusion d’e-mails d’IN AFRICA.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

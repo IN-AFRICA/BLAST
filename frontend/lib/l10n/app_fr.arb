@@ -1,0 +1,16 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Blast",
+  "accueilSlogan": "La diffusion d’e-mails d’IN AFRICA.",
+  "@accueilSlogan": { "description": "Phrase sous le nom de l’application, sur l’accueil." },
+  "parametres": "Paramètres",
+  "langue": "Langue",
+  "langueDescription": "Langue de l’interface de Blast, sur cet appareil.",
+  "langueAppareil": "Langue de l’appareil",
+  "@langueAppareil": { "description": "Option qui suit la langue du téléphone ou de l’ordinateur." },
+  "langueEnregistree": "Langue enregistrée.",
+  "annuler": "Annuler",
+  "developpement": "Développement",
+  "designSystem": "Design system",
+  "designSystemDescription": "Couleurs, textes et composants de l’identité IN AFRICA."
+}

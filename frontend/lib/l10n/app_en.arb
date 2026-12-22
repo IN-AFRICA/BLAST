@@ -1,0 +1,14 @@
+{
+  "@@locale": "en",
+  "appTitle": "Blast",
+  "accueilSlogan": "IN AFRICA’s email broadcasting.",
+  "parametres": "Settings",
+  "langue": "Language",
+  "langueDescription": "Language of the Blast interface on this device.",
+  "langueAppareil": "Device language",
+  "langueEnregistree": "Language saved.",
+  "annuler": "Cancel",
+  "developpement": "Development",
+  "designSystem": "Design system",
+  "designSystemDescription": "Colours, text and components of the IN AFRICA identity."
+}

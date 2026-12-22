@@ -1,30 +1,63 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:blast/core/settings/langue.dart';
 import 'package:blast/main.dart';
 
+Future<SharedPreferences> _lancer(
+  WidgetTester tester,
+  Map<String, Object> enregistre,
+) async {
+  SharedPreferences.setMockInitialValues(enregistre);
+  final preferences = await SharedPreferences.getInstance();
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [preferencesProvider.overrideWithValue(preferences)],
+      child: const BlastApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return preferences;
+}
+
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets(
+    'L’accueil est en français si Blast ne parle pas la langue de l’appareil',
+    (tester) async {
+      tester.platformDispatcher.localesTestValue = const [Locale('ln')];
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+      await _lancer(tester, {});
+      expect(find.text('Blast'), findsOneWidget);
+      expect(find.text('La diffusion d’e-mails d’IN AFRICA.'), findsOneWidget);
+    },
+  );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('La langue choisie dans les paramètres est gardée', (
+    tester,
+  ) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('fr')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    final preferences = await _lancer(tester, {});
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.tap(find.byTooltip('Paramètres'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Language saved.'), findsOneWidget);
+    expect(preferences.getString('langue'), 'en');
+
+    await tester.tap(find.text('Device language'));
+    await tester.pumpAndSettle();
+    expect(find.text('Paramètres'), findsOneWidget);
+    expect(preferences.getString('langue'), isNull);
+  });
+
+  testWidgets('Une langue enregistrée s’applique au démarrage', (tester) async {
+    await _lancer(tester, {'langue': 'en'});
+    expect(find.text('IN AFRICA’s email broadcasting.'), findsOneWidget);
   });
 }
