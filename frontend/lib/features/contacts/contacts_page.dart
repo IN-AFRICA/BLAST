@@ -9,6 +9,7 @@ import '../../core/routing/routes.dart';
 import '../../core/theme/bouton_styles.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../core/ui/etiquette.dart';
 import '../../core/ui/filtre_menu.dart';
@@ -145,15 +146,7 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
     double marge,
   ) {
     if (page.hasError && !page.isLoading) {
-      return EtatVide(
-        icone: Icons.cloud_off_outlined,
-        titre: l10n.chargementImpossible,
-        message: l10n.chargementImpossibleMessage,
-        action: FilledButton.tonal(
-          onPressed: () => ref.invalidate(contactsProvider),
-          child: Text(l10n.reessayer),
-        ),
-      );
+      return EtatErreur(onReessayer: () => ref.invalidate(contactsProvider));
     }
     final resultats = page.value;
     if (resultats == null) return const SizedBox.shrink();

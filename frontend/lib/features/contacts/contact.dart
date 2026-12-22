@@ -66,6 +66,11 @@ class Contact {
   /// L’adresse quand le nom est inconnu.
   String get nomAffiche => nom.isEmpty ? email : nom;
 
+  /// Peut recevoir une campagne. Le serveur le revérifie avant chaque envoi.
+  bool get joignable =>
+      statut == StatutContact.actif &&
+      etatConsentement == EtatConsentement.recu;
+
   EtatConsentement get etatConsentement => switch (consentement) {
     null => EtatConsentement.manquant,
     Consentement(retrait: _?) => EtatConsentement.retire,
@@ -136,6 +141,7 @@ typedef PageContacts = ({List<Contact> contacts, int total});
 /// Valeurs déjà utilisées, proposées dans les filtres et le formulaire.
 typedef ChoixFiltres = ({
   List<String> secteurs,
+  List<String> tailles,
   List<String> categories,
   List<String> villes,
   List<String> provinces,

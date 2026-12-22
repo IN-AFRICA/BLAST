@@ -6,6 +6,7 @@ import '../../core/routing/routes.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/confirmer.dart';
+import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../core/ui/etiquette.dart';
 import '../../l10n/app_localizations.dart';
@@ -38,8 +39,7 @@ class ContactPage extends ConsumerWidget {
       return;
     }
     if (!context.mounted) return;
-    ref.invalidate(contactsProvider);
-    ref.invalidate(choixFiltresProvider);
+    ref.read(revisionContactsProvider.notifier).augmenter();
     router.go(Routes.contacts);
     messages.showSnackBar(SnackBar(content: Text(l10n.contactSupprime)));
   }
@@ -87,14 +87,8 @@ class ChargementContact extends ConsumerWidget {
       AsyncValue(isLoading: true) => const Center(
         child: CircularProgressIndicator(),
       ),
-      AsyncValue(hasError: true) => EtatVide(
-        icone: Icons.cloud_off_outlined,
-        titre: l10n.chargementImpossible,
-        message: l10n.chargementImpossibleMessage,
-        action: FilledButton.tonal(
-          onPressed: () => ref.invalidate(contactProvider(id)),
-          child: Text(l10n.reessayer),
-        ),
+      AsyncValue(hasError: true) => EtatErreur(
+        onReessayer: () => ref.invalidate(contactProvider(id)),
       ),
       _ => EtatVide(
         icone: Icons.person_off_outlined,

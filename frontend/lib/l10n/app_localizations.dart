@@ -1093,6 +1093,228 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'La fiche sera définitivement supprimée. Si l’adresse est désabonnée, signalée ou en rebond, elle restera bloquée.'**
   String get supprimerContactMessage;
+
+  /// No description provided for @creer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer'**
+  String get creer;
+
+  /// No description provided for @creerSegment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un segment'**
+  String get creerSegment;
+
+  /// No description provided for @nouveauSegment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau segment'**
+  String get nouveauSegment;
+
+  /// No description provided for @modifierSegment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le segment'**
+  String get modifierSegment;
+
+  /// No description provided for @nomSegment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du segment'**
+  String get nomSegment;
+
+  /// No description provided for @nomSegmentObligatoire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez un nom à ce segment.'**
+  String get nomSegmentObligatoire;
+
+  /// No description provided for @segmentContactsQui.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contacts du segment'**
+  String get segmentContactsQui;
+
+  /// No description provided for @remplissent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ils remplissent'**
+  String get remplissent;
+
+  /// No description provided for @liaisonToutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'ET : toutes ces conditions'**
+  String get liaisonToutes;
+
+  /// No description provided for @liaisonAuMoinsUne.
+  ///
+  /// In fr, this message translates to:
+  /// **'OU : au moins une condition'**
+  String get liaisonAuMoinsUne;
+
+  /// No description provided for @liaisonAucune.
+  ///
+  /// In fr, this message translates to:
+  /// **'SAUF : aucune condition'**
+  String get liaisonAucune;
+
+  /// No description provided for @liaisonEt.
+  ///
+  /// In fr, this message translates to:
+  /// **'et'**
+  String get liaisonEt;
+
+  /// No description provided for @liaisonOu.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou'**
+  String get liaisonOu;
+
+  /// No description provided for @condition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Condition'**
+  String get condition;
+
+  /// No description provided for @groupe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupe'**
+  String get groupe;
+
+  /// No description provided for @retirerCondition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la condition'**
+  String get retirerCondition;
+
+  /// No description provided for @retirerGroupe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer le groupe'**
+  String get retirerGroupe;
+
+  /// No description provided for @groupeVide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez au moins une condition.'**
+  String get groupeVide;
+
+  /// No description provided for @information.
+  ///
+  /// In fr, this message translates to:
+  /// **'Information'**
+  String get information;
+
+  /// No description provided for @estLUnDe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Est l’un de'**
+  String get estLUnDe;
+
+  /// No description provided for @contient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contient'**
+  String get contient;
+
+  /// No description provided for @valeurObligatoire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez au moins une valeur.'**
+  String get valeurObligatoire;
+
+  /// No description provided for @texteConditionObligatoire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez un texte.'**
+  String get texteConditionObligatoire;
+
+  /// No description provided for @resumeParmi.
+  ///
+  /// In fr, this message translates to:
+  /// **'{champ} : {valeurs}'**
+  String resumeParmi(String champ, String valeurs);
+
+  /// No description provided for @resumeContient.
+  ///
+  /// In fr, this message translates to:
+  /// **'{champ} contient « {valeurs} »'**
+  String resumeContient(String champ, String valeurs);
+
+  /// No description provided for @resumeSauf.
+  ///
+  /// In fr, this message translates to:
+  /// **'sauf {regles}'**
+  String resumeSauf(String regles);
+
+  /// No description provided for @resumeTousSauf.
+  ///
+  /// In fr, this message translates to:
+  /// **'tous les contacts sauf {regles}'**
+  String resumeTousSauf(String regles);
+
+  /// No description provided for @audience.
+  ///
+  /// In fr, this message translates to:
+  /// **'{joignables, plural, =0{Aucun contact joignable} one{{joignables} contact joignable} other{{joignables} contacts joignables}} sur {total}'**
+  String audience(int joignables, int total);
+
+  /// No description provided for @audienceIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Complétez les conditions pour voir l’audience.'**
+  String get audienceIncomplete;
+
+  /// No description provided for @audienceEnCalcul.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calcul de l’audience…'**
+  String get audienceEnCalcul;
+
+  /// No description provided for @audienceImpossible.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’audience n’a pas pu être calculée.'**
+  String get audienceImpossible;
+
+  /// No description provided for @segmentEnregistre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Segment enregistré.'**
+  String get segmentEnregistre;
+
+  /// No description provided for @segmentSupprime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Segment supprimé.'**
+  String get segmentSupprime;
+
+  /// No description provided for @segmentIntrouvable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Segment introuvable'**
+  String get segmentIntrouvable;
+
+  /// No description provided for @segmentIntrouvableMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il a peut-être été supprimé.'**
+  String get segmentIntrouvableMessage;
+
+  /// No description provided for @supprimerSegmentTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce segment ?'**
+  String get supprimerSegmentTitre;
+
+  /// No description provided for @supprimerSegmentMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les contacts du segment ne sont pas supprimés.'**
+  String get supprimerSegmentMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -10,6 +10,9 @@ class ContactsFictifs implements ContactsRepository {
 
   final List<Contact> _contacts = List.generate(64, _contact);
 
+  /// Pour les segments fictifs, qui comptent sur les mêmes contacts.
+  List<Contact> get tous => List.unmodifiable(_contacts);
+
   /// Liste de suppression : adresses à ne plus solliciter, même sans fiche.
   final Map<String, StatutContact> _suppressions = {};
 
@@ -50,9 +53,11 @@ class ContactsFictifs implements ContactsRepository {
   @override
   Future<ChoixFiltres> choixFiltres() async {
     List<String> uniques(Iterable<String> valeurs) =>
-        valeurs.where((v) => v.isNotEmpty).toSet().toList()..sort();
+        valeurs.where((v) => v.isNotEmpty).toSet().toList()
+          ..sort((a, b) => simplifier(a).compareTo(simplifier(b)));
     return (
       secteurs: uniques(_contacts.map((c) => c.secteur)),
+      tailles: uniques(_contacts.map((c) => c.taille)),
       categories: uniques(_contacts.map((c) => c.categorie)),
       villes: uniques(_contacts.map((c) => c.ville)),
       provinces: uniques(_contacts.map((c) => c.province)),

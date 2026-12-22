@@ -9,6 +9,8 @@ abstract final class Routes {
   static String contact(String id) => '$contacts/${Uri.encodeComponent(id)}';
   static String modifierContact(String id) => '${contact(id)}/modifier';
   static const segments = '/segments';
+  static const nouveauSegment = '$segments/nouveau';
+  static String segment(String id) => '$segments/${Uri.encodeComponent(id)}';
   static const campagnes = '/campagnes';
   static const modeles = '/modeles';
   static const statistiques = '/statistiques';

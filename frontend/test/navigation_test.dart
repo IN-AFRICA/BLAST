@@ -18,7 +18,7 @@ void main() {
 
     for (final (section, contenu) in [
       ('Contacts', 'Rechercher un contact'),
-      ('Segments', 'Aucun segment'),
+      ('Segments', 'Entreprises minières du Katanga'),
       ('Campagnes', 'Aucune campagne'),
       ('Modèles', 'Aucun modèle'),
       ('Statistiques', 'Aucune statistique'),
@@ -44,7 +44,7 @@ void main() {
     expect(find.text('Segments'), findsNothing);
     await tester.tap(find.byTooltip('Segments'));
     await tester.pumpAndSettle();
-    expect(find.text('Aucun segment'), findsOneWidget);
+    expect(find.text('Entreprises minières du Katanga'), findsOneWidget);
   });
 
   testWidgets('Sur téléphone, les autres sections sont sous « Plus »', (

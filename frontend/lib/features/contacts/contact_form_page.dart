@@ -7,7 +7,7 @@ import '../../core/texte.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/champ_suggere.dart';
-import '../../core/ui/confirmer.dart';
+import '../../core/ui/garde_modifications.dart';
 import '../../l10n/app_localizations.dart';
 import 'contact.dart';
 import 'contact_page.dart';
@@ -164,8 +164,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
           .read(contactsRepositoryProvider)
           .enregistrer(contact);
       if (!mounted) return;
-      ref.invalidate(contactsProvider);
-      ref.invalidate(choixFiltresProvider);
+      ref.read(revisionContactsProvider.notifier).augmenter();
       ref.invalidate(contactProvider(enregistre.id));
       router.go(Routes.contact(enregistre.id));
       messages.showSnackBar(SnackBar(content: Text(l10n.contactEnregistre)));
@@ -182,22 +181,6 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
     });
     // Montre l’adresse refusée sous son champ.
     _valider();
-  }
-
-  Future<void> _quitter() async {
-    final l10n = AppLocalizations.of(context);
-    final oui = await confirmer(
-      context,
-      titre: l10n.abandonnerTitre,
-      message: l10n.abandonnerMessage,
-      action: l10n.abandonner,
-      danger: true,
-    );
-    if (!oui || !mounted) return;
-    setState(() => _modifie = false);
-    // PopScope doit d’abord se reconstruire pour autoriser le retour.
-    await WidgetsBinding.instance.endOfFrame;
-    if (mounted) Navigator.of(context).pop();
   }
 
   String? _validerEmail(String? valeur) {
@@ -229,11 +212,9 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
       suggestions: suggestions ?? const [],
     );
 
-    return PopScope(
-      canPop: !_modifie && !_enCours,
-      onPopInvokedWithResult: (sorti, _) {
-        if (!sorti && !_enCours) _quitter();
-      },
+    return GardeModifications(
+      modifie: _modifie,
+      enCours: _enCours,
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(Espace.l),
         child: Center(
@@ -260,7 +241,11 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                     simple(_entreprise, l10n.entreprise),
                     simple(_poste, l10n.poste),
                     suggere(_secteur, l10n.secteur, choix?.secteurs),
-                    suggere(_taille, l10n.tailleEntreprise, _tailles),
+                    suggere(
+                      _taille,
+                      l10n.tailleEntreprise,
+                      {..._tailles, ...?choix?.tailles}.toList(),
+                    ),
                     suggere(_categorie, l10n.categorie, choix?.categories),
                   ]),
                   _Groupe(l10n.localisation, [

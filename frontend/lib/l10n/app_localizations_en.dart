@@ -668,4 +668,141 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supprimerContactMessage =>
       'The contact will be permanently deleted. If the address is unsubscribed, reported or bouncing, it will stay blocked.';
+
+  @override
+  String get creer => 'Create';
+
+  @override
+  String get creerSegment => 'Create a segment';
+
+  @override
+  String get nouveauSegment => 'New segment';
+
+  @override
+  String get modifierSegment => 'Edit segment';
+
+  @override
+  String get nomSegment => 'Segment name';
+
+  @override
+  String get nomSegmentObligatoire => 'Give this segment a name.';
+
+  @override
+  String get segmentContactsQui => 'Contacts in this segment';
+
+  @override
+  String get remplissent => 'They match';
+
+  @override
+  String get liaisonToutes => 'AND: all of these conditions';
+
+  @override
+  String get liaisonAuMoinsUne => 'OR: at least one condition';
+
+  @override
+  String get liaisonAucune => 'EXCEPT: no condition';
+
+  @override
+  String get liaisonEt => 'and';
+
+  @override
+  String get liaisonOu => 'or';
+
+  @override
+  String get condition => 'Condition';
+
+  @override
+  String get groupe => 'Group';
+
+  @override
+  String get retirerCondition => 'Remove condition';
+
+  @override
+  String get retirerGroupe => 'Remove group';
+
+  @override
+  String get groupeVide => 'Add at least one condition.';
+
+  @override
+  String get information => 'Information';
+
+  @override
+  String get estLUnDe => 'Is one of';
+
+  @override
+  String get contient => 'Contains';
+
+  @override
+  String get valeurObligatoire => 'Choose at least one value.';
+
+  @override
+  String get texteConditionObligatoire => 'Enter some text.';
+
+  @override
+  String resumeParmi(String champ, String valeurs) {
+    return '$champ: $valeurs';
+  }
+
+  @override
+  String resumeContient(String champ, String valeurs) {
+    return '$champ contains “$valeurs”';
+  }
+
+  @override
+  String resumeSauf(String regles) {
+    return 'except $regles';
+  }
+
+  @override
+  String resumeTousSauf(String regles) {
+    return 'all contacts except $regles';
+  }
+
+  @override
+  String audience(int joignables, int total) {
+    final intl.NumberFormat joignablesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String joignablesString = joignablesNumberFormat.format(joignables);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      joignables,
+      locale: localeName,
+      other: '$joignablesString reachable contacts',
+      one: '$joignablesString reachable contact',
+      zero: 'No reachable contacts',
+    );
+    return '$_temp0 of $totalString';
+  }
+
+  @override
+  String get audienceIncomplete =>
+      'Complete the conditions to see the audience.';
+
+  @override
+  String get audienceEnCalcul => 'Counting the audience…';
+
+  @override
+  String get audienceImpossible => 'The audience could not be counted.';
+
+  @override
+  String get segmentEnregistre => 'Segment saved.';
+
+  @override
+  String get segmentSupprime => 'Segment deleted.';
+
+  @override
+  String get segmentIntrouvable => 'Segment not found';
+
+  @override
+  String get segmentIntrouvableMessage => 'It may have been deleted.';
+
+  @override
+  String get supprimerSegmentTitre => 'Delete this segment?';
+
+  @override
+  String get supprimerSegmentMessage =>
+      'The contacts in this segment are not deleted.';
 }

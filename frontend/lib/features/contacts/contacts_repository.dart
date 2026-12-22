@@ -34,10 +34,26 @@ abstract interface class ContactsRepository {
   });
 }
 
-/// PROVISOIRE : données fictives, à remplacer par l’API Django.
+/// PROVISOIRE : données fictives, à remplacer par l’API Django. Les segments
+/// s’en servent aussi.
+final contactsFictifsProvider = Provider((ref) => ContactsFictifs());
+
 final contactsRepositoryProvider = Provider<ContactsRepository>(
-  (ref) => ContactsFictifs(),
+  (ref) => ref.watch(contactsFictifsProvider),
 );
+
+/// Augmente à chaque ajout, modification ou suppression de contacts. Tout ce
+/// qui en dépend, listes et audiences, l’observe pour se recharger.
+final revisionContactsProvider = NotifierProvider<RevisionContacts, int>(
+  RevisionContacts.new,
+);
+
+class RevisionContacts extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void augmenter() => state++;
+}
 
 // autoDispose : rien ne reste en mémoire après la déconnexion.
 
@@ -53,15 +69,17 @@ class FiltreController extends Notifier<FiltreContacts> {
   void appliquer(FiltreContacts filtre) => state = filtre;
 }
 
-final contactsProvider = FutureProvider.autoDispose<PageContacts>(
-  (ref) => ref
+final contactsProvider = FutureProvider.autoDispose<PageContacts>((ref) {
+  ref.watch(revisionContactsProvider);
+  return ref
       .watch(contactsRepositoryProvider)
-      .chercher(ref.watch(filtreContactsProvider)),
-);
+      .chercher(ref.watch(filtreContactsProvider));
+});
 
-final choixFiltresProvider = FutureProvider.autoDispose<ChoixFiltres>(
-  (ref) => ref.watch(contactsRepositoryProvider).choixFiltres(),
-);
+final choixFiltresProvider = FutureProvider.autoDispose<ChoixFiltres>((ref) {
+  ref.watch(revisionContactsProvider);
+  return ref.watch(contactsRepositoryProvider).choixFiltres();
+});
 
 final contactProvider = FutureProvider.autoDispose.family<Contact?, String>(
   (ref, id) => ref.watch(contactsRepositoryProvider).trouver(id),

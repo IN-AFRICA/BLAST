@@ -116,8 +116,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
           );
       _etape = simulation ? _Etape.verification : _Etape.termine;
       if (!simulation && mounted) {
-        ref.invalidate(contactsProvider);
-        ref.invalidate(choixFiltresProvider);
+        ref.read(revisionContactsProvider.notifier).augmenter();
       }
     } on Exception {
       erreur = l10n.operationImpossible;
