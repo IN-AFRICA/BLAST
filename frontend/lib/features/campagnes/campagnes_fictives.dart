@@ -66,8 +66,8 @@ class CampagnesFictives implements CampagnesRepository {
     );
     for (final (nom, modele, segment, ilYA, derniere) in [
       ('Rentrée des formations', '1', '2', 99, false),
-      ('Lettre d’information n° 2', '2', null, 78, false),
-      ('Lettre d’information n° 3', '2', null, 20, true),
+      ('Lettre d’information n° 2', '2', null, 78, false),
+      ('Lettre d’information n° 3', '2', null, 20, true),
     ]) {
       final lancee = jour(-ilYA);
       final fiche = _Fiche(
@@ -101,7 +101,7 @@ class CampagnesFictives implements CampagnesRepository {
         _Fiche(
             Campagne(
               id: '${++_dernierId}',
-              nom: 'Lettre d’information n° 4',
+              nom: 'Lettre d’information n° 4',
               modeleId: '2',
               etat: EtatCampagne.programmee,
               testeeLe: maintenant,

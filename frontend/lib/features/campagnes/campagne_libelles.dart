@@ -16,11 +16,11 @@ extension EtatCampagneLibelle on EtatCampagne {
   };
 
   TonEtiquette get ton => switch (this) {
-    EtatCampagne.brouillon => TonEtiquette.neutre,
     EtatCampagne.programmee || EtatCampagne.enCours => TonEtiquette.actif,
     EtatCampagne.enPause => TonEtiquette.alerte,
     EtatCampagne.terminee => TonEtiquette.succes,
-    EtatCampagne.annulee => TonEtiquette.discret,
+    // Le ton neutre se confondrait avec le fond des cartes.
+    EtatCampagne.brouillon || EtatCampagne.annulee => TonEtiquette.discret,
   };
 }
 

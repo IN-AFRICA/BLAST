@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:blast/features/administration/journal.dart';
 import 'package:blast/features/campagnes/campagne.dart';
 import 'package:blast/features/campagnes/campagnes_fictives.dart';
+import 'package:blast/features/contacts/contact.dart';
 import 'package:blast/features/contacts/contacts_fictifs.dart';
+import 'package:blast/features/contacts/contacts_repository.dart';
 import 'package:blast/features/modeles/modele.dart';
 import 'package:blast/features/modeles/modeles_fictifs.dart';
 import 'package:blast/features/segments/segments_fictifs.dart';
+import 'package:blast/features/segments/segments_repository.dart';
 
 import 'lancer.dart';
 
@@ -224,7 +228,7 @@ void main() {
   });
 
   testWidgets('Une campagne terminée montre ses destinataires', (tester) async {
-    await _ouvrir(tester, campagne: 'Lettre d’information n° 3');
+    await _ouvrir(tester, campagne: 'Lettre d’information n° 3');
     expect(find.text('Terminée'), findsOneWidget);
     expect(find.byTooltip('Supprimer'), findsNothing);
     await tester.ensureVisible(find.byTooltip('État'));
@@ -234,5 +238,24 @@ void main() {
     await tester.tap(find.widgetWithText(MenuItemButton, 'Annulé'));
     await attendre(tester);
     expect(find.text('Aucun destinataire dans cet état.'), findsOneWidget);
+  });
+
+  testWidgets('Le lancement annonce le nombre de contacts du moment', (
+    tester,
+  ) async {
+    await _ouvrir(tester, campagne: 'Formation pour les mines');
+    expect(find.text('6 contacts joignables sur 7'), findsOneWidget);
+
+    // Un contact du segment se désabonne pendant que la page est ouverte.
+    final ref = ProviderScope.containerOf(tester.element(find.text('Lancer')));
+    final contacts = ref.read(contactsFictifsProvider);
+    final regles = ref.read(segmentsFictifsProvider).parId('1')!.regles;
+    contacts.signaler(
+      contacts.tous.firstWhere((c) => c.joignable && correspond(regles, c)).id,
+      StatutContact.desabonne,
+    );
+    await tester.tap(find.text('Lancer'));
+    await attendre(tester);
+    expect(find.textContaining('5 contacts recevront'), findsOneWidget);
   });
 }

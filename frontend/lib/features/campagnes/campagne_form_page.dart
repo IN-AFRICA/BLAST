@@ -215,12 +215,14 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                           decoration: InputDecoration(
                             labelText: l10n.nomCampagne,
                             helperText: l10n.nomCampagneAide,
+                            helperMaxLines: 2,
                           ),
                         ),
                         const SizedBox(height: Espace.l),
                         DropdownButtonFormField<String>(
                           initialValue: _modele,
                           isExpanded: true,
+                          style: text.bodyLarge,
                           validator: (v) =>
                               v == null ? l10n.champObligatoire : null,
                           decoration: InputDecoration(labelText: l10n.modele),
@@ -243,6 +245,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                         DropdownButtonFormField<String>(
                           initialValue: _segment,
                           isExpanded: true,
+                          style: text.bodyLarge,
                           validator: (v) =>
                               v == null ? l10n.champObligatoire : null,
                           decoration: InputDecoration(

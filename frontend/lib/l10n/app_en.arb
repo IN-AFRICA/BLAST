@@ -298,7 +298,7 @@
   "rythmeEnvoi": "Sending pace",
   "rythmeEnvoiAide": "Sending gradually protects your domain’s reputation.",
   "parLot": "Messages per batch",
-  "pauseMinutes": "Pause between batches (minutes)",
+  "pauseMinutes": "Pause (minutes)",
   "rythme": "{messages} messages, then a {minutes} min pause",
   "nombreEntre": "Enter a number between {min} and {max}.",
   "campagneEnregistrerAide": "Nothing is sent before you launch.",

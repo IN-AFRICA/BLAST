@@ -143,7 +143,11 @@ class AlertePlaintes extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: Espace.m),
       child: Card(
-        color: BrandColors.cuivreClair,
+        color: BrandColors.blanc,
+        shape: RoundedRectangleBorder(
+          side: const BorderSide(color: BrandColors.cuivre),
+          borderRadius: BorderRadius.circular(Rayon.carte),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(Espace.m),
           child: Row(

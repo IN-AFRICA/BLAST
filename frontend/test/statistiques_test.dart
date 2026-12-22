@@ -74,11 +74,11 @@ void main() {
     await lancer(tester, enregistre: _fr, ecran: const Size(1280, 1400));
     await tester.tap(find.text('Statistiques'));
     await attendre(tester);
-    expect(find.text('Lettre d’information n° 2'), findsNWidgets(2));
+    expect(find.text('Lettre d’information n° 2'), findsNWidgets(2));
     await tester.tap(find.text('30 derniers jours'));
     await attendre(tester);
-    expect(find.text('Lettre d’information n° 2'), findsNothing);
-    expect(find.text('Lettre d’information n° 3'), findsNWidgets(2));
+    expect(find.text('Lettre d’information n° 2'), findsNothing);
+    expect(find.text('Lettre d’information n° 3'), findsNWidgets(2));
   });
 
   testWidgets('L’accueil s’adapte au rôle et tient sur un téléphone', (

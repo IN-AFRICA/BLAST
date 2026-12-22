@@ -165,7 +165,7 @@ class _CarteState extends ConsumerState<_Carte> {
             Wrap(
               spacing: Espace.s,
               children: [
-                FilledButton.tonal(
+                ElevatedButton(
                   onPressed: _enCours ? null : _verifier,
                   child: Text(l10n.verifier),
                 ),

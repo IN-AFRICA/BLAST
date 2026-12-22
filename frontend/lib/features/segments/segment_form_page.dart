@@ -12,6 +12,7 @@ import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../core/ui/garde_modifications.dart';
 import '../../l10n/app_localizations.dart';
+import '../contacts/contacts_repository.dart';
 import 'editeur_regles.dart';
 import 'segment.dart';
 import 'segments_repository.dart';
@@ -42,7 +43,8 @@ class SegmentFormPage extends ConsumerWidget {
                     ref.read(segmentsRepositoryProvider).supprimer(id!),
                 succes: l10n.segmentSupprime,
                 apres: () {
-                  ref.invalidate(segmentsProvider);
+                  // Les campagnes comptent aussi sur les segments.
+                  ref.read(revisionContactsProvider.notifier).augmenter();
                   context.go(Routes.segments);
                 },
               ),
@@ -167,7 +169,8 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
             ),
           );
       if (!mounted) return;
-      ref.invalidate(segmentsProvider);
+      // Les campagnes comptent aussi sur les segments.
+      ref.read(revisionContactsProvider.notifier).augmenter();
       ref.invalidate(segmentProvider(enregistre.id));
       router.go(Routes.segments);
       messages.showSnackBar(SnackBar(content: Text(l10n.segmentEnregistre)));

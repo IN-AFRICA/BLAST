@@ -63,7 +63,7 @@ class JournalFictif implements JournalRepository {
       date: _ilYA(20),
       auteur: 'gestion@blast.example',
       action: ActionAudit.campagneLancee,
-      objet: 'Lettre d’information n° 3',
+      objet: 'Lettre d’information n° 3',
     ),
     (
       date: _ilYA(23),

@@ -329,7 +329,7 @@
   "rythmeEnvoi": "Rythme d’envoi",
   "rythmeEnvoiAide": "Un envoi progressif protège la réputation de votre domaine.",
   "parLot": "Messages par lot",
-  "pauseMinutes": "Pause entre deux lots (minutes)",
+  "pauseMinutes": "Pause (minutes)",
   "rythme": "{messages} messages, puis {minutes} min de pause",
   "@rythme": { "placeholders": { "messages": { "type": "String" }, "minutes": { "type": "String" } } },
   "nombreEntre": "Entrez un nombre entre {min} et {max}.",

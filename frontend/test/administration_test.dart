@@ -92,7 +92,7 @@ void main() {
     await tester.tap(find.widgetWithText(MenuItemButton, 'Campagne lancée'));
     await attendre(tester);
     expect(find.text('nouveau@blast.example'), findsNothing);
-    expect(find.text('Lettre d’information n° 3'), findsOneWidget);
+    expect(find.text('Lettre d’information n° 3'), findsOneWidget);
   });
 
   testWidgets('Ajouter un domaine, puis le vérifier', (tester) async {

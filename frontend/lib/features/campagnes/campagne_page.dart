@@ -205,7 +205,10 @@ class _EtatState extends ConsumerState<_Etat> {
     // Même après un échec : l’état a pu changer entre-temps.
     ref.invalidate(campagneProvider(widget.campagne.id));
     ref.invalidate(campagnesProvider);
-    messages.showSnackBar(SnackBar(content: Text(message)));
+    // Remplace le message précédent, qui parle d’un état dépassé.
+    messages
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _tester() async {
@@ -223,7 +226,20 @@ class _EtatState extends ConsumerState<_Etat> {
 
   Future<void> _lancer() async {
     final l10n = AppLocalizations.of(context);
-    final reponse = await demanderLancement(context, widget.campagne);
+    final messages = ScaffoldMessenger.of(context);
+    // Le nombre de destinataires annoncé doit être celui de maintenant.
+    final Campagne? campagne;
+    setState(() => _enCours = true);
+    try {
+      campagne = await ref.refresh(campagneProvider(widget.campagne.id).future);
+    } on Exception {
+      messages.showSnackBar(SnackBar(content: Text(l10n.operationImpossible)));
+      return;
+    } finally {
+      if (mounted) setState(() => _enCours = false);
+    }
+    if (campagne == null || !campagne.prete || !mounted) return;
+    final reponse = await demanderLancement(context, campagne);
     if (reponse == null || !mounted) return;
     await _agir(
       () => _depot.lancer(widget.campagne.id, quand: reponse.quand),
@@ -273,13 +289,7 @@ class _EtatState extends ConsumerState<_Etat> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Sur fond brume, un brouillon se détache mal : étiquette claire.
-              Etiquette(
-                c.etat.libelle(l10n),
-                ton: c.etat == EtatCampagne.brouillon
-                    ? TonEtiquette.actif
-                    : c.etat.ton,
-              ),
+              Etiquette(c.etat.libelle(l10n), ton: c.etat.ton),
               const SizedBox(height: Espace.s),
               Text(avancementDe(c, context), style: text.titleLarge),
               if (c.etat == EtatCampagne.enCours ||
