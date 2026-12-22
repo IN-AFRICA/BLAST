@@ -340,4 +340,268 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get blocageConsentementRetire =>
       'Ne recevra aucune campagne : le consentement a été retiré.';
+
+  @override
+  String get importer => 'Importer';
+
+  @override
+  String get importerContacts => 'Importer des contacts';
+
+  @override
+  String etapeSur(int etape, int total) {
+    final intl.NumberFormat etapeNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String etapeString = etapeNumberFormat.format(etape);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Étape $etapeString sur $totalString';
+  }
+
+  @override
+  String get importFichierTitre => 'Choisir un fichier';
+
+  @override
+  String get importFichierAide =>
+      'Un contact par ligne, avec les titres des colonnes sur la première ligne. Seule l’adresse e-mail est obligatoire. Pour un classeur Excel, la première feuille est lue.';
+
+  @override
+  String importFichierLimites(int mo, int lignes) {
+    final intl.NumberFormat moNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String moString = moNumberFormat.format(mo);
+    final intl.NumberFormat lignesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String lignesString = lignesNumberFormat.format(lignes);
+
+    return 'CSV ou Excel (.xlsx), $moString Mo et $lignesString lignes au maximum.';
+  }
+
+  @override
+  String get choisirFichier => 'Choisir un fichier';
+
+  @override
+  String fichierTropGros(int mo) {
+    final intl.NumberFormat moNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String moString = moNumberFormat.format(mo);
+
+    return 'Ce fichier dépasse $moString Mo. Partagez-le en plusieurs fichiers.';
+  }
+
+  @override
+  String fichierTropDeLignes(int lignes) {
+    final intl.NumberFormat lignesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String lignesString = lignesNumberFormat.format(lignes);
+
+    return 'Ce fichier dépasse $lignesString lignes. Partagez-le en plusieurs fichiers.';
+  }
+
+  @override
+  String get fichierVide => 'Ce fichier ne contient aucun contact.';
+
+  @override
+  String get fichierAncienExcel =>
+      'Cet ancien format Excel (.xls) n’est pas accepté. Enregistrez le classeur en .xlsx ou en CSV.';
+
+  @override
+  String get fichierIllisible =>
+      'Ce fichier n’a pas pu être lu. Choisissez un fichier CSV ou Excel (.xlsx).';
+
+  @override
+  String get importColonnesTitre => 'Associer les colonnes';
+
+  @override
+  String fichierLu(String nom, int lignes) {
+    final intl.NumberFormat lignesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String lignesString = lignesNumberFormat.format(lignes);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      lignes,
+      locale: localeName,
+      other: '$lignesString lignes',
+      one: '$lignesString ligne',
+    );
+    return '$nom : $_temp0';
+  }
+
+  @override
+  String get importColonnesAide =>
+      'Pour chaque information, choisissez la colonne du fichier qui la contient.';
+
+  @override
+  String get nePasImporter => 'Ne pas importer';
+
+  @override
+  String colonneNumero(int numero) {
+    final intl.NumberFormat numeroNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numeroString = numeroNumberFormat.format(numero);
+
+    return 'Colonne $numeroString';
+  }
+
+  @override
+  String exemple(String valeur) {
+    return 'Exemple : $valeur';
+  }
+
+  @override
+  String get colonneEmailObligatoire => 'Choisissez la colonne des adresses.';
+
+  @override
+  String get prenom => 'Prénom';
+
+  @override
+  String get nom => 'Nom';
+
+  @override
+  String get retour => 'Retour';
+
+  @override
+  String get continuer => 'Continuer';
+
+  @override
+  String get verifier => 'Vérifier';
+
+  @override
+  String get importConsentementTitre =>
+      'Ces personnes ont-elles accepté de recevoir vos e-mails ?';
+
+  @override
+  String get consentementNon => 'Non, ou je ne sais pas';
+
+  @override
+  String get consentementNonDetail =>
+      'Les contacts seront importés, mais aucune campagne ne leur sera envoyée.';
+
+  @override
+  String get consentementOui => 'Oui, et je peux le prouver';
+
+  @override
+  String get consentementOuiDetail =>
+      'La même preuve sera enregistrée pour tous les contacts du fichier.';
+
+  @override
+  String get dateConsentement => 'Date du consentement';
+
+  @override
+  String get canalAide => 'Par exemple : formulaire du site, salon, contrat.';
+
+  @override
+  String get champObligatoire => 'Cette information est obligatoire.';
+
+  @override
+  String get importVerificationTitre => 'Vérifier avant d’importer';
+
+  @override
+  String get bilan => 'Bilan';
+
+  @override
+  String get bilanNouveaux => 'Nouveaux contacts à importer';
+
+  @override
+  String get rejetEmailManquant => 'Adresse manquante';
+
+  @override
+  String get rejetEmailInvalide => 'Adresse non valide';
+
+  @override
+  String get rejetDoublon => 'En double dans le fichier';
+
+  @override
+  String get rejetDejaPresent => 'Déjà dans Blast, laissé tel quel';
+
+  @override
+  String get premiersContacts => 'Premiers contacts';
+
+  @override
+  String get lignesIgnorees => 'Lignes ignorées';
+
+  @override
+  String ligneRejetee(int numero, String email, String raison) {
+    final intl.NumberFormat numeroNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numeroString = numeroNumberFormat.format(numero);
+
+    return 'Ligne $numeroString, $email : $raison';
+  }
+
+  @override
+  String ligneRejeteeVide(int numero, String raison) {
+    final intl.NumberFormat numeroNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numeroString = numeroNumberFormat.format(numero);
+
+    return 'Ligne $numeroString : $raison';
+  }
+
+  @override
+  String autresLignes(int nombre) {
+    final intl.NumberFormat nombreNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String nombreString = nombreNumberFormat.format(nombre);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      nombre,
+      locale: localeName,
+      other: 'et $nombreString autres lignes.',
+      one: 'et $nombreString autre ligne.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importerNombre(int nombre) {
+    final intl.NumberFormat nombreNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String nombreString = nombreNumberFormat.format(nombre);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      nombre,
+      locale: localeName,
+      other: 'Importer $nombreString contacts',
+      one: 'Importer $nombreString contact',
+      zero: 'Aucun contact à importer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importImpossible =>
+      'L’opération n’a pas abouti. Vérifiez votre réseau et réessayez.';
+
+  @override
+  String importTermine(int nombre) {
+    final intl.NumberFormat nombreNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String nombreString = nombreNumberFormat.format(nombre);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      nombre,
+      locale: localeName,
+      other: '$nombreString contacts importés',
+      one: '$nombreString contact importé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importAvecConsentement =>
+      'La preuve du consentement est enregistrée sur chaque fiche.';
+
+  @override
+  String get importSansConsentement =>
+      'Sans preuve de consentement, ces contacts ne recevront aucune campagne.';
+
+  @override
+  String get importerAutreFichier => 'Importer un autre fichier';
+
+  @override
+  String get voirContacts => 'Voir les contacts';
 }

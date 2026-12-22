@@ -5,6 +5,7 @@ import '../../core/auth/auth_service.dart';
 import '../../core/auth/session.dart';
 import '../../core/brand/blast_logo.dart';
 import '../../core/brand/brand_mark.dart';
+import '../../core/texte.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -60,8 +61,6 @@ class _Formulaire extends ConsumerStatefulWidget {
 }
 
 class _FormulaireState extends ConsumerState<_Formulaire> {
-  static final _formeEmail = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
-
   final _cle = GlobalKey<FormState>();
   final _email = TextEditingController();
   final _motDePasse = TextEditingController();
@@ -119,7 +118,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.username],
               autocorrect: false,
-              validator: (valeur) => _formeEmail.hasMatch((valeur ?? '').trim())
+              validator: (valeur) => emailValide((valeur ?? '').trim())
                   ? null
                   : l10n.emailInvalide,
             ),

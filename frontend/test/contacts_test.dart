@@ -28,7 +28,7 @@ void main() {
   test(
     'Les adresses fictives sont uniques et sur un domaine réservé',
     () async {
-      const depot = ContactsFictifs();
+      final depot = ContactsFictifs();
       final emails = <String>[
         for (var page = 0; page < 3; page++)
           for (final c in (await depot.chercher(

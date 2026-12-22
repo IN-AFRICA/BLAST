@@ -667,6 +667,312 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ne recevra aucune campagne : le consentement a été retiré.'**
   String get blocageConsentementRetire;
+
+  /// No description provided for @importer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer'**
+  String get importer;
+
+  /// No description provided for @importerContacts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer des contacts'**
+  String get importerContacts;
+
+  /// No description provided for @etapeSur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape {etape} sur {total}'**
+  String etapeSur(int etape, int total);
+
+  /// No description provided for @importFichierTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un fichier'**
+  String get importFichierTitre;
+
+  /// No description provided for @importFichierAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un contact par ligne, avec les titres des colonnes sur la première ligne. Seule l’adresse e-mail est obligatoire. Pour un classeur Excel, la première feuille est lue.'**
+  String get importFichierAide;
+
+  /// No description provided for @importFichierLimites.
+  ///
+  /// In fr, this message translates to:
+  /// **'CSV ou Excel (.xlsx), {mo} Mo et {lignes} lignes au maximum.'**
+  String importFichierLimites(int mo, int lignes);
+
+  /// No description provided for @choisirFichier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un fichier'**
+  String get choisirFichier;
+
+  /// No description provided for @fichierTropGros.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier dépasse {mo} Mo. Partagez-le en plusieurs fichiers.'**
+  String fichierTropGros(int mo);
+
+  /// No description provided for @fichierTropDeLignes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier dépasse {lignes} lignes. Partagez-le en plusieurs fichiers.'**
+  String fichierTropDeLignes(int lignes);
+
+  /// No description provided for @fichierVide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier ne contient aucun contact.'**
+  String get fichierVide;
+
+  /// No description provided for @fichierAncienExcel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet ancien format Excel (.xls) n’est pas accepté. Enregistrez le classeur en .xlsx ou en CSV.'**
+  String get fichierAncienExcel;
+
+  /// No description provided for @fichierIllisible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier n’a pas pu être lu. Choisissez un fichier CSV ou Excel (.xlsx).'**
+  String get fichierIllisible;
+
+  /// No description provided for @importColonnesTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associer les colonnes'**
+  String get importColonnesTitre;
+
+  /// No description provided for @fichierLu.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nom} : {lignes, plural, one{{lignes} ligne} other{{lignes} lignes}}'**
+  String fichierLu(String nom, int lignes);
+
+  /// No description provided for @importColonnesAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour chaque information, choisissez la colonne du fichier qui la contient.'**
+  String get importColonnesAide;
+
+  /// No description provided for @nePasImporter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne pas importer'**
+  String get nePasImporter;
+
+  /// No description provided for @colonneNumero.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colonne {numero}'**
+  String colonneNumero(int numero);
+
+  /// No description provided for @exemple.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exemple : {valeur}'**
+  String exemple(String valeur);
+
+  /// No description provided for @colonneEmailObligatoire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez la colonne des adresses.'**
+  String get colonneEmailObligatoire;
+
+  /// No description provided for @prenom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prénom'**
+  String get prenom;
+
+  /// No description provided for @nom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get nom;
+
+  /// No description provided for @retour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get retour;
+
+  /// No description provided for @continuer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get continuer;
+
+  /// No description provided for @verifier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier'**
+  String get verifier;
+
+  /// No description provided for @importConsentementTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces personnes ont-elles accepté de recevoir vos e-mails ?'**
+  String get importConsentementTitre;
+
+  /// No description provided for @consentementNon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non, ou je ne sais pas'**
+  String get consentementNon;
+
+  /// No description provided for @consentementNonDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les contacts seront importés, mais aucune campagne ne leur sera envoyée.'**
+  String get consentementNonDetail;
+
+  /// No description provided for @consentementOui.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui, et je peux le prouver'**
+  String get consentementOui;
+
+  /// No description provided for @consentementOuiDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'La même preuve sera enregistrée pour tous les contacts du fichier.'**
+  String get consentementOuiDetail;
+
+  /// No description provided for @dateConsentement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date du consentement'**
+  String get dateConsentement;
+
+  /// No description provided for @canalAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par exemple : formulaire du site, salon, contrat.'**
+  String get canalAide;
+
+  /// No description provided for @champObligatoire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette information est obligatoire.'**
+  String get champObligatoire;
+
+  /// No description provided for @importVerificationTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier avant d’importer'**
+  String get importVerificationTitre;
+
+  /// No description provided for @bilan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bilan'**
+  String get bilan;
+
+  /// No description provided for @bilanNouveaux.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveaux contacts à importer'**
+  String get bilanNouveaux;
+
+  /// No description provided for @rejetEmailManquant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse manquante'**
+  String get rejetEmailManquant;
+
+  /// No description provided for @rejetEmailInvalide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse non valide'**
+  String get rejetEmailInvalide;
+
+  /// No description provided for @rejetDoublon.
+  ///
+  /// In fr, this message translates to:
+  /// **'En double dans le fichier'**
+  String get rejetDoublon;
+
+  /// No description provided for @rejetDejaPresent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà dans Blast, laissé tel quel'**
+  String get rejetDejaPresent;
+
+  /// No description provided for @premiersContacts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Premiers contacts'**
+  String get premiersContacts;
+
+  /// No description provided for @lignesIgnorees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lignes ignorées'**
+  String get lignesIgnorees;
+
+  /// No description provided for @ligneRejetee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ligne {numero}, {email} : {raison}'**
+  String ligneRejetee(int numero, String email, String raison);
+
+  /// No description provided for @ligneRejeteeVide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ligne {numero} : {raison}'**
+  String ligneRejeteeVide(int numero, String raison);
+
+  /// No description provided for @autresLignes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nombre, plural, one{et {nombre} autre ligne.} other{et {nombre} autres lignes.}}'**
+  String autresLignes(int nombre);
+
+  /// No description provided for @importerNombre.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nombre, plural, =0{Aucun contact à importer} one{Importer {nombre} contact} other{Importer {nombre} contacts}}'**
+  String importerNombre(int nombre);
+
+  /// No description provided for @importImpossible.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’opération n’a pas abouti. Vérifiez votre réseau et réessayez.'**
+  String get importImpossible;
+
+  /// No description provided for @importTermine.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nombre, plural, one{{nombre} contact importé} other{{nombre} contacts importés}}'**
+  String importTermine(int nombre);
+
+  /// No description provided for @importAvecConsentement.
+  ///
+  /// In fr, this message translates to:
+  /// **'La preuve du consentement est enregistrée sur chaque fiche.'**
+  String get importAvecConsentement;
+
+  /// No description provided for @importSansConsentement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans preuve de consentement, ces contacts ne recevront aucune campagne.'**
+  String get importSansConsentement;
+
+  /// No description provided for @importerAutreFichier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer un autre fichier'**
+  String get importerAutreFichier;
+
+  /// No description provided for @voirContacts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les contacts'**
+  String get voirContacts;
 }
 
 class _AppLocalizationsDelegate

@@ -63,6 +63,9 @@ class Contact {
   final StatutContact statut;
   final Consentement? consentement;
 
+  /// L’adresse quand le nom est inconnu.
+  String get nomAffiche => nom.isEmpty ? email : nom;
+
   EtatConsentement get etatConsentement => switch (consentement) {
     null => EtatConsentement.manquant,
     Consentement(retrait: _?) => EtatConsentement.retire,

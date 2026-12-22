@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -19,6 +20,7 @@ Future<SharedPreferences> lancer(
   Map<String, Object> enregistre = const {},
   Size? ecran,
   bool connecte = true,
+  List<Override> remplacements = const [],
 }) async {
   if (ecran != null) {
     tester.view.devicePixelRatio = 1;
@@ -31,6 +33,7 @@ Future<SharedPreferences> lancer(
     ProviderScope(
       overrides: [
         preferencesProvider.overrideWithValue(preferences),
+        ...remplacements,
         if (connecte) sessionProvider.overrideWith(_SessionOuverte.new),
       ],
       child: const BlastApp(),

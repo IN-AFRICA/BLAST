@@ -81,13 +81,13 @@ class _Fiche extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Initiales(contact.nom, rayon: 32),
+                  Initiales(contact.nomAffiche, rayon: 32),
                   const SizedBox(width: Espace.m),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(contact.nom, style: text.headlineSmall),
+                        Text(contact.nomAffiche, style: text.headlineSmall),
                         const SizedBox(height: Espace.xxs),
                         SelectableText(contact.email, style: text.bodySmall),
                         const SizedBox(height: Espace.xs),

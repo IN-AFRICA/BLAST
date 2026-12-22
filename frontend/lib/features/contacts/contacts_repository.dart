@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'contact.dart';
 import 'contacts_fictifs.dart';
+import 'import/import_contacts.dart';
 
 /// Accès aux contacts. La recherche et la pagination se font côté serveur :
 /// l’application ne charge jamais toute la base.
@@ -14,11 +15,18 @@ abstract interface class ContactsRepository {
   Future<Contact?> trouver(String id);
 
   Future<ChoixFiltres> choixFiltres();
+
+  /// Importe un fichier. Avec `simulation`, rend le rapport sans rien écrire.
+  /// Un contact déjà présent n’est jamais modifié : son désabonnement reste.
+  Future<RapportImport> importer(
+    DemandeImport demande, {
+    required bool simulation,
+  });
 }
 
 /// PROVISOIRE : données fictives, à remplacer par l’API Django.
 final contactsRepositoryProvider = Provider<ContactsRepository>(
-  (ref) => const ContactsFictifs(),
+  (ref) => ContactsFictifs(),
 );
 
 // autoDispose : rien ne reste en mémoire après la déconnexion.

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/section.dart';
 import '../../core/routing/routes.dart';
+import '../../core/theme/bouton_styles.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/etat_vide.dart';
@@ -62,7 +63,18 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
     final page = ref.watch(contactsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.contacts)),
+      appBar: AppBar(
+        title: Text(l10n.contacts),
+        actions: [
+          FilledButton.tonalIcon(
+            style: BoutonStyles.taille(TailleBouton.petit),
+            onPressed: () => context.go(Routes.importContacts),
+            icon: const Icon(Icons.upload_file, size: 18),
+            label: Text(l10n.importer),
+          ),
+          const SizedBox(width: Espace.m),
+        ],
+      ),
       body: LayoutBuilder(
         builder: (context, contraintes) {
           final large = contraintes.maxWidth >= Largeur.moyen;
@@ -322,13 +334,13 @@ class _Ligne extends StatelessWidget {
     );
     final identite = Row(
       children: [
-        Initiales(contact.nom),
+        Initiales(contact.nomAffiche),
         const SizedBox(width: Espace.s),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              cellule(contact.nom, text.titleMedium),
+              cellule(contact.nomAffiche, text.titleMedium),
               cellule(contact.email, text.bodySmall),
             ],
           ),

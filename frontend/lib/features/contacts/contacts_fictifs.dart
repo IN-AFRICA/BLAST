@@ -1,17 +1,21 @@
+import '../../core/texte.dart';
 import 'contact.dart';
 import 'contacts_repository.dart';
+import 'import/import_contacts.dart';
 
 /// Contacts inventés, toujours les mêmes d’un lancement à l’autre. Les
 /// adresses finissent par .example, un domaine réservé qui n’existe pas.
 class ContactsFictifs implements ContactsRepository {
-  const ContactsFictifs();
+  ContactsFictifs();
+
+  final List<Contact> _contacts = List.generate(64, _contact);
 
   static const _delai = Duration(milliseconds: 300);
 
   @override
   Future<PageContacts> chercher(FiltreContacts filtre) async {
     await Future<void>.delayed(_delai);
-    final mots = _simplifier(filtre.recherche).split(RegExp(r'\s+'));
+    final mots = simplifier(filtre.recherche).split(RegExp(r'\s+'));
     final trouves = [
       for (final c in _contacts)
         if ((filtre.statut == null || c.statut == filtre.statut) &&
@@ -21,7 +25,7 @@ class ContactsFictifs implements ContactsRepository {
             (filtre.ville == null || c.ville == filtre.ville) &&
             (filtre.tag == null || c.tags.contains(filtre.tag)) &&
             mots.every(
-              _simplifier('${c.nom} ${c.email} ${c.entreprise}').contains,
+              simplifier('${c.nom} ${c.email} ${c.entreprise}').contains,
             ))
           c,
     ];
@@ -41,37 +45,74 @@ class ContactsFictifs implements ContactsRepository {
   @override
   Future<ChoixFiltres> choixFiltres() async {
     List<String> uniques(Iterable<String> valeurs) =>
-        valeurs.toSet().toList()..sort();
+        valeurs.where((v) => v.isNotEmpty).toSet().toList()..sort();
     return (
       secteurs: uniques(_contacts.map((c) => c.secteur)),
       villes: uniques(_contacts.map((c) => c.ville)),
       tags: uniques(_contacts.expand((c) => c.tags)),
     );
   }
-}
 
-/// Minuscules sans accents, pour que « helene » trouve « Hélène ».
-String _simplifier(String texte) {
-  const accents = {
-    'à': 'a',
-    'â': 'a',
-    'ç': 'c',
-    'é': 'e',
-    'è': 'e',
-    'ê': 'e',
-    'ë': 'e',
-    'î': 'i',
-    'ï': 'i',
-    'ô': 'o',
-    'ù': 'u',
-    'û': 'u',
-  };
-  return texte
-      .trim()
-      .toLowerCase()
-      .split('')
-      .map((lettre) => accents[lettre] ?? lettre)
-      .join();
+  @override
+  Future<RapportImport> importer(
+    DemandeImport demande, {
+    required bool simulation,
+  }) async {
+    await Future<void>.delayed(_delai);
+    final connus = {for (final c in _contacts) c.email.toLowerCase()};
+    final vus = <String>{};
+    final nouveaux = <Contact>[];
+    final rejets = <LigneRejetee>[];
+
+    for (final ligne in demande.tableau.lignes) {
+      String valeur(ChampImport champ) {
+        final colonne = demande.correspondance[champ];
+        if (colonne == null) return '';
+        return ligne.cellules.elementAtOrNull(colonne) ?? '';
+      }
+
+      final email = valeur(ChampImport.email).toLowerCase();
+      final raison = switch (email) {
+        '' => RaisonRejet.emailManquant,
+        _ when !emailValide(email) => RaisonRejet.emailInvalide,
+        _ when !vus.add(email) => RaisonRejet.doublon,
+        _ when connus.contains(email) => RaisonRejet.dejaPresent,
+        _ => null,
+      };
+      if (raison != null) {
+        rejets.add((numero: ligne.numero, email: email, raison: raison));
+        continue;
+      }
+      nouveaux.add(
+        Contact(
+          id: '${_contacts.length + nouveaux.length + 1}',
+          email: email,
+          nom: '${valeur(ChampImport.prenom)} ${valeur(ChampImport.nom)}'
+              .trim(),
+          entreprise: valeur(ChampImport.entreprise),
+          poste: valeur(ChampImport.poste),
+          secteur: valeur(ChampImport.secteur),
+          taille: valeur(ChampImport.taille),
+          categorie: valeur(ChampImport.categorie),
+          ville: valeur(ChampImport.ville),
+          province: valeur(ChampImport.province),
+          pays: valeur(ChampImport.pays),
+          tags: {
+            for (final tag in valeur(ChampImport.tags).split(RegExp('[,;|]')))
+              if (tag.trim().isNotEmpty) tag.trim(),
+          }.toList(),
+          consentement: demande.consentement,
+        ),
+      );
+    }
+    // Les derniers ajoutés en tête de liste.
+    if (!simulation) _contacts.insertAll(0, nouveaux);
+    return RapportImport(
+      nouveaux: nouveaux.length,
+      apercu: nouveaux.take(5).toList(),
+      rejets: rejets,
+    );
+  }
 }
 
 const _prenoms = [
@@ -146,8 +187,6 @@ const _categories = ['Client', 'Prospect', 'Partenaire'];
 
 const _tags = ['Formation', 'Événements', 'Numérique', 'Sécurité', 'Emploi'];
 
-final _contacts = List.generate(64, _contact);
-
 Contact _contact(int i) {
   final prenom = _prenoms[i % _prenoms.length];
   final nom = _noms[i % _noms.length];
@@ -173,7 +212,7 @@ Contact _contact(int i) {
   return Contact(
     id: '${i + 1}',
     nom: '$prenom $nom',
-    email: '${_simplifier('$prenom.$nom')}@${entreprise.domaine}.example',
+    email: '${simplifier('$prenom.$nom')}@${entreprise.domaine}.example',
     entreprise: entreprise.nom,
     secteur: entreprise.secteur,
     taille: entreprise.taille,

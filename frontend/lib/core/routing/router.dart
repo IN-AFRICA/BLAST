@@ -9,6 +9,7 @@ import '../../features/campagnes/campagnes_page.dart';
 import '../../features/connexion/connexion_page.dart';
 import '../../features/contacts/contact_page.dart';
 import '../../features/contacts/contacts_page.dart';
+import '../../features/contacts/import/import_page.dart';
 import '../../features/design_system/design_system_page.dart';
 import '../../features/modeles/modeles_page.dart';
 import '../../features/parametres/parametres_page.dart';
@@ -97,6 +98,8 @@ Widget _page(Section section) => switch (section) {
 /// Écrans ouverts depuis une section, avec un retour vers elle.
 List<RouteBase> _sousPages(Section section) => switch (section) {
   Section.contacts => [
+    // Avant « :id », sinon « import » serait pris pour un contact.
+    GoRoute(path: 'import', builder: (_, _) => const ImportPage()),
     GoRoute(
       path: ':id',
       builder: (_, state) => ContactPage(id: state.pathParameters['id']!),
