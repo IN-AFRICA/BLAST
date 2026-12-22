@@ -1,5 +1,7 @@
 /// Chemins des écrans, visibles dans l’adresse sur le web.
 abstract final class Routes {
+  static const connexion = '/connexion';
+
   static const accueil = '/';
   static const contacts = '/contacts';
   static const segments = '/segments';

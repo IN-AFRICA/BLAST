@@ -109,4 +109,53 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get administrationVideMessage =>
       'Users, their roles and the audit log will appear here.';
+
+  @override
+  String get connexionTitre => 'Sign in';
+
+  @override
+  String get email => 'Email address';
+
+  @override
+  String get emailInvalide => 'This address is not valid.';
+
+  @override
+  String get motDePasse => 'Password';
+
+  @override
+  String get motDePasseObligatoire => 'Enter your password.';
+
+  @override
+  String get afficherMotDePasse => 'Show password';
+
+  @override
+  String get masquerMotDePasse => 'Hide password';
+
+  @override
+  String get seConnecter => 'Sign in';
+
+  @override
+  String get connexionEnCours => 'Signing in';
+
+  @override
+  String get connexionRefusee => 'Incorrect address or password.';
+
+  @override
+  String get connexionImpossible =>
+      'Could not sign in. Check your connection and try again.';
+
+  @override
+  String get motDePasseOublie =>
+      'Forgot your password? Ask a Blast administrator to reset it.';
+
+  @override
+  String get compte => 'Account';
+
+  @override
+  String compteConnecte(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get seDeconnecter => 'Sign out';
 }

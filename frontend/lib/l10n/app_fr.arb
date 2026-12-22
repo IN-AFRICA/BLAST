@@ -33,5 +33,21 @@
   "statistiquesVideTitre": "Aucune statistique",
   "statistiquesVideMessage": "Les envois, clics, rebonds et désabonnements s’afficheront ici après la première campagne.",
   "administrationVideTitre": "Aucun utilisateur",
-  "administrationVideMessage": "Les utilisateurs, leurs rôles et le journal d’audit s’afficheront ici."
+  "administrationVideMessage": "Les utilisateurs, leurs rôles et le journal d’audit s’afficheront ici.",
+  "connexionTitre": "Connexion",
+  "email": "Adresse e-mail",
+  "emailInvalide": "Cette adresse n’est pas valide.",
+  "motDePasse": "Mot de passe",
+  "motDePasseObligatoire": "Entrez votre mot de passe.",
+  "afficherMotDePasse": "Afficher le mot de passe",
+  "masquerMotDePasse": "Masquer le mot de passe",
+  "seConnecter": "Se connecter",
+  "connexionEnCours": "Connexion en cours",
+  "connexionRefusee": "Adresse ou mot de passe incorrect.",
+  "connexionImpossible": "Connexion impossible. Vérifiez votre réseau et réessayez.",
+  "motDePasseOublie": "Mot de passe oublié ? Demandez à un administrateur de Blast de le réinitialiser.",
+  "compte": "Compte",
+  "compteConnecte": "Connecté avec {email}",
+  "seDeconnecter": "Se déconnecter",
+  "@compteConnecte": { "placeholders": { "email": { "type": "String" } } }
 }

@@ -6,19 +6,52 @@ import 'package:go_router/go_router.dart';
 import '../../features/accueil/accueil_page.dart';
 import '../../features/administration/administration_page.dart';
 import '../../features/campagnes/campagnes_page.dart';
+import '../../features/connexion/connexion_page.dart';
 import '../../features/contacts/contacts_page.dart';
 import '../../features/design_system/design_system_page.dart';
 import '../../features/modeles/modeles_page.dart';
 import '../../features/parametres/parametres_page.dart';
 import '../../features/segments/segments_page.dart';
 import '../../features/statistiques/statistiques_page.dart';
+import '../auth/session.dart';
 import '../navigation/coquille.dart';
 import '../navigation/section.dart';
 import 'routes.dart';
 
-final routerProvider = Provider<GoRouter>(
-  (ref) => GoRouter(
+/// Adresse demandée avant la connexion, pour y revenir ensuite.
+const _suite = 'suite';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  // Le routeur est créé une fois ; il réévalue `redirect` à chaque changement
+  // de session.
+  final changement = ValueNotifier(0);
+  ref.listen(sessionProvider, (_, _) => changement.value++);
+
+  final router = GoRouter(
+    refreshListenable: changement,
+    redirect: (_, state) {
+      final connecte = ref.read(sessionProvider) != null;
+      final surConnexion = state.matchedLocation == Routes.connexion;
+      if (!connecte && !surConnexion) {
+        final demandee = state.uri.toString();
+        return Uri(
+          path: Routes.connexion,
+          queryParameters: demandee == Routes.accueil
+              ? null
+              : {_suite: demandee},
+        ).toString();
+      }
+      if (connecte && surConnexion) {
+        final suite = state.uri.queryParameters[_suite];
+        // Seulement une adresse interne à Blast.
+        return suite != null && suite.startsWith('/') && !suite.startsWith('//')
+            ? suite
+            : Routes.accueil;
+      }
+      return null;
+    },
     routes: [
+      GoRoute(path: Routes.connexion, builder: (_, _) => const ConnexionPage()),
       // Une branche par section : chacune garde son état quand on en change.
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => Coquille(shell: shell),
@@ -37,8 +70,13 @@ final routerProvider = Provider<GoRouter>(
           builder: (_, _) => const DesignSystemPage(),
         ),
     ],
-  ),
-);
+  );
+  ref.onDispose(() {
+    router.dispose();
+    changement.dispose();
+  });
+  return router;
+});
 
 Widget _page(Section section) => switch (section) {
   Section.accueil => const AccueilPage(),

@@ -30,5 +30,20 @@
   "statistiquesVideTitre": "No statistics",
   "statistiquesVideMessage": "Sends, clicks, bounces and unsubscribes will appear here after the first campaign.",
   "administrationVideTitre": "No users",
-  "administrationVideMessage": "Users, their roles and the audit log will appear here."
+  "administrationVideMessage": "Users, their roles and the audit log will appear here.",
+  "connexionTitre": "Sign in",
+  "email": "Email address",
+  "emailInvalide": "This address is not valid.",
+  "motDePasse": "Password",
+  "motDePasseObligatoire": "Enter your password.",
+  "afficherMotDePasse": "Show password",
+  "masquerMotDePasse": "Hide password",
+  "seConnecter": "Sign in",
+  "connexionEnCours": "Signing in",
+  "connexionRefusee": "Incorrect address or password.",
+  "connexionImpossible": "Could not sign in. Check your connection and try again.",
+  "motDePasseOublie": "Forgot your password? Ask a Blast administrator to reset it.",
+  "compte": "Account",
+  "compteConnecte": "Signed in as {email}",
+  "seDeconnecter": "Sign out"
 }

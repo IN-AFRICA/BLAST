@@ -1,26 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:blast/core/settings/langue.dart';
-import 'package:blast/main.dart';
-
-Future<SharedPreferences> _lancer(
-  WidgetTester tester,
-  Map<String, Object> enregistre,
-) async {
-  SharedPreferences.setMockInitialValues(enregistre);
-  final preferences = await SharedPreferences.getInstance();
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [preferencesProvider.overrideWithValue(preferences)],
-      child: const BlastApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
-  return preferences;
-}
+import 'lancer.dart';
 
 void main() {
   testWidgets(
@@ -28,7 +9,7 @@ void main() {
     (tester) async {
       tester.platformDispatcher.localesTestValue = const [Locale('ln')];
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-      await _lancer(tester, {});
+      await lancer(tester);
       expect(find.text('Accueil'), findsOneWidget);
       expect(find.text('La diffusion d’e-mails d’IN AFRICA.'), findsOneWidget);
     },
@@ -39,7 +20,7 @@ void main() {
   ) async {
     tester.platformDispatcher.localesTestValue = const [Locale('fr')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-    final preferences = await _lancer(tester, {});
+    final preferences = await lancer(tester);
 
     await tester.tap(find.byTooltip('Paramètres'));
     await tester.pumpAndSettle();
@@ -57,7 +38,7 @@ void main() {
   });
 
   testWidgets('Une langue enregistrée s’applique au démarrage', (tester) async {
-    await _lancer(tester, {'langue': 'en'});
+    await lancer(tester, enregistre: {'langue': 'en'});
     expect(find.text('IN AFRICA’s email broadcasting.'), findsOneWidget);
   });
 }

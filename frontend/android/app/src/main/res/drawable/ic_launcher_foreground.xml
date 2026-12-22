@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tracés de blast-icone.svg, réduits à la zone sûre des icônes adaptatives. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="310"
+        android:pivotY="254"
+        android:scaleX="0.13"
+        android:scaleY="0.13"
+        android:translateX="-256"
+        android:translateY="-200">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M118,96H206V304H118Z" />
+        <path
+            android:pathData="M162,304a100,100 0,1 0,200 0a100,100 0,1 0,-200 0Z"
+            android:strokeWidth="88"
+            android:strokeColor="#FFFFFF" />
+        <path
+            android:fillColor="#CFE6F9"
+            android:pathData="M236,304a26,26 0,1 0,52 0a26,26 0,1 0,-52 0Z" />
+        <path
+            android:pathData="M306.5,125.5A184,184 0,0 1,440.5 259.5"
+            android:strokeWidth="30"
+            android:strokeColor="#CFE6F9"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M318.1,78.9A232,232 0,0 1,487.1 247.9"
+            android:strokeWidth="30"
+            android:strokeColor="#CFE6F9"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

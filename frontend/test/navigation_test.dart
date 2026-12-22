@@ -1,32 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:blast/core/navigation/barre_laterale.dart';
-import 'package:blast/core/settings/langue.dart';
-import 'package:blast/main.dart';
 
-Future<void> _lancer(WidgetTester tester, Size ecran) async {
-  tester.view.devicePixelRatio = 1;
-  tester.view.physicalSize = ecran;
-  addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({'langue': 'fr'});
-  final preferences = await SharedPreferences.getInstance();
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [preferencesProvider.overrideWithValue(preferences)],
-      child: const BlastApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
-}
+import 'lancer.dart';
 
 void main() {
   testWidgets('Sur bureau, la barre latérale ouvre chaque section', (
     tester,
   ) async {
-    await _lancer(tester, const Size(1280, 800));
+    await lancer(
+      tester,
+      ecran: const Size(1280, 800),
+      enregistre: {'langue': 'fr'},
+    );
     final barre = find.byType(BarreLaterale);
 
     for (final (section, contenu) in [
@@ -49,7 +36,11 @@ void main() {
   testWidgets('Sur tablette, la barre latérale est réduite aux icônes', (
     tester,
   ) async {
-    await _lancer(tester, const Size(800, 600));
+    await lancer(
+      tester,
+      ecran: const Size(800, 600),
+      enregistre: {'langue': 'fr'},
+    );
     expect(find.text('Segments'), findsNothing);
     await tester.tap(find.byTooltip('Segments'));
     await tester.pumpAndSettle();
@@ -59,7 +50,11 @@ void main() {
   testWidgets('Sur téléphone, les autres sections sont sous « Plus »', (
     tester,
   ) async {
-    await _lancer(tester, const Size(360, 640));
+    await lancer(
+      tester,
+      ecran: const Size(360, 640),
+      enregistre: {'langue': 'fr'},
+    );
     expect(find.byType(BarreLaterale), findsNothing);
 
     await tester.tap(find.text('Campagnes'));

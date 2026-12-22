@@ -283,6 +283,96 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Les utilisateurs, leurs rôles et le journal d’audit s’afficheront ici.'**
   String get administrationVideMessage;
+
+  /// No description provided for @connexionTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion'**
+  String get connexionTitre;
+
+  /// No description provided for @email.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get email;
+
+  /// No description provided for @emailInvalide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette adresse n’est pas valide.'**
+  String get emailInvalide;
+
+  /// No description provided for @motDePasse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get motDePasse;
+
+  /// No description provided for @motDePasseObligatoire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez votre mot de passe.'**
+  String get motDePasseObligatoire;
+
+  /// No description provided for @afficherMotDePasse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le mot de passe'**
+  String get afficherMotDePasse;
+
+  /// No description provided for @masquerMotDePasse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le mot de passe'**
+  String get masquerMotDePasse;
+
+  /// No description provided for @seConnecter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get seConnecter;
+
+  /// No description provided for @connexionEnCours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion en cours'**
+  String get connexionEnCours;
+
+  /// No description provided for @connexionRefusee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse ou mot de passe incorrect.'**
+  String get connexionRefusee;
+
+  /// No description provided for @connexionImpossible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion impossible. Vérifiez votre réseau et réessayez.'**
+  String get connexionImpossible;
+
+  /// No description provided for @motDePasseOublie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ? Demandez à un administrateur de Blast de le réinitialiser.'**
+  String get motDePasseOublie;
+
+  /// No description provided for @compte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte'**
+  String get compte;
+
+  /// No description provided for @compteConnecte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecté avec {email}'**
+  String compteConnecte(String email);
+
+  /// No description provided for @seDeconnecter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get seDeconnecter;
 }
 
 class _AppLocalizationsDelegate

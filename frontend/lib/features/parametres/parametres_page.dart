@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/auth/session.dart';
 import '../../core/routing/routes.dart';
 import '../../core/settings/langue.dart';
 import '../../core/theme/tokens.dart';
@@ -20,6 +21,14 @@ class ParametresPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final choisie = ref.watch(langueProvider);
+    final session = ref.watch(sessionProvider);
+
+    Future<void> deconnecter() async {
+      final router = GoRouter.of(context);
+      await ref.read(sessionProvider.notifier).deconnecter();
+      // Sans adresse de retour : la personne suivante arrive sur l’accueil.
+      router.go(Routes.connexion);
+    }
 
     Future<void> choisir(String? code) async {
       final locale = code == null || code == _appareil ? null : Locale(code);
@@ -75,6 +84,21 @@ class ParametresPage extends ConsumerWidget {
                   ),
                 ),
               ),
+              if (session != null) ...[
+                const SizedBox(height: Espace.xl),
+                Text(l10n.compte, style: text.headlineSmall),
+                const SizedBox(height: Espace.xxs),
+                Text(l10n.compteConnecte(session.email), style: text.bodySmall),
+                const SizedBox(height: Espace.m),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: FilledButton.tonalIcon(
+                    onPressed: deconnecter,
+                    icon: const Icon(Icons.logout, size: 18),
+                    label: Text(l10n.seDeconnecter),
+                  ),
+                ),
+              ],
               if (kDebugMode) ...[
                 const SizedBox(height: Espace.xl),
                 Text(l10n.developpement, style: text.headlineSmall),
