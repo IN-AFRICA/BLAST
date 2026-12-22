@@ -7,6 +7,7 @@ import '../../features/accueil/accueil_page.dart';
 import '../../features/administration/administration_page.dart';
 import '../../features/campagnes/campagnes_page.dart';
 import '../../features/connexion/connexion_page.dart';
+import '../../features/contacts/contact_form_page.dart';
 import '../../features/contacts/contact_page.dart';
 import '../../features/contacts/contacts_page.dart';
 import '../../features/contacts/import/import_page.dart';
@@ -100,9 +101,17 @@ List<RouteBase> _sousPages(Section section) => switch (section) {
   Section.contacts => [
     // Avant « :id », sinon « import » serait pris pour un contact.
     GoRoute(path: 'import', builder: (_, _) => const ImportPage()),
+    GoRoute(path: 'nouveau', builder: (_, _) => const ContactFormPage()),
     GoRoute(
       path: ':id',
       builder: (_, state) => ContactPage(id: state.pathParameters['id']!),
+      routes: [
+        GoRoute(
+          path: 'modifier',
+          builder: (_, state) =>
+              ContactFormPage(id: state.pathParameters['id']),
+        ),
+      ],
     ),
   ],
   _ => const [],

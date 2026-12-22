@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../core/routing/routes.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/ui/confirmer.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../core/ui/etiquette.dart';
 import '../../l10n/app_localizations.dart';
@@ -10,38 +13,95 @@ import 'contact.dart';
 import 'contact_libelles.dart';
 import 'contacts_repository.dart';
 
-/// Fiche d’un contact, en lecture seule pour l’instant.
+/// Fiche d’un contact.
 class ContactPage extends ConsumerWidget {
   const ContactPage({super.key, required this.id});
 
   final String id;
 
+  Future<void> _supprimer(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final router = GoRouter.of(context);
+    final messages = ScaffoldMessenger.of(context);
+    final oui = await confirmer(
+      context,
+      titre: l10n.supprimerContactTitre,
+      message: l10n.supprimerContactMessage,
+      action: l10n.supprimer,
+      danger: true,
+    );
+    if (!oui || !context.mounted) return;
+    try {
+      await ref.read(contactsRepositoryProvider).supprimer(id);
+    } on Exception {
+      messages.showSnackBar(SnackBar(content: Text(l10n.operationImpossible)));
+      return;
+    }
+    if (!context.mounted) return;
+    ref.invalidate(contactsProvider);
+    ref.invalidate(choixFiltresProvider);
+    router.go(Routes.contacts);
+    messages.showSnackBar(SnackBar(content: Text(l10n.contactSupprime)));
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final trouve = ref.watch(contactProvider(id)).value != null;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.ficheContact)),
-      body: switch (ref.watch(contactProvider(id))) {
-        AsyncValue(value: final contact?) => _Fiche(contact),
-        AsyncValue(isLoading: true) => const Center(
-          child: CircularProgressIndicator(),
-        ),
-        AsyncValue(hasError: true) => EtatVide(
-          icone: Icons.cloud_off_outlined,
-          titre: l10n.chargementImpossible,
-          message: l10n.chargementImpossibleMessage,
-          action: FilledButton.tonal(
-            onPressed: () => ref.invalidate(contactProvider(id)),
-            child: Text(l10n.reessayer),
-          ),
-        ),
-        _ => EtatVide(
-          icone: Icons.person_off_outlined,
-          titre: l10n.contactIntrouvable,
-          message: l10n.contactIntrouvableMessage,
-        ),
-      },
+      appBar: AppBar(
+        title: Text(l10n.ficheContact),
+        actions: [
+          if (trouve) ...[
+            IconButton(
+              tooltip: l10n.modifier,
+              onPressed: () => context.go(Routes.modifierContact(id)),
+              icon: const Icon(Icons.edit_outlined),
+            ),
+            IconButton(
+              tooltip: l10n.supprimer,
+              onPressed: () => _supprimer(context, ref),
+              icon: const Icon(Icons.delete_outline),
+            ),
+            const SizedBox(width: Espace.xs),
+          ],
+        ],
+      ),
+      body: ChargementContact(id: id, builder: _Fiche.new),
     );
+  }
+}
+
+/// Charge un contact, avec les écrans d’attente, d’erreur et d’absence.
+class ChargementContact extends ConsumerWidget {
+  const ChargementContact({super.key, required this.id, required this.builder});
+
+  final String id;
+  final Widget Function(Contact contact) builder;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return switch (ref.watch(contactProvider(id))) {
+      AsyncValue(value: final contact?) => builder(contact),
+      AsyncValue(isLoading: true) => const Center(
+        child: CircularProgressIndicator(),
+      ),
+      AsyncValue(hasError: true) => EtatVide(
+        icone: Icons.cloud_off_outlined,
+        titre: l10n.chargementImpossible,
+        message: l10n.chargementImpossibleMessage,
+        action: FilledButton.tonal(
+          onPressed: () => ref.invalidate(contactProvider(id)),
+          child: Text(l10n.reessayer),
+        ),
+      ),
+      _ => EtatVide(
+        icone: Icons.person_off_outlined,
+        titre: l10n.contactIntrouvable,
+        message: l10n.contactIntrouvableMessage,
+      ),
+    };
   }
 }
 

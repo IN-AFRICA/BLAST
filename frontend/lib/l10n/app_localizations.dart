@@ -812,11 +812,11 @@ abstract class AppLocalizations {
   /// **'Vérifier'**
   String get verifier;
 
-  /// No description provided for @importConsentementTitre.
+  /// No description provided for @consentementQuestion.
   ///
   /// In fr, this message translates to:
   /// **'Ces personnes ont-elles accepté de recevoir vos e-mails ?'**
-  String get importConsentementTitre;
+  String get consentementQuestion;
 
   /// No description provided for @consentementNon.
   ///
@@ -938,12 +938,6 @@ abstract class AppLocalizations {
   /// **'{nombre, plural, =0{Aucun contact à importer} one{Importer {nombre} contact} other{Importer {nombre} contacts}}'**
   String importerNombre(int nombre);
 
-  /// No description provided for @importImpossible.
-  ///
-  /// In fr, this message translates to:
-  /// **'L’opération n’a pas abouti. Vérifiez votre réseau et réessayez.'**
-  String get importImpossible;
-
   /// No description provided for @importTermine.
   ///
   /// In fr, this message translates to:
@@ -973,6 +967,132 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Voir les contacts'**
   String get voirContacts;
+
+  /// No description provided for @ajouter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get ajouter;
+
+  /// No description provided for @modifier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get modifier;
+
+  /// No description provided for @supprimer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get supprimer;
+
+  /// No description provided for @enregistrer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get enregistrer;
+
+  /// No description provided for @nouveauContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau contact'**
+  String get nouveauContact;
+
+  /// No description provided for @modifierContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le contact'**
+  String get modifierContact;
+
+  /// No description provided for @identite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identité'**
+  String get identite;
+
+  /// No description provided for @nomComplet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom complet'**
+  String get nomComplet;
+
+  /// No description provided for @autreCentreInteret.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre centre d’intérêt'**
+  String get autreCentreInteret;
+
+  /// No description provided for @consentementQuestionContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette personne a-t-elle accepté de recevoir vos e-mails ?'**
+  String get consentementQuestionContact;
+
+  /// No description provided for @contactSansConsentement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce contact ne recevra aucune campagne.'**
+  String get contactSansConsentement;
+
+  /// No description provided for @contactAvecConsentement.
+  ///
+  /// In fr, this message translates to:
+  /// **'La preuve sera enregistrée sur la fiche.'**
+  String get contactAvecConsentement;
+
+  /// No description provided for @adresseDejaUtilisee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un autre contact a déjà cette adresse.'**
+  String get adresseDejaUtilisee;
+
+  /// No description provided for @contactEnregistre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact enregistré.'**
+  String get contactEnregistre;
+
+  /// No description provided for @contactSupprime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact supprimé.'**
+  String get contactSupprime;
+
+  /// No description provided for @operationImpossible.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’opération n’a pas abouti. Vérifiez votre réseau et réessayez.'**
+  String get operationImpossible;
+
+  /// No description provided for @abandonnerTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner les modifications ?'**
+  String get abandonnerTitre;
+
+  /// No description provided for @abandonnerMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les informations saisies seront perdues.'**
+  String get abandonnerMessage;
+
+  /// No description provided for @abandonner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner'**
+  String get abandonner;
+
+  /// No description provided for @supprimerContactTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce contact ?'**
+  String get supprimerContactTitre;
+
+  /// No description provided for @supprimerContactMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'La fiche sera définitivement supprimée. Si l’adresse est désabonnée, signalée ou en rebond, elle restera bloquée.'**
+  String get supprimerContactMessage;
 }
 
 class _AppLocalizationsDelegate

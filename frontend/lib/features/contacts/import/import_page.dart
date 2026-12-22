@@ -6,9 +6,9 @@ import '../../../core/routing/routes.dart';
 import '../../../core/theme/brand_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../l10n/app_localizations.dart';
-import '../contact.dart';
 import '../contact_libelles.dart';
 import '../contacts_repository.dart';
+import '../saisie_consentement.dart';
 import 'choix_fichier.dart';
 import 'import_contacts.dart';
 import 'lecture_fichier.dart';
@@ -37,15 +37,11 @@ class _ImportPageState extends ConsumerState<ImportPage> {
   RapportImport? _rapport;
 
   final _formConsentement = GlobalKey<FormState>();
-  final _canal = TextEditingController();
-  final _texte = TextEditingController();
-  bool _consenti = false;
-  DateTime? _date;
+  final _consentement = ConsentementController();
 
   @override
   void dispose() {
-    _canal.dispose();
-    _texte.dispose();
+    _consentement.dispose();
     super.dispose();
   }
 
@@ -59,10 +55,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
     _erreur = null;
     _rapport = null;
     // La preuve d’un fichier ne vaut pas pour le suivant.
-    _consenti = false;
-    _date = null;
-    _canal.clear();
-    _texte.clear();
+    _consentement.vider();
   });
 
   Future<void> _choisirFichier() async {
@@ -117,13 +110,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
             DemandeImport(
               tableau: _tableau,
               correspondance: _colonnes,
-              consentement: _consenti
-                  ? Consentement(
-                      date: _date!,
-                      canal: _canal.text.trim(),
-                      texte: _texte.text.trim(),
-                    )
-                  : null,
+              consentement: _consentement.valeur,
             ),
             simulation: simulation,
           );
@@ -133,7 +120,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
         ref.invalidate(choixFiltresProvider);
       }
     } on Exception {
-      erreur = l10n.importImpossible;
+      erreur = l10n.operationImpossible;
     }
     if (!mounted) return;
     setState(() {
@@ -143,7 +130,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
   }
 
   void _verifier() {
-    if (_consenti && !_formConsentement.currentState!.validate()) return;
+    if (!_formConsentement.currentState!.validate()) return;
     _envoyer(simulation: true);
   }
 
@@ -192,8 +179,15 @@ class _ImportPageState extends ConsumerState<ImportPage> {
         ],
       ),
       _Etape.consentement => (
-        l10n.importConsentementTitre,
-        _consentement(l10n, text),
+        l10n.consentementQuestion,
+        Form(
+          key: _formConsentement,
+          child: SaisieConsentement(
+            controller: _consentement,
+            detailNon: l10n.consentementNonDetail,
+            detailOui: l10n.consentementOuiDetail,
+          ),
+        ),
         [
           _retour(_Etape.colonnes),
           FilledButton(
@@ -204,7 +198,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
       ),
       _Etape.verification => (
         l10n.importVerificationTitre,
-        _Rapport(rapport!, consenti: _consenti),
+        _Rapport(rapport!, consenti: _consentement.recu),
         [
           _retour(_Etape.consentement),
           FilledButton(
@@ -218,7 +212,9 @@ class _ImportPageState extends ConsumerState<ImportPage> {
       _Etape.termine => (
         l10n.importTermine(rapport!.nouveaux),
         Text(
-          _consenti ? l10n.importAvecConsentement : l10n.importSansConsentement,
+          _consentement.recu
+              ? l10n.importAvecConsentement
+              : l10n.importSansConsentement,
           style: text.bodyMedium,
         ),
         [
@@ -298,102 +294,6 @@ class _ImportPageState extends ConsumerState<ImportPage> {
     onPressed: _enCours ? null : () => _aller(etape),
     child: Text(AppLocalizations.of(context).retour),
   );
-
-  Widget _consentement(AppLocalizations l10n, TextTheme text) {
-    String? obligatoire(String? valeur) =>
-        (valeur ?? '').trim().isEmpty ? l10n.champObligatoire : null;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: Espace.xs),
-            child: RadioGroup<bool>(
-              groupValue: _consenti,
-              onChanged: (valeur) => setState(() => _consenti = valeur!),
-              child: Column(
-                children: [
-                  RadioListTile(
-                    value: false,
-                    title: Text(l10n.consentementNon),
-                    subtitle: Text(l10n.consentementNonDetail),
-                  ),
-                  RadioListTile(
-                    value: true,
-                    title: Text(l10n.consentementOui),
-                    subtitle: Text(l10n.consentementOuiDetail),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        if (_consenti) ...[
-          const SizedBox(height: Espace.l),
-          Form(
-            key: _formConsentement,
-            child: Column(
-              children: [
-                FormField<DateTime>(
-                  initialValue: _date,
-                  validator: (_) =>
-                      _date == null ? l10n.champObligatoire : null,
-                  builder: (champ) => InkWell(
-                    borderRadius: BorderRadius.circular(Rayon.champ),
-                    onTap: () async {
-                      final aujourdhui = DateTime.now();
-                      final date = await showDatePicker(
-                        context: context,
-                        initialDate: _date ?? aujourdhui,
-                        firstDate: DateTime(2000),
-                        lastDate: aujourdhui,
-                      );
-                      if (date == null || !mounted) return;
-                      setState(() => _date = date);
-                      champ.didChange(date);
-                    },
-                    child: InputDecorator(
-                      isEmpty: _date == null,
-                      decoration: InputDecoration(
-                        labelText: l10n.dateConsentement,
-                        errorText: champ.errorText,
-                        suffixIcon: const Icon(Icons.calendar_today_outlined),
-                      ),
-                      child: _date == null
-                          ? null
-                          : Text(
-                              MaterialLocalizations.of(context)
-                                  .formatShortDate(_date!),
-                            ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: Espace.m),
-                TextFormField(
-                  controller: _canal,
-                  validator: obligatoire,
-                  decoration: InputDecoration(
-                    labelText: l10n.canal,
-                    helperText: l10n.canalAide,
-                  ),
-                ),
-                const SizedBox(height: Espace.m),
-                TextFormField(
-                  controller: _texte,
-                  validator: obligatoire,
-                  minLines: 2,
-                  maxLines: 5,
-                  decoration: InputDecoration(labelText: l10n.texteAccepte),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ],
-    );
-  }
 }
 
 class _Fichier extends StatelessWidget {

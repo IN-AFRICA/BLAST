@@ -16,6 +16,16 @@ abstract interface class ContactsRepository {
 
   Future<ChoixFiltres> choixFiltres();
 
+  /// Ajoute le contact si son id est vide, le modifie sinon, et rend la version
+  /// enregistrée. Le statut reste décidé par le serveur : une adresse de la
+  /// liste de suppression reste bloquée même ajoutée de nouveau.
+  ///
+  /// Lève [AdresseDejaUtilisee] si un autre contact a cette adresse.
+  Future<Contact> enregistrer(Contact contact);
+
+  /// Supprime la fiche. Une adresse bloquée reste dans la liste de suppression.
+  Future<void> supprimer(String id);
+
   /// Importe un fichier. Avec `simulation`, rend le rapport sans rien écrire.
   /// Un contact déjà présent n’est jamais modifié : son désabonnement reste.
   Future<RapportImport> importer(

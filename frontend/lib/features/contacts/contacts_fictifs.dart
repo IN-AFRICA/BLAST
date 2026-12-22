@@ -10,6 +10,11 @@ class ContactsFictifs implements ContactsRepository {
 
   final List<Contact> _contacts = List.generate(64, _contact);
 
+  /// Liste de suppression : adresses à ne plus solliciter, même sans fiche.
+  final Map<String, StatutContact> _suppressions = {};
+
+  int _dernierId = 64;
+
   static const _delai = Duration(milliseconds: 300);
 
   @override
@@ -48,9 +53,54 @@ class ContactsFictifs implements ContactsRepository {
         valeurs.where((v) => v.isNotEmpty).toSet().toList()..sort();
     return (
       secteurs: uniques(_contacts.map((c) => c.secteur)),
+      categories: uniques(_contacts.map((c) => c.categorie)),
       villes: uniques(_contacts.map((c) => c.ville)),
+      provinces: uniques(_contacts.map((c) => c.province)),
+      pays: uniques(_contacts.map((c) => c.pays)),
       tags: uniques(_contacts.expand((c) => c.tags)),
     );
+  }
+
+  @override
+  Future<Contact> enregistrer(Contact contact) async {
+    await Future<void>.delayed(_delai);
+    if (_contacts.any((c) => c.email == contact.email && c.id != contact.id)) {
+      throw const AdresseDejaUtilisee();
+    }
+    final index = _contacts.indexWhere((c) => c.id == contact.id);
+    if (index < 0) {
+      if (contact.id.isNotEmpty) throw Exception('Contact supprimé');
+      final nouveau = contact.avecStatut(
+        _suppressions[contact.email] ?? StatutContact.actif,
+        id: '${++_dernierId}',
+      );
+      _contacts.insert(0, nouveau);
+      return nouveau;
+    }
+    final ancien = _contacts[index];
+    var statut = ancien.statut;
+    if (contact.email != ancien.email) {
+      _bloquer(ancien);
+      // Un rebond concerne l’adresse ; un refus concerne la personne.
+      if (statut == StatutContact.rebond) statut = StatutContact.actif;
+      if (statut == StatutContact.actif) {
+        statut = _suppressions[contact.email] ?? statut;
+      }
+    }
+    return _contacts[index] = contact.avecStatut(statut);
+  }
+
+  @override
+  Future<void> supprimer(String id) async {
+    await Future<void>.delayed(_delai);
+    _contacts.where((c) => c.id == id).forEach(_bloquer);
+    _contacts.removeWhere((c) => c.id == id);
+  }
+
+  void _bloquer(Contact contact) {
+    if (contact.statut != StatutContact.actif) {
+      _suppressions[contact.email] = contact.statut;
+    }
   }
 
   @override
@@ -85,7 +135,7 @@ class ContactsFictifs implements ContactsRepository {
       }
       nouveaux.add(
         Contact(
-          id: '${_contacts.length + nouveaux.length + 1}',
+          id: '${_dernierId + nouveaux.length + 1}',
           email: email,
           nom: '${valeur(ChampImport.prenom)} ${valeur(ChampImport.nom)}'
               .trim(),
@@ -101,18 +151,41 @@ class ContactsFictifs implements ContactsRepository {
             for (final tag in valeur(ChampImport.tags).split(RegExp('[,;|]')))
               if (tag.trim().isNotEmpty) tag.trim(),
           }.toList(),
+          statut: _suppressions[email] ?? StatutContact.actif,
           consentement: demande.consentement,
         ),
       );
     }
     // Les derniers ajoutés en tête de liste.
-    if (!simulation) _contacts.insertAll(0, nouveaux);
+    if (!simulation) {
+      _contacts.insertAll(0, nouveaux);
+      _dernierId += nouveaux.length;
+    }
     return RapportImport(
       nouveaux: nouveaux.length,
       apercu: nouveaux.take(5).toList(),
       rejets: rejets,
     );
   }
+}
+
+extension on Contact {
+  Contact avecStatut(StatutContact statut, {String? id}) => Contact(
+    id: id ?? this.id,
+    email: email,
+    nom: nom,
+    entreprise: entreprise,
+    poste: poste,
+    secteur: secteur,
+    taille: taille,
+    categorie: categorie,
+    pays: pays,
+    province: province,
+    ville: ville,
+    tags: tags,
+    statut: statut,
+    consentement: consentement,
+  );
 }
 
 const _prenoms = [

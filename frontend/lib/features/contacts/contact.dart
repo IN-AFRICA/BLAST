@@ -125,12 +125,20 @@ class FiltreContacts {
   );
 }
 
+/// L’adresse appartient déjà à un autre contact.
+class AdresseDejaUtilisee implements Exception {
+  const AdresseDejaUtilisee();
+}
+
 /// Une page de résultats, et le nombre total de contacts trouvés.
 typedef PageContacts = ({List<Contact> contacts, int total});
 
-/// Valeurs proposées dans les filtres.
+/// Valeurs déjà utilisées, proposées dans les filtres et le formulaire.
 typedef ChoixFiltres = ({
   List<String> secteurs,
+  List<String> categories,
   List<String> villes,
+  List<String> provinces,
+  List<String> pays,
   List<String> tags,
 });

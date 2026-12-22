@@ -470,7 +470,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get verifier => 'Vérifier';
 
   @override
-  String get importConsentementTitre =>
+  String get consentementQuestion =>
       'Ces personnes ont-elles accepté de recevoir vos e-mails ?';
 
   @override
@@ -573,10 +573,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get importImpossible =>
-      'L’opération n’a pas abouti. Vérifiez votre réseau et réessayez.';
-
-  @override
   String importTermine(int nombre) {
     final intl.NumberFormat nombreNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -604,4 +600,72 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get voirContacts => 'Voir les contacts';
+
+  @override
+  String get ajouter => 'Ajouter';
+
+  @override
+  String get modifier => 'Modifier';
+
+  @override
+  String get supprimer => 'Supprimer';
+
+  @override
+  String get enregistrer => 'Enregistrer';
+
+  @override
+  String get nouveauContact => 'Nouveau contact';
+
+  @override
+  String get modifierContact => 'Modifier le contact';
+
+  @override
+  String get identite => 'Identité';
+
+  @override
+  String get nomComplet => 'Nom complet';
+
+  @override
+  String get autreCentreInteret => 'Autre centre d’intérêt';
+
+  @override
+  String get consentementQuestionContact =>
+      'Cette personne a-t-elle accepté de recevoir vos e-mails ?';
+
+  @override
+  String get contactSansConsentement =>
+      'Ce contact ne recevra aucune campagne.';
+
+  @override
+  String get contactAvecConsentement =>
+      'La preuve sera enregistrée sur la fiche.';
+
+  @override
+  String get adresseDejaUtilisee => 'Un autre contact a déjà cette adresse.';
+
+  @override
+  String get contactEnregistre => 'Contact enregistré.';
+
+  @override
+  String get contactSupprime => 'Contact supprimé.';
+
+  @override
+  String get operationImpossible =>
+      'L’opération n’a pas abouti. Vérifiez votre réseau et réessayez.';
+
+  @override
+  String get abandonnerTitre => 'Abandonner les modifications ?';
+
+  @override
+  String get abandonnerMessage => 'Les informations saisies seront perdues.';
+
+  @override
+  String get abandonner => 'Abandonner';
+
+  @override
+  String get supprimerContactTitre => 'Supprimer ce contact ?';
+
+  @override
+  String get supprimerContactMessage =>
+      'La fiche sera définitivement supprimée. Si l’adresse est désabonnée, signalée ou en rebond, elle restera bloquée.';
 }

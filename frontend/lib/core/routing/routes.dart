@@ -5,7 +5,9 @@ abstract final class Routes {
   static const accueil = '/';
   static const contacts = '/contacts';
   static const importContacts = '$contacts/import';
+  static const nouveauContact = '$contacts/nouveau';
   static String contact(String id) => '$contacts/${Uri.encodeComponent(id)}';
+  static String modifierContact(String id) => '${contact(id)}/modifier';
   static const segments = '/segments';
   static const campagnes = '/campagnes';
   static const modeles = '/modeles';

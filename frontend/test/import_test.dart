@@ -171,7 +171,9 @@ void main() {
     );
     await tester.tap(find.text('Contacts'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Importer'));
+    await tester.tap(
+      ecran.width < 768 ? find.byTooltip('Importer') : find.text('Importer'),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Choisir un fichier'));
     await tester.pumpAndSettle();

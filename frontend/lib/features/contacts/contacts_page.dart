@@ -66,12 +66,32 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
       appBar: AppBar(
         title: Text(l10n.contacts),
         actions: [
-          FilledButton.tonalIcon(
-            style: BoutonStyles.taille(TailleBouton.petit),
-            onPressed: () => context.go(Routes.importContacts),
-            icon: const Icon(Icons.upload_file, size: 18),
-            label: Text(l10n.importer),
-          ),
+          if (MediaQuery.sizeOf(context).width >= Largeur.moyen) ...[
+            FilledButton.tonalIcon(
+              style: BoutonStyles.taille(TailleBouton.petit),
+              onPressed: () => context.go(Routes.importContacts),
+              icon: const Icon(Icons.upload_file, size: 18),
+              label: Text(l10n.importer),
+            ),
+            const SizedBox(width: Espace.xs),
+            FilledButton.icon(
+              style: BoutonStyles.taille(TailleBouton.petit),
+              onPressed: () => context.go(Routes.nouveauContact),
+              icon: const Icon(Icons.add, size: 18),
+              label: Text(l10n.ajouter),
+            ),
+          ] else ...[
+            IconButton(
+              tooltip: l10n.importer,
+              onPressed: () => context.go(Routes.importContacts),
+              icon: const Icon(Icons.upload_file),
+            ),
+            IconButton(
+              tooltip: l10n.ajouter,
+              onPressed: () => context.go(Routes.nouveauContact),
+              icon: const Icon(Icons.add),
+            ),
+          ],
           const SizedBox(width: Espace.m),
         ],
       ),
