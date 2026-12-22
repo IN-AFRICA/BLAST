@@ -43,4 +43,70 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get designSystemDescription =>
       'Colours, text and components of the IN AFRICA identity.';
+
+  @override
+  String get accueil => 'Home';
+
+  @override
+  String get contacts => 'Contacts';
+
+  @override
+  String get segments => 'Segments';
+
+  @override
+  String get campagnes => 'Campaigns';
+
+  @override
+  String get modeles => 'Templates';
+
+  @override
+  String get statistiques => 'Statistics';
+
+  @override
+  String get administration => 'Administration';
+
+  @override
+  String get plus => 'More';
+
+  @override
+  String get contactsVideTitre => 'No contacts';
+
+  @override
+  String get contactsVideMessage =>
+      'Your contacts will appear here once imported from CSV or Excel, or added by hand.';
+
+  @override
+  String get segmentsVideTitre => 'No segments';
+
+  @override
+  String get segmentsVideMessage =>
+      'A segment groups contacts by conditions: industry, city, interests.';
+
+  @override
+  String get campagnesVideTitre => 'No campaigns';
+
+  @override
+  String get campagnesVideMessage =>
+      'Your campaigns will appear here, from draft to delivery.';
+
+  @override
+  String get modelesVideTitre => 'No templates';
+
+  @override
+  String get modelesVideMessage =>
+      'A template keeps a message’s subject and content, ready to reuse in any campaign.';
+
+  @override
+  String get statistiquesVideTitre => 'No statistics';
+
+  @override
+  String get statistiquesVideMessage =>
+      'Sends, clicks, bounces and unsubscribes will appear here after the first campaign.';
+
+  @override
+  String get administrationVideTitre => 'No users';
+
+  @override
+  String get administrationVideMessage =>
+      'Users, their roles and the audit log will appear here.';
 }

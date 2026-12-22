@@ -163,6 +163,126 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Couleurs, textes et composants de l’identité IN AFRICA.'**
   String get designSystemDescription;
+
+  /// No description provided for @accueil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get accueil;
+
+  /// No description provided for @contacts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contacts'**
+  String get contacts;
+
+  /// No description provided for @segments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Segments'**
+  String get segments;
+
+  /// No description provided for @campagnes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagnes'**
+  String get campagnes;
+
+  /// No description provided for @modeles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèles'**
+  String get modeles;
+
+  /// No description provided for @statistiques.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statistiques'**
+  String get statistiques;
+
+  /// No description provided for @administration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Administration'**
+  String get administration;
+
+  /// Onglet du téléphone qui ouvre les autres sections.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus'**
+  String get plus;
+
+  /// No description provided for @contactsVideTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun contact'**
+  String get contactsVideTitre;
+
+  /// No description provided for @contactsVideMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos contacts s’afficheront ici, après un import CSV ou Excel ou un ajout à la main.'**
+  String get contactsVideMessage;
+
+  /// No description provided for @segmentsVideTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun segment'**
+  String get segmentsVideTitre;
+
+  /// No description provided for @segmentsVideMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un segment regroupe des contacts selon des conditions : secteur, ville, centres d’intérêt.'**
+  String get segmentsVideMessage;
+
+  /// No description provided for @campagnesVideTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune campagne'**
+  String get campagnesVideTitre;
+
+  /// No description provided for @campagnesVideMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos campagnes s’afficheront ici, du brouillon à l’envoi.'**
+  String get campagnesVideMessage;
+
+  /// No description provided for @modelesVideTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun modèle'**
+  String get modelesVideTitre;
+
+  /// No description provided for @modelesVideMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un modèle garde l’objet et le contenu d’un message, à réutiliser d’une campagne à l’autre.'**
+  String get modelesVideMessage;
+
+  /// No description provided for @statistiquesVideTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune statistique'**
+  String get statistiquesVideTitre;
+
+  /// No description provided for @statistiquesVideMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les envois, clics, rebonds et désabonnements s’afficheront ici après la première campagne.'**
+  String get statistiquesVideMessage;
+
+  /// No description provided for @administrationVideTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun utilisateur'**
+  String get administrationVideTitre;
+
+  /// No description provided for @administrationVideMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les utilisateurs, leurs rôles et le journal d’audit s’afficheront ici.'**
+  String get administrationVideMessage;
 }
 
 class _AppLocalizationsDelegate

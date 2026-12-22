@@ -29,7 +29,7 @@ void main() {
       tester.platformDispatcher.localesTestValue = const [Locale('ln')];
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
       await _lancer(tester, {});
-      expect(find.text('Blast'), findsOneWidget);
+      expect(find.text('Accueil'), findsOneWidget);
       expect(find.text('La diffusion d’e-mails d’IN AFRICA.'), findsOneWidget);
     },
   );

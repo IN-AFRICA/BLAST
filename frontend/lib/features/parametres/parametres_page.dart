@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/routing/router.dart';
+import '../../core/routing/routes.dart';
 import '../../core/settings/langue.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';

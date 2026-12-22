@@ -1,0 +1,14 @@
+/// Chemins des écrans, visibles dans l’adresse sur le web.
+abstract final class Routes {
+  static const accueil = '/';
+  static const contacts = '/contacts';
+  static const segments = '/segments';
+  static const campagnes = '/campagnes';
+  static const modeles = '/modeles';
+  static const statistiques = '/statistiques';
+  static const administration = '/administration';
+  static const parametres = '/parametres';
+
+  /// Vitrine du design system, en mode développement seulement.
+  static const designSystem = '/design';
+}

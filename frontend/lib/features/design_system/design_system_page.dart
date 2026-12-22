@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/brand/blast_logo.dart';
 import '../../core/brand/brand_mark.dart';
 import '../../core/theme/bouton_styles.dart';
 import '../../core/theme/brand_colors.dart';
@@ -44,6 +45,8 @@ class _DesignSystemPageState extends State<DesignSystemPage> {
                 runSpacing: Espace.m,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
+                  const BlastLogo(hauteur: 56),
+                  const BlastLogo.icone(hauteur: 56),
                   const BrandMark(size: 56),
                   const BrandMark(size: 56, color: BrandColors.encre),
                   Container(

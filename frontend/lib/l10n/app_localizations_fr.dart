@@ -43,4 +43,70 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get designSystemDescription =>
       'Couleurs, textes et composants de l’identité IN AFRICA.';
+
+  @override
+  String get accueil => 'Accueil';
+
+  @override
+  String get contacts => 'Contacts';
+
+  @override
+  String get segments => 'Segments';
+
+  @override
+  String get campagnes => 'Campagnes';
+
+  @override
+  String get modeles => 'Modèles';
+
+  @override
+  String get statistiques => 'Statistiques';
+
+  @override
+  String get administration => 'Administration';
+
+  @override
+  String get plus => 'Plus';
+
+  @override
+  String get contactsVideTitre => 'Aucun contact';
+
+  @override
+  String get contactsVideMessage =>
+      'Vos contacts s’afficheront ici, après un import CSV ou Excel ou un ajout à la main.';
+
+  @override
+  String get segmentsVideTitre => 'Aucun segment';
+
+  @override
+  String get segmentsVideMessage =>
+      'Un segment regroupe des contacts selon des conditions : secteur, ville, centres d’intérêt.';
+
+  @override
+  String get campagnesVideTitre => 'Aucune campagne';
+
+  @override
+  String get campagnesVideMessage =>
+      'Vos campagnes s’afficheront ici, du brouillon à l’envoi.';
+
+  @override
+  String get modelesVideTitre => 'Aucun modèle';
+
+  @override
+  String get modelesVideMessage =>
+      'Un modèle garde l’objet et le contenu d’un message, à réutiliser d’une campagne à l’autre.';
+
+  @override
+  String get statistiquesVideTitre => 'Aucune statistique';
+
+  @override
+  String get statistiquesVideMessage =>
+      'Les envois, clics, rebonds et désabonnements s’afficheront ici après la première campagne.';
+
+  @override
+  String get administrationVideTitre => 'Aucun utilisateur';
+
+  @override
+  String get administrationVideMessage =>
+      'Les utilisateurs, leurs rôles et le journal d’audit s’afficheront ici.';
 }
