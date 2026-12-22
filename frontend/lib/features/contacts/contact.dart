@@ -30,6 +30,7 @@ class Contact {
   const Contact({
     required this.id,
     required this.email,
+    this.prenom = '',
     required this.nom,
     this.entreprise = '',
     this.poste = '',
@@ -46,6 +47,7 @@ class Contact {
 
   final String id;
   final String email;
+  final String prenom;
   final String nom;
 
   // Une information inconnue est une chaîne vide.
@@ -64,7 +66,10 @@ class Contact {
   final Consentement? consentement;
 
   /// L’adresse quand le nom est inconnu.
-  String get nomAffiche => nom.isEmpty ? email : nom;
+  String get nomAffiche {
+    final complet = '$prenom $nom'.trim();
+    return complet.isEmpty ? email : complet;
+  }
 
   /// Peut recevoir une campagne. Le serveur le revérifie avant chaque envoi.
   bool get joignable =>

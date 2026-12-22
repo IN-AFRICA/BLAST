@@ -20,7 +20,7 @@ void main() {
       ('Contacts', 'Rechercher un contact'),
       ('Segments', 'Entreprises minières du Katanga'),
       ('Campagnes', 'Aucune campagne'),
-      ('Modèles', 'Aucun modèle'),
+      ('Modèles', 'Nouvelles du mois'),
       ('Statistiques', 'Aucune statistique'),
       ('Administration', 'Aucun utilisateur'),
       ('Paramètres', 'Langue de l’appareil'),
@@ -65,7 +65,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Modèles'));
     await tester.pumpAndSettle();
-    expect(find.text('Aucun modèle'), findsOneWidget);
+    expect(find.text('Nouvelles du mois'), findsOneWidget);
 
     final bas = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(bas.selectedIndex, 4);

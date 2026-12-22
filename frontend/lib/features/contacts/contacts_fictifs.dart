@@ -33,7 +33,8 @@ class ContactsFictifs implements ContactsRepository {
             (filtre.ville == null || c.ville == filtre.ville) &&
             (filtre.tag == null || c.tags.contains(filtre.tag)) &&
             mots.every(
-              simplifier('${c.nom} ${c.email} ${c.entreprise}').contains,
+              simplifier('${c.prenom} ${c.nom} ${c.email} ${c.entreprise}')
+                  .contains,
             ))
           c,
     ];
@@ -142,8 +143,8 @@ class ContactsFictifs implements ContactsRepository {
         Contact(
           id: '${_dernierId + nouveaux.length + 1}',
           email: email,
-          nom: '${valeur(ChampImport.prenom)} ${valeur(ChampImport.nom)}'
-              .trim(),
+          prenom: valeur(ChampImport.prenom),
+          nom: valeur(ChampImport.nom),
           entreprise: valeur(ChampImport.entreprise),
           poste: valeur(ChampImport.poste),
           secteur: valeur(ChampImport.secteur),
@@ -178,6 +179,7 @@ extension on Contact {
   Contact avecStatut(StatutContact statut, {String? id}) => Contact(
     id: id ?? this.id,
     email: email,
+    prenom: prenom,
     nom: nom,
     entreprise: entreprise,
     poste: poste,
@@ -289,7 +291,8 @@ Contact _contact(int i) {
         );
   return Contact(
     id: '${i + 1}',
-    nom: '$prenom $nom',
+    prenom: prenom,
+    nom: nom,
     email: '${simplifier('$prenom.$nom')}@${entreprise.domaine}.example',
     entreprise: entreprise.nom,
     secteur: entreprise.secteur,

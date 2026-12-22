@@ -6,10 +6,10 @@ import '../../core/navigation/section.dart';
 import '../../core/routing/routes.dart';
 import '../../core/theme/bouton_styles.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/ui/carte_liste.dart';
 import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../l10n/app_localizations.dart';
-import 'segment.dart';
 import 'segment_libelles.dart';
 import 'segments_repository.dart';
 
@@ -49,68 +49,21 @@ class SegmentsPage extends ConsumerWidget {
           padding: const EdgeInsets.all(Espace.l),
           itemCount: segments.length,
           separatorBuilder: (_, _) => const SizedBox(height: Espace.m),
-          itemBuilder: (_, i) => _Carte(segments[i]),
+          itemBuilder: (_, i) => CarteListe(
+            titre: segments[i].nom,
+            detail: resumer(segments[i].regles, l10n),
+            pied: l10n.audience(
+              segments[i].audience.joignables,
+              segments[i].audience.total,
+            ),
+            onTap: () => context.go(Routes.segment(segments[i].id)),
+          ),
         ),
         AsyncValue(isLoading: true) => const Center(
           child: CircularProgressIndicator(),
         ),
         _ => EtatErreur(onReessayer: () => ref.invalidate(segmentsProvider)),
       },
-    );
-  }
-}
-
-class _Carte extends StatelessWidget {
-  const _Carte(this.segment);
-
-  final Segment segment;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 880),
-        child: Card(
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => context.go(Routes.segment(segment.id)),
-            child: Padding(
-              padding: const EdgeInsets.all(Espace.l),
-              child: Row(
-                spacing: Espace.m,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(segment.nom, style: text.titleLarge),
-                        const SizedBox(height: Espace.xs),
-                        Text(
-                          resumer(segment.regles, l10n),
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                          style: text.bodySmall,
-                        ),
-                        const SizedBox(height: Espace.s),
-                        Text(
-                          l10n.audience(
-                            segment.audience.joignables,
-                            segment.audience.total,
-                          ),
-                          style: text.titleSmall,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Icon(Icons.chevron_right),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

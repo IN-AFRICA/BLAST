@@ -41,3 +41,34 @@ Future<bool> confirmer(
   );
   return reponse ?? false;
 }
+
+/// Demande confirmation, supprime, puis annonce le résultat. `apres` n’est
+/// appelé qu’en cas de succès, pour rafraîchir et quitter l’écran.
+Future<void> supprimerAvecAccord(
+  BuildContext context, {
+  required String titre,
+  required String message,
+  required Future<void> Function() supprimer,
+  required String succes,
+  required VoidCallback apres,
+}) async {
+  final l10n = AppLocalizations.of(context);
+  final messages = ScaffoldMessenger.of(context);
+  final oui = await confirmer(
+    context,
+    titre: titre,
+    message: message,
+    action: l10n.supprimer,
+    danger: true,
+  );
+  if (!oui || !context.mounted) return;
+  try {
+    await supprimer();
+  } on Exception {
+    messages.showSnackBar(SnackBar(content: Text(l10n.operationImpossible)));
+    return;
+  }
+  if (!context.mounted) return;
+  apres();
+  messages.showSnackBar(SnackBar(content: Text(succes)));
+}

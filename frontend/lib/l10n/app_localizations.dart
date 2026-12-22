@@ -1010,12 +1010,6 @@ abstract class AppLocalizations {
   /// **'Identité'**
   String get identite;
 
-  /// No description provided for @nomComplet.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nom complet'**
-  String get nomComplet;
-
   /// No description provided for @autreCentreInteret.
   ///
   /// In fr, this message translates to:
@@ -1315,6 +1309,240 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Les contacts du segment ne sont pas supprimés.'**
   String get supprimerSegmentMessage;
+
+  /// No description provided for @creerModele.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un modèle'**
+  String get creerModele;
+
+  /// No description provided for @nouveauModele.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau modèle'**
+  String get nouveauModele;
+
+  /// No description provided for @modifierModele.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le modèle'**
+  String get modifierModele;
+
+  /// No description provided for @modifieLe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifié le {date}'**
+  String modifieLe(String date);
+
+  /// No description provided for @objetDuMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objet : {objet}'**
+  String objetDuMessage(String objet);
+
+  /// No description provided for @nomModele.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du modèle'**
+  String get nomModele;
+
+  /// No description provided for @nomModeleAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour vous repérer, jamais montré aux destinataires.'**
+  String get nomModeleAide;
+
+  /// No description provided for @objetMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objet du message'**
+  String get objetMessage;
+
+  /// No description provided for @contenu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu'**
+  String get contenu;
+
+  /// No description provided for @apercu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu'**
+  String get apercu;
+
+  /// No description provided for @contenuHtml.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu en HTML'**
+  String get contenuHtml;
+
+  /// No description provided for @variablesAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après une variable, une barre donne le texte à écrire si l’information manque : {exemple}'**
+  String variablesAide(String exemple);
+
+  /// No description provided for @insererVariable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Insérer une variable'**
+  String get insererVariable;
+
+  /// No description provided for @variableInconnue.
+  ///
+  /// In fr, this message translates to:
+  /// **'La variable {nom} n’existe pas.'**
+  String variableInconnue(String nom);
+
+  /// No description provided for @accoladesOuvertes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une variable est mal fermée : il faut deux accolades de chaque côté.'**
+  String get accoladesOuvertes;
+
+  /// No description provided for @titre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get titre;
+
+  /// No description provided for @paragraphe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paragraphe'**
+  String get paragraphe;
+
+  /// No description provided for @gras.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gras'**
+  String get gras;
+
+  /// No description provided for @liste.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste'**
+  String get liste;
+
+  /// No description provided for @lien.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien'**
+  String get lien;
+
+  /// No description provided for @bouton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bouton'**
+  String get bouton;
+
+  /// No description provided for @image.
+  ///
+  /// In fr, this message translates to:
+  /// **'Image'**
+  String get image;
+
+  /// No description provided for @descriptionImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description de l’image'**
+  String get descriptionImage;
+
+  /// No description provided for @votreTexte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre texte'**
+  String get votreTexte;
+
+  /// No description provided for @contactComplet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact complet'**
+  String get contactComplet;
+
+  /// No description provided for @contactIncomplet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Informations manquantes'**
+  String get contactIncomplet;
+
+  /// No description provided for @versionTexte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version texte'**
+  String get versionTexte;
+
+  /// No description provided for @sansObjet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans objet'**
+  String get sansObjet;
+
+  /// No description provided for @apercuPour.
+  ///
+  /// In fr, this message translates to:
+  /// **'À {email}'**
+  String apercuPour(String email);
+
+  /// No description provided for @piedMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'IN AFRICA. Se désabonner'**
+  String get piedMessage;
+
+  /// No description provided for @piedMessageAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’émetteur et le lien de désabonnement sont ajoutés à chaque message.'**
+  String get piedMessageAide;
+
+  /// No description provided for @modeleInvalide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corrigez les champs signalés.'**
+  String get modeleInvalide;
+
+  /// No description provided for @modificationsNonEnregistrees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifications non enregistrées'**
+  String get modificationsNonEnregistrees;
+
+  /// No description provided for @modeleEnregistre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle enregistré.'**
+  String get modeleEnregistre;
+
+  /// No description provided for @modeleSupprime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle supprimé.'**
+  String get modeleSupprime;
+
+  /// No description provided for @modeleIntrouvable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle introuvable'**
+  String get modeleIntrouvable;
+
+  /// No description provided for @modeleIntrouvableMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il a peut-être été supprimé.'**
+  String get modeleIntrouvableMessage;
+
+  /// No description provided for @supprimerModeleTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce modèle ?'**
+  String get supprimerModeleTitre;
+
+  /// No description provided for @supprimerModeleMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les campagnes déjà envoyées ne changent pas.'**
+  String get supprimerModeleMessage;
 }
 
 class _AppLocalizationsDelegate

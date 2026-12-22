@@ -13,6 +13,8 @@ abstract final class Routes {
   static String segment(String id) => '$segments/${Uri.encodeComponent(id)}';
   static const campagnes = '/campagnes';
   static const modeles = '/modeles';
+  static const nouveauModele = '$modeles/nouveau';
+  static String modele(String id) => '$modeles/${Uri.encodeComponent(id)}';
   static const statistiques = '/statistiques';
   static const administration = '/administration';
   static const parametres = '/parametres';

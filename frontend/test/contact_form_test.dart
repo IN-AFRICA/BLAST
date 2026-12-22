@@ -88,7 +88,8 @@ void main() {
     );
 
     await tester.enterText(_champ('Adresse e-mail'), 'zoe@test.example');
-    await tester.enterText(_champ('Nom complet'), 'Zoé Essai');
+    await tester.enterText(_champ('Prénom'), 'Zoé');
+    await tester.enterText(_champ('Nom'), 'Essai');
     // « securite » reprend l’écriture existante ; tapé sans valider.
     await tester.enterText(
       find.widgetWithText(TextField, 'Autre centre d’intérêt'),
@@ -129,7 +130,7 @@ void main() {
     await _ouvrir(tester);
     await tester.tap(find.text('Ajouter'));
     await tester.pumpAndSettle();
-    await tester.enterText(_champ('Nom complet'), 'Zoé');
+    await tester.enterText(_champ('Prénom'), 'Zoé');
     await tester.pumpAndSettle();
 
     await tester.tap(find.byType(BackButton));

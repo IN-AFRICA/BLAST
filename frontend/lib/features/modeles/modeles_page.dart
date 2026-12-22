@@ -1,22 +1,70 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/section.dart';
+import '../../core/routing/routes.dart';
+import '../../core/theme/bouton_styles.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/ui/carte_liste.dart';
+import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../l10n/app_localizations.dart';
+import 'modele.dart';
+import 'modeles_repository.dart';
 
-class ModelesPage extends StatelessWidget {
+/// Modèles de messages enregistrés.
+class ModelesPage extends ConsumerWidget {
   const ModelesPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.modeles)),
-      body: EtatVide(
-        icone: Section.modeles.icone,
-        titre: l10n.modelesVideTitre,
-        message: l10n.modelesVideMessage,
+    void creer() => context.go(Routes.nouveauModele);
+
+    String pied(Modele modele) => switch (modele.modifieLe) {
+      final date? => l10n.modifieLe(
+        MaterialLocalizations.of(context).formatShortDate(date),
       ),
+      null => '',
+    };
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.modeles),
+        actions: [
+          FilledButton.icon(
+            style: BoutonStyles.taille(TailleBouton.petit),
+            onPressed: creer,
+            icon: const Icon(Icons.add, size: 18),
+            label: Text(l10n.creer),
+          ),
+          const SizedBox(width: Espace.m),
+        ],
+      ),
+      body: switch (ref.watch(modelesProvider)) {
+        AsyncValue(value: []) => EtatVide(
+          icone: Section.modeles.icone,
+          titre: l10n.modelesVideTitre,
+          message: l10n.modelesVideMessage,
+          action: FilledButton(onPressed: creer, child: Text(l10n.creerModele)),
+        ),
+        AsyncValue(value: final modeles?) => ListView.separated(
+          padding: const EdgeInsets.all(Espace.l),
+          itemCount: modeles.length,
+          separatorBuilder: (_, _) => const SizedBox(height: Espace.m),
+          itemBuilder: (_, i) => CarteListe(
+            titre: modeles[i].nom,
+            detail: l10n.objetDuMessage(modeles[i].objet),
+            pied: pied(modeles[i]),
+            onTap: () => context.go(Routes.modele(modeles[i].id)),
+          ),
+        ),
+        AsyncValue(isLoading: true) => const Center(
+          child: CircularProgressIndicator(),
+        ),
+        _ => EtatErreur(onReessayer: () => ref.invalidate(modelesProvider)),
+      },
     );
   }
 }

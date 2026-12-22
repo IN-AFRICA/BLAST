@@ -12,6 +12,7 @@ import '../../features/contacts/contact_page.dart';
 import '../../features/contacts/contacts_page.dart';
 import '../../features/contacts/import/import_page.dart';
 import '../../features/design_system/design_system_page.dart';
+import '../../features/modeles/modele_form_page.dart';
 import '../../features/modeles/modeles_page.dart';
 import '../../features/parametres/parametres_page.dart';
 import '../../features/segments/segment_form_page.dart';
@@ -120,6 +121,13 @@ List<RouteBase> _sousPages(Section section) => switch (section) {
     GoRoute(
       path: ':id',
       builder: (_, state) => SegmentFormPage(id: state.pathParameters['id']),
+    ),
+  ],
+  Section.modeles => [
+    GoRoute(path: 'nouveau', builder: (_, _) => const ModeleFormPage()),
+    GoRoute(
+      path: ':id',
+      builder: (_, state) => ModeleFormPage(id: state.pathParameters['id']),
     ),
   ],
   _ => const [],

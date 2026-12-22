@@ -52,6 +52,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
   late final Contact? _initial = widget.contact;
 
   late final _email = _champ(_initial?.email);
+  late final _prenom = _champ(_initial?.prenom);
   late final _nom = _champ(_initial?.nom);
   late final _entreprise = _champ(_initial?.entreprise);
   late final _poste = _champ(_initial?.poste);
@@ -145,6 +146,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
     final contact = Contact(
       id: _initial?.id ?? '',
       email: _email.text.trim().toLowerCase(),
+      prenom: _prenom.text.trim(),
       nom: _nom.text.trim(),
       entreprise: _entreprise.text.trim(),
       poste: _poste.text.trim(),
@@ -235,7 +237,8 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                       autocorrect: false,
                       decoration: InputDecoration(labelText: l10n.email),
                     ),
-                    simple(_nom, l10n.nomComplet),
+                    simple(_prenom, l10n.prenom),
+                    simple(_nom, l10n.nom),
                   ]),
                   _Groupe(l10n.activite, [
                     simple(_entreprise, l10n.entreprise),

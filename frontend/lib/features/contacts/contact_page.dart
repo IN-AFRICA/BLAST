@@ -20,30 +20,6 @@ class ContactPage extends ConsumerWidget {
 
   final String id;
 
-  Future<void> _supprimer(BuildContext context, WidgetRef ref) async {
-    final l10n = AppLocalizations.of(context);
-    final router = GoRouter.of(context);
-    final messages = ScaffoldMessenger.of(context);
-    final oui = await confirmer(
-      context,
-      titre: l10n.supprimerContactTitre,
-      message: l10n.supprimerContactMessage,
-      action: l10n.supprimer,
-      danger: true,
-    );
-    if (!oui || !context.mounted) return;
-    try {
-      await ref.read(contactsRepositoryProvider).supprimer(id);
-    } on Exception {
-      messages.showSnackBar(SnackBar(content: Text(l10n.operationImpossible)));
-      return;
-    }
-    if (!context.mounted) return;
-    ref.read(revisionContactsProvider.notifier).augmenter();
-    router.go(Routes.contacts);
-    messages.showSnackBar(SnackBar(content: Text(l10n.contactSupprime)));
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -60,7 +36,18 @@ class ContactPage extends ConsumerWidget {
             ),
             IconButton(
               tooltip: l10n.supprimer,
-              onPressed: () => _supprimer(context, ref),
+              onPressed: () => supprimerAvecAccord(
+                context,
+                titre: l10n.supprimerContactTitre,
+                message: l10n.supprimerContactMessage,
+                supprimer: () =>
+                    ref.read(contactsRepositoryProvider).supprimer(id),
+                succes: l10n.contactSupprime,
+                apres: () {
+                  ref.read(revisionContactsProvider.notifier).augmenter();
+                  context.go(Routes.contacts);
+                },
+              ),
               icon: const Icon(Icons.delete_outline),
             ),
             const SizedBox(width: Espace.xs),

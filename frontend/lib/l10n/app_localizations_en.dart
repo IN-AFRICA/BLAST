@@ -623,9 +623,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get identite => 'Identity';
 
   @override
-  String get nomComplet => 'Full name';
-
-  @override
   String get autreCentreInteret => 'Other interest';
 
   @override
@@ -805,4 +802,133 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supprimerSegmentMessage =>
       'The contacts in this segment are not deleted.';
+
+  @override
+  String get creerModele => 'Create a template';
+
+  @override
+  String get nouveauModele => 'New template';
+
+  @override
+  String get modifierModele => 'Edit template';
+
+  @override
+  String modifieLe(String date) {
+    return 'Edited on $date';
+  }
+
+  @override
+  String objetDuMessage(String objet) {
+    return 'Subject: $objet';
+  }
+
+  @override
+  String get nomModele => 'Template name';
+
+  @override
+  String get nomModeleAide => 'For your reference, never shown to recipients.';
+
+  @override
+  String get objetMessage => 'Message subject';
+
+  @override
+  String get contenu => 'Content';
+
+  @override
+  String get apercu => 'Preview';
+
+  @override
+  String get contenuHtml => 'HTML content';
+
+  @override
+  String variablesAide(String exemple) {
+    return 'After a variable, a bar gives the text to use when the information is missing: $exemple';
+  }
+
+  @override
+  String get insererVariable => 'Insert a variable';
+
+  @override
+  String variableInconnue(String nom) {
+    return 'The variable $nom does not exist.';
+  }
+
+  @override
+  String get accoladesOuvertes =>
+      'A variable is not closed properly: it needs two braces on each side.';
+
+  @override
+  String get titre => 'Heading';
+
+  @override
+  String get paragraphe => 'Paragraph';
+
+  @override
+  String get gras => 'Bold';
+
+  @override
+  String get liste => 'List';
+
+  @override
+  String get lien => 'Link';
+
+  @override
+  String get bouton => 'Button';
+
+  @override
+  String get image => 'Image';
+
+  @override
+  String get descriptionImage => 'Image description';
+
+  @override
+  String get votreTexte => 'Your text';
+
+  @override
+  String get contactComplet => 'Complete contact';
+
+  @override
+  String get contactIncomplet => 'Missing information';
+
+  @override
+  String get versionTexte => 'Text version';
+
+  @override
+  String get sansObjet => 'No subject';
+
+  @override
+  String apercuPour(String email) {
+    return 'To $email';
+  }
+
+  @override
+  String get piedMessage => 'IN AFRICA. Unsubscribe';
+
+  @override
+  String get piedMessageAide =>
+      'The sender and the unsubscribe link are added to every message.';
+
+  @override
+  String get modeleInvalide => 'Fix the highlighted fields.';
+
+  @override
+  String get modificationsNonEnregistrees => 'Unsaved changes';
+
+  @override
+  String get modeleEnregistre => 'Template saved.';
+
+  @override
+  String get modeleSupprime => 'Template deleted.';
+
+  @override
+  String get modeleIntrouvable => 'Template not found';
+
+  @override
+  String get modeleIntrouvableMessage => 'It may have been deleted.';
+
+  @override
+  String get supprimerModeleTitre => 'Delete this template?';
+
+  @override
+  String get supprimerModeleMessage => 'Campaigns already sent do not change.';
 }

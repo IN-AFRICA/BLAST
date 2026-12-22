@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/routing/routes.dart';
-import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/ui/barre_enregistrer.dart';
 import '../../core/ui/confirmer.dart';
 import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
@@ -22,30 +22,6 @@ class SegmentFormPage extends ConsumerWidget {
 
   final String? id;
 
-  Future<void> _supprimer(BuildContext context, WidgetRef ref) async {
-    final l10n = AppLocalizations.of(context);
-    final router = GoRouter.of(context);
-    final messages = ScaffoldMessenger.of(context);
-    final oui = await confirmer(
-      context,
-      titre: l10n.supprimerSegmentTitre,
-      message: l10n.supprimerSegmentMessage,
-      action: l10n.supprimer,
-      danger: true,
-    );
-    if (!oui || !context.mounted) return;
-    try {
-      await ref.read(segmentsRepositoryProvider).supprimer(id!);
-    } on Exception {
-      messages.showSnackBar(SnackBar(content: Text(l10n.operationImpossible)));
-      return;
-    }
-    if (!context.mounted) return;
-    ref.invalidate(segmentsProvider);
-    router.go(Routes.segments);
-    messages.showSnackBar(SnackBar(content: Text(l10n.segmentSupprime)));
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -58,7 +34,18 @@ class SegmentFormPage extends ConsumerWidget {
           if (charge?.value != null) ...[
             IconButton(
               tooltip: l10n.supprimer,
-              onPressed: () => _supprimer(context, ref),
+              onPressed: () => supprimerAvecAccord(
+                context,
+                titre: l10n.supprimerSegmentTitre,
+                message: l10n.supprimerSegmentMessage,
+                supprimer: () =>
+                    ref.read(segmentsRepositoryProvider).supprimer(id!),
+                succes: l10n.segmentSupprime,
+                apres: () {
+                  ref.invalidate(segmentsProvider);
+                  context.go(Routes.segments);
+                },
+              ),
               icon: const Icon(Icons.delete_outline),
             ),
             const SizedBox(width: Espace.xs),
@@ -247,42 +234,10 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
             ),
           ),
           // Toujours visible : l’audience suit chaque changement.
-          DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: BrandColors.encreTrait)),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: Espace.m,
-                vertical: Espace.s,
-              ),
-              child: Center(
-                heightFactor: 1,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 880),
-                  child: Row(
-                    spacing: Espace.m,
-                    children: [
-                      Expanded(
-                        child: Semantics(
-                          liveRegion: true,
-                          child: Text(
-                            resultat,
-                            style: text.titleSmall!.copyWith(
-                              color: alerte ? BrandColors.cuivre : null,
-                            ),
-                          ),
-                        ),
-                      ),
-                      FilledButton(
-                        onPressed: _enCours ? null : _enregistrer,
-                        child: Text(l10n.enregistrer),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          BarreEnregistrer(
+            message: resultat,
+            alerte: alerte,
+            onEnregistrer: _enCours ? null : _enregistrer,
           ),
         ],
       ),

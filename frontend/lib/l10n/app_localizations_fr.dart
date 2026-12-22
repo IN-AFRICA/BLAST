@@ -623,9 +623,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get identite => 'Identité';
 
   @override
-  String get nomComplet => 'Nom complet';
-
-  @override
   String get autreCentreInteret => 'Autre centre d’intérêt';
 
   @override
@@ -805,4 +802,135 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get supprimerSegmentMessage =>
       'Les contacts du segment ne sont pas supprimés.';
+
+  @override
+  String get creerModele => 'Créer un modèle';
+
+  @override
+  String get nouveauModele => 'Nouveau modèle';
+
+  @override
+  String get modifierModele => 'Modifier le modèle';
+
+  @override
+  String modifieLe(String date) {
+    return 'Modifié le $date';
+  }
+
+  @override
+  String objetDuMessage(String objet) {
+    return 'Objet : $objet';
+  }
+
+  @override
+  String get nomModele => 'Nom du modèle';
+
+  @override
+  String get nomModeleAide =>
+      'Pour vous repérer, jamais montré aux destinataires.';
+
+  @override
+  String get objetMessage => 'Objet du message';
+
+  @override
+  String get contenu => 'Contenu';
+
+  @override
+  String get apercu => 'Aperçu';
+
+  @override
+  String get contenuHtml => 'Contenu en HTML';
+
+  @override
+  String variablesAide(String exemple) {
+    return 'Après une variable, une barre donne le texte à écrire si l’information manque : $exemple';
+  }
+
+  @override
+  String get insererVariable => 'Insérer une variable';
+
+  @override
+  String variableInconnue(String nom) {
+    return 'La variable $nom n’existe pas.';
+  }
+
+  @override
+  String get accoladesOuvertes =>
+      'Une variable est mal fermée : il faut deux accolades de chaque côté.';
+
+  @override
+  String get titre => 'Titre';
+
+  @override
+  String get paragraphe => 'Paragraphe';
+
+  @override
+  String get gras => 'Gras';
+
+  @override
+  String get liste => 'Liste';
+
+  @override
+  String get lien => 'Lien';
+
+  @override
+  String get bouton => 'Bouton';
+
+  @override
+  String get image => 'Image';
+
+  @override
+  String get descriptionImage => 'Description de l’image';
+
+  @override
+  String get votreTexte => 'Votre texte';
+
+  @override
+  String get contactComplet => 'Contact complet';
+
+  @override
+  String get contactIncomplet => 'Informations manquantes';
+
+  @override
+  String get versionTexte => 'Version texte';
+
+  @override
+  String get sansObjet => 'Sans objet';
+
+  @override
+  String apercuPour(String email) {
+    return 'À $email';
+  }
+
+  @override
+  String get piedMessage => 'IN AFRICA. Se désabonner';
+
+  @override
+  String get piedMessageAide =>
+      'L’émetteur et le lien de désabonnement sont ajoutés à chaque message.';
+
+  @override
+  String get modeleInvalide => 'Corrigez les champs signalés.';
+
+  @override
+  String get modificationsNonEnregistrees => 'Modifications non enregistrées';
+
+  @override
+  String get modeleEnregistre => 'Modèle enregistré.';
+
+  @override
+  String get modeleSupprime => 'Modèle supprimé.';
+
+  @override
+  String get modeleIntrouvable => 'Modèle introuvable';
+
+  @override
+  String get modeleIntrouvableMessage => 'Il a peut-être été supprimé.';
+
+  @override
+  String get supprimerModeleTitre => 'Supprimer ce modèle ?';
+
+  @override
+  String get supprimerModeleMessage =>
+      'Les campagnes déjà envoyées ne changent pas.';
 }
