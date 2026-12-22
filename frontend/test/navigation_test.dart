@@ -17,7 +17,7 @@ void main() {
     final barre = find.byType(BarreLaterale);
 
     for (final (section, contenu) in [
-      ('Contacts', 'Aucun contact'),
+      ('Contacts', 'Rechercher un contact'),
       ('Segments', 'Aucun segment'),
       ('Campagnes', 'Aucune campagne'),
       ('Modèles', 'Aucun modèle'),

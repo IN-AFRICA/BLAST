@@ -7,6 +7,7 @@ import '../../features/accueil/accueil_page.dart';
 import '../../features/administration/administration_page.dart';
 import '../../features/campagnes/campagnes_page.dart';
 import '../../features/connexion/connexion_page.dart';
+import '../../features/contacts/contact_page.dart';
 import '../../features/contacts/contacts_page.dart';
 import '../../features/design_system/design_system_page.dart';
 import '../../features/modeles/modeles_page.dart';
@@ -59,7 +60,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           for (final section in Section.values)
             StatefulShellBranch(
               routes: [
-                GoRoute(path: section.route, builder: (_, _) => _page(section)),
+                GoRoute(
+                  path: section.route,
+                  builder: (_, _) => _page(section),
+                  routes: _sousPages(section),
+                ),
               ],
             ),
         ],
@@ -87,4 +92,15 @@ Widget _page(Section section) => switch (section) {
   Section.statistiques => const StatistiquesPage(),
   Section.administration => const AdministrationPage(),
   Section.parametres => const ParametresPage(),
+};
+
+/// Écrans ouverts depuis une section, avec un retour vers elle.
+List<RouteBase> _sousPages(Section section) => switch (section) {
+  Section.contacts => [
+    GoRoute(
+      path: ':id',
+      builder: (_, state) => ContactPage(id: state.pathParameters['id']!),
+    ),
+  ],
+  _ => const [],
 };

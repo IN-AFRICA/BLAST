@@ -158,4 +158,186 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get seDeconnecter => 'Se déconnecter';
+
+  @override
+  String get rechercherContact => 'Rechercher un contact';
+
+  @override
+  String nombreContacts(int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$totalString contacts',
+      one: '$totalString contact',
+      zero: 'Aucun contact',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plagePagination(int debut, int fin, int total) {
+    final intl.NumberFormat debutNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String debutString = debutNumberFormat.format(debut);
+    final intl.NumberFormat finNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String finString = finNumberFormat.format(fin);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$debutString à $finString sur $totalString';
+  }
+
+  @override
+  String get pagePrecedente => 'Page précédente';
+
+  @override
+  String get pageSuivante => 'Page suivante';
+
+  @override
+  String get tous => 'Tout afficher';
+
+  @override
+  String get effacerFiltres => 'Effacer les filtres';
+
+  @override
+  String get aucunResultat => 'Aucun résultat';
+
+  @override
+  String get aucunResultatMessage =>
+      'Aucun contact ne correspond à cette recherche et à ces filtres.';
+
+  @override
+  String get chargementImpossible => 'Chargement impossible';
+
+  @override
+  String get chargementImpossibleMessage =>
+      'Vérifiez votre réseau et réessayez.';
+
+  @override
+  String get reessayer => 'Réessayer';
+
+  @override
+  String get contact => 'Contact';
+
+  @override
+  String get statut => 'Statut';
+
+  @override
+  String get statutActif => 'Actif';
+
+  @override
+  String get statutDesabonne => 'Désabonné';
+
+  @override
+  String get statutRebond => 'Rebond';
+
+  @override
+  String get statutPlainte => 'Plainte';
+
+  @override
+  String get consentement => 'Consentement';
+
+  @override
+  String get consentementRecu => 'Reçu';
+
+  @override
+  String get consentementManquant => 'Manquant';
+
+  @override
+  String get consentementRetire => 'Retiré';
+
+  @override
+  String consentementValeur(String etat) {
+    return 'Consentement : $etat';
+  }
+
+  @override
+  String get entreprise => 'Entreprise';
+
+  @override
+  String get poste => 'Poste';
+
+  @override
+  String get secteur => 'Secteur';
+
+  @override
+  String get tailleEntreprise => 'Effectif';
+
+  @override
+  String get categorie => 'Catégorie';
+
+  @override
+  String get ville => 'Ville';
+
+  @override
+  String get province => 'Province';
+
+  @override
+  String get pays => 'Pays';
+
+  @override
+  String get centreInteret => 'Centre d’intérêt';
+
+  @override
+  String get centresInteret => 'Centres d’intérêt';
+
+  @override
+  String get activite => 'Activité';
+
+  @override
+  String get localisation => 'Localisation';
+
+  @override
+  String get etat => 'État';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get canal => 'Canal';
+
+  @override
+  String get texteAccepte => 'Texte accepté';
+
+  @override
+  String get dateRetrait => 'Date du retrait';
+
+  @override
+  String get nonRenseigne => 'Non renseigné';
+
+  @override
+  String get ficheContact => 'Fiche du contact';
+
+  @override
+  String get contactIntrouvable => 'Contact introuvable';
+
+  @override
+  String get contactIntrouvableMessage => 'Il a peut-être été supprimé.';
+
+  @override
+  String get blocageDesabonne =>
+      'Ne recevra aucune campagne : cette personne s’est désabonnée.';
+
+  @override
+  String get blocageRebond =>
+      'Ne recevra aucune campagne : les messages envoyés à cette adresse reviennent.';
+
+  @override
+  String get blocagePlainte =>
+      'Ne recevra aucune campagne : un message a été signalé comme indésirable.';
+
+  @override
+  String get blocageSansConsentement =>
+      'Ne recevra aucune campagne : aucun consentement enregistré.';
+
+  @override
+  String get blocageConsentementRetire =>
+      'Ne recevra aucune campagne : le consentement a été retiré.';
 }

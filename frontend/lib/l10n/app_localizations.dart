@@ -373,6 +373,300 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Se déconnecter'**
   String get seDeconnecter;
+
+  /// No description provided for @rechercherContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un contact'**
+  String get rechercherContact;
+
+  /// No description provided for @nombreContacts.
+  ///
+  /// In fr, this message translates to:
+  /// **'{total, plural, =0{Aucun contact} one{{total} contact} other{{total} contacts}}'**
+  String nombreContacts(int total);
+
+  /// No description provided for @plagePagination.
+  ///
+  /// In fr, this message translates to:
+  /// **'{debut} à {fin} sur {total}'**
+  String plagePagination(int debut, int fin, int total);
+
+  /// No description provided for @pagePrecedente.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page précédente'**
+  String get pagePrecedente;
+
+  /// No description provided for @pageSuivante.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page suivante'**
+  String get pageSuivante;
+
+  /// No description provided for @tous.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout afficher'**
+  String get tous;
+
+  /// No description provided for @effacerFiltres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer les filtres'**
+  String get effacerFiltres;
+
+  /// No description provided for @aucunResultat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat'**
+  String get aucunResultat;
+
+  /// No description provided for @aucunResultatMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun contact ne correspond à cette recherche et à ces filtres.'**
+  String get aucunResultatMessage;
+
+  /// No description provided for @chargementImpossible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement impossible'**
+  String get chargementImpossible;
+
+  /// No description provided for @chargementImpossibleMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez votre réseau et réessayez.'**
+  String get chargementImpossibleMessage;
+
+  /// No description provided for @reessayer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get reessayer;
+
+  /// No description provided for @contact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact'**
+  String get contact;
+
+  /// No description provided for @statut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut'**
+  String get statut;
+
+  /// No description provided for @statutActif.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actif'**
+  String get statutActif;
+
+  /// No description provided for @statutDesabonne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désabonné'**
+  String get statutDesabonne;
+
+  /// No description provided for @statutRebond.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rebond'**
+  String get statutRebond;
+
+  /// No description provided for @statutPlainte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plainte'**
+  String get statutPlainte;
+
+  /// No description provided for @consentement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consentement'**
+  String get consentement;
+
+  /// No description provided for @consentementRecu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reçu'**
+  String get consentementRecu;
+
+  /// No description provided for @consentementManquant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Manquant'**
+  String get consentementManquant;
+
+  /// No description provided for @consentementRetire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retiré'**
+  String get consentementRetire;
+
+  /// No description provided for @consentementValeur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consentement : {etat}'**
+  String consentementValeur(String etat);
+
+  /// No description provided for @entreprise.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entreprise'**
+  String get entreprise;
+
+  /// No description provided for @poste.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poste'**
+  String get poste;
+
+  /// No description provided for @secteur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Secteur'**
+  String get secteur;
+
+  /// No description provided for @tailleEntreprise.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effectif'**
+  String get tailleEntreprise;
+
+  /// No description provided for @categorie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get categorie;
+
+  /// No description provided for @ville.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get ville;
+
+  /// No description provided for @province.
+  ///
+  /// In fr, this message translates to:
+  /// **'Province'**
+  String get province;
+
+  /// No description provided for @pays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays'**
+  String get pays;
+
+  /// No description provided for @centreInteret.
+  ///
+  /// In fr, this message translates to:
+  /// **'Centre d’intérêt'**
+  String get centreInteret;
+
+  /// No description provided for @centresInteret.
+  ///
+  /// In fr, this message translates to:
+  /// **'Centres d’intérêt'**
+  String get centresInteret;
+
+  /// No description provided for @activite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activité'**
+  String get activite;
+
+  /// No description provided for @localisation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Localisation'**
+  String get localisation;
+
+  /// No description provided for @etat.
+  ///
+  /// In fr, this message translates to:
+  /// **'État'**
+  String get etat;
+
+  /// No description provided for @date.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @canal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Canal'**
+  String get canal;
+
+  /// No description provided for @texteAccepte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte accepté'**
+  String get texteAccepte;
+
+  /// No description provided for @dateRetrait.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date du retrait'**
+  String get dateRetrait;
+
+  /// No description provided for @nonRenseigne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non renseigné'**
+  String get nonRenseigne;
+
+  /// No description provided for @ficheContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiche du contact'**
+  String get ficheContact;
+
+  /// No description provided for @contactIntrouvable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact introuvable'**
+  String get contactIntrouvable;
+
+  /// No description provided for @contactIntrouvableMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il a peut-être été supprimé.'**
+  String get contactIntrouvableMessage;
+
+  /// No description provided for @blocageDesabonne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne recevra aucune campagne : cette personne s’est désabonnée.'**
+  String get blocageDesabonne;
+
+  /// No description provided for @blocageRebond.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne recevra aucune campagne : les messages envoyés à cette adresse reviennent.'**
+  String get blocageRebond;
+
+  /// No description provided for @blocagePlainte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne recevra aucune campagne : un message a été signalé comme indésirable.'**
+  String get blocagePlainte;
+
+  /// No description provided for @blocageSansConsentement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne recevra aucune campagne : aucun consentement enregistré.'**
+  String get blocageSansConsentement;
+
+  /// No description provided for @blocageConsentementRetire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne recevra aucune campagne : le consentement a été retiré.'**
+  String get blocageConsentementRetire;
 }
 
 class _AppLocalizationsDelegate

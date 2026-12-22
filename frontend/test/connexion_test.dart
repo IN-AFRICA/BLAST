@@ -45,7 +45,7 @@ void main() {
     expect(find.byType(ConnexionPage), findsOneWidget);
 
     await _remplir(tester, 'test@example.com', 'mot-de-passe');
-    expect(find.text('Aucun contact'), findsOneWidget);
+    expect(find.text('Rechercher un contact'), findsOneWidget);
   });
 
   testWidgets('Se déconnecter ferme la session, sans adresse de retour', (

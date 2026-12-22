@@ -1,0 +1,133 @@
+import 'package:flutter/foundation.dart';
+
+/// Statut d’envoi d’un contact, tenu à jour par le serveur.
+enum StatutContact { actif, desabonne, rebond, plainte }
+
+enum EtatConsentement { recu, manquant, retire }
+
+/// Preuve du consentement : quand, où et sur quel texte.
+@immutable
+class Consentement {
+  const Consentement({
+    required this.date,
+    required this.canal,
+    required this.texte,
+    this.retrait,
+  });
+
+  final DateTime date;
+  final String canal;
+
+  /// Texte exact accepté par la personne.
+  final String texte;
+
+  /// Date du retrait, s’il a eu lieu.
+  final DateTime? retrait;
+}
+
+@immutable
+class Contact {
+  const Contact({
+    required this.id,
+    required this.email,
+    required this.nom,
+    this.entreprise = '',
+    this.poste = '',
+    this.secteur = '',
+    this.taille = '',
+    this.categorie = '',
+    this.pays = '',
+    this.province = '',
+    this.ville = '',
+    this.tags = const [],
+    this.statut = StatutContact.actif,
+    this.consentement,
+  });
+
+  final String id;
+  final String email;
+  final String nom;
+
+  // Une information inconnue est une chaîne vide.
+  final String entreprise;
+  final String poste;
+  final String secteur;
+  final String taille;
+  final String categorie;
+  final String pays;
+  final String province;
+  final String ville;
+
+  /// Centres d’intérêt.
+  final List<String> tags;
+  final StatutContact statut;
+  final Consentement? consentement;
+
+  EtatConsentement get etatConsentement => switch (consentement) {
+    null => EtatConsentement.manquant,
+    Consentement(retrait: _?) => EtatConsentement.retire,
+    _ => EtatConsentement.recu,
+  };
+}
+
+/// Recherche et filtres de la liste ; null ne filtre pas.
+@immutable
+class FiltreContacts {
+  const FiltreContacts({
+    this.recherche = '',
+    this.statut,
+    this.consentement,
+    this.secteur,
+    this.ville,
+    this.tag,
+    this.page = 0,
+  });
+
+  final String recherche;
+  final StatutContact? statut;
+  final EtatConsentement? consentement;
+  final String? secteur;
+  final String? ville;
+  final String? tag;
+
+  /// Numéro de page, à partir de 0.
+  final int page;
+
+  bool get estVide =>
+      recherche.isEmpty &&
+      statut == null &&
+      consentement == null &&
+      secteur == null &&
+      ville == null &&
+      tag == null;
+
+  /// Change des critères. Les fonctions permettent de remettre un filtre à
+  /// null. Sans `page`, on revient à la première.
+  FiltreContacts avec({
+    String? recherche,
+    StatutContact? Function()? statut,
+    EtatConsentement? Function()? consentement,
+    String? Function()? secteur,
+    String? Function()? ville,
+    String? Function()? tag,
+    int page = 0,
+  }) => FiltreContacts(
+    recherche: recherche ?? this.recherche,
+    statut: statut == null ? this.statut : statut(),
+    consentement: consentement == null ? this.consentement : consentement(),
+    secteur: secteur == null ? this.secteur : secteur(),
+    ville: ville == null ? this.ville : ville(),
+    tag: tag == null ? this.tag : tag(),
+    page: page,
+  );
+}
+
+/// Une page de résultats, et le nombre total de contacts trouvés.
+typedef PageContacts = ({List<Contact> contacts, int total});
+
+/// Valeurs proposées dans les filtres.
+typedef ChoixFiltres = ({
+  List<String> secteurs,
+  List<String> villes,
+  List<String> tags,
+});
