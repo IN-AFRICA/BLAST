@@ -127,6 +127,8 @@ class _Contenu extends StatelessWidget {
                   l10n.rythmeEnvoi,
                   l10n.rythme('${c.parLot}', '${c.pauseMinutes}'),
                 ),
+                if (c.parHeure > 0)
+                  (l10n.limiteEnvoi, l10n.messagesParHeure('${c.parHeure}')),
                 if (c.testeeLe case final test?) (l10n.dernierTest, date(test)),
                 if (c.lanceeLe case final lancee?)
                   (l10n.lanceeLe, date(lancee)),

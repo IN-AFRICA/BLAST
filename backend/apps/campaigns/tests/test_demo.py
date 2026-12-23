@@ -16,5 +16,5 @@ class DemoTest(TestCase):
         self.assertEqual(types, set(TypeEvenement.values) - {TypeEvenement.PLAINTE})
 
     def test_la_page_de_confidentialite_est_publique(self):
-        with self.settings(CONTACT_DONNEES="donnees@test.example"):
+        with self.settings(CONTACT_EMAIL="donnees@test.example"):
             self.assertContains(self.client.get("/confidentialite"), "mailto:donnees@test.example", count=2)

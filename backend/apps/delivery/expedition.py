@@ -17,6 +17,8 @@ from django.template.loader import render_to_string
 from apps.templates.contenu import personnaliser_html, personnaliser_objet, texte_brut, VARIABLES
 from apps.tracking import jetons
 
+from .retours import ENTETE
+
 _HREF = re.compile(r'href="(https?://[^"]+)"')
 
 _EXEMPLE = {
@@ -63,6 +65,7 @@ def _composer(message: dict, valeurs: dict, email: str, desabonnement: str, corp
         body=f"{texte}\n\n{pied}\nSe désabonner : {desabonnement}\n",
         from_email=settings.EXPEDITEUR_EMAIL,
         to=[email],
+        reply_to=[settings.CONTACT_EMAIL] if settings.CONTACT_EMAIL else None,
         headers={
             "From": formataddr((settings.EXPEDITEUR_NOM, settings.EXPEDITEUR_EMAIL)),
             "List-Unsubscribe": f"<{desabonnement}>",
@@ -152,6 +155,7 @@ class Tournee:
             self._corps_suivi(destinataire.pk),
             jetons.url_pixel(destinataire.pk),
         )
+        courriel.extra_headers[ENTETE] = jetons.marque(destinataire.pk)
         if settings.DOMAINE_RETOURS:
             courriel.from_email = jetons.adresse_retour(destinataire.pk)
         _transmettre(courriel, self.connexion)

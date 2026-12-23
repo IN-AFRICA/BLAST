@@ -74,6 +74,7 @@ class Campagne {
     this.segmentId,
     this.parLot = 500,
     this.pauseMinutes = 10,
+    this.parHeure = 0,
     this.etat = EtatCampagne.brouillon,
     this.message,
     this.segmentNom,
@@ -97,6 +98,9 @@ class Campagne {
   /// Messages envoyés d’un coup, puis pause avant le lot suivant.
   final int parLot;
   final int pauseMinutes;
+
+  /// Limite de l’hébergeur. 0 : aucune.
+  final int parHeure;
   final EtatCampagne etat;
 
   /// Le modèle choisi ; figé dès que la campagne est lancée ou programmée. Null

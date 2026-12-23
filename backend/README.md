@@ -72,3 +72,15 @@ Les envois sont lancés par cron toutes les 5 minutes. La commande enchaîne les
 ```
 
 Une campagne lancée ou programmée part donc avec 5 minutes de retard au plus.
+
+## Envoi des e-mails
+
+`notify@inkappi.com` envoie, `contact@inkappi.com` reçoit les réponses. Tout passe par cPanel :
+
+1. Écrire le mot de passe de la boîte `notify@inkappi.com` dans `EMAIL_URL`, dans le `.env` du serveur. Les caractères spéciaux s’écrivent encodés : `%40` pour `@`.
+2. Vérifier que l’envoi marche : `python manage.py sendtestemail contact@inkappi.com`.
+3. Dans Blast, Administration puis Domaines d’envoi, ajouter `inkappi.com` et appuyer sur « Vérifier ». Aucune campagne ne part avant.
+
+Namecheap coupe un script qui dépasse la limite de son offre, comptée pour tout le domaine : 50 messages par heure en Stellar, 200 en Stellar Plus. `ENVOIS_PAR_HEURE` garde Blast en dessous.
+
+Avec `LIRE_RETOURS=True`, le cron lit les avis de non-remise dans la boîte d’envoi et bloque les adresses qui n’existent pas. Il ne touche pas aux autres messages. Les plaintes ne remontent pas : l’hébergeur ne les transmet pas.

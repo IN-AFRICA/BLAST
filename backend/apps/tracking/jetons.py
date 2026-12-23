@@ -37,13 +37,23 @@ def _signature_retour(pk: int) -> str:
     return salted_hmac("blast.retour", str(pk), algorithm="sha256").hexdigest()[:16]
 
 
-def adresse_retour(destinataire_pk: int) -> str:
-    return f"retour-{destinataire_pk}-{_signature_retour(destinataire_pk)}@{settings.DOMAINE_RETOURS}"
+def marque(destinataire_pk: int) -> str:
+    """Reconnaît un message quand il revient."""
+    return f"{destinataire_pk}-{_signature_retour(destinataire_pk)}"
 
 
-def lire_adresse_retour(adresse: str) -> int | None:
-    trouve = re.match(r"^retour-(\d+)-([0-9a-f]{16})@", adresse.strip().lower())
+def lire_marque(texte: str) -> int | None:
+    trouve = re.fullmatch(r"(\d{1,18})-([0-9a-f]{16})", texte)
     if trouve is None:
         return None
     pk = int(trouve.group(1))
     return pk if constant_time_compare(trouve.group(2), _signature_retour(pk)) else None
+
+
+def adresse_retour(destinataire_pk: int) -> str:
+    return f"retour-{marque(destinataire_pk)}@{settings.DOMAINE_RETOURS}"
+
+
+def lire_adresse_retour(adresse: str) -> int | None:
+    nom = adresse.strip().lower().partition("@")[0]
+    return lire_marque(nom.removeprefix("retour-")) if nom.startswith("retour-") else None

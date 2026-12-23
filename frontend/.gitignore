@@ -46,3 +46,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Images de la fiche Play Store
+/android/fastlane/metadata/android/*/images/

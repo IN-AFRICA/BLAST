@@ -277,6 +277,8 @@
   "parLot": "Messages per batch",
   "pauseMinutes": "Pause (minutes)",
   "rythme": "{messages} messages, then a {minutes} min pause",
+  "limiteEnvoi": "Sending limit",
+  "messagesParHeure": "{messages} messages per hour",
   "nombreEntre": "Enter a number between {min} and {max}.",
   "campagneEnregistree": "Campaign saved.",
   "campagneSansModele": "A campaign sends a template: create one first.",

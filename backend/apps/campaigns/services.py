@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 
+from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 
@@ -20,6 +21,7 @@ from .models import Campagne, Destinataire, Etat, EtatEnvoi, Evenement, Lien, Ty
 ESSAIS_MAX = 3
 _BAIL = timedelta(minutes=30)
 _ATTENTE_SERVEUR = timedelta(minutes=1)
+_HEURE = timedelta(hours=1)
 
 
 def _verrouiller(pk: int, *etats: Etat) -> Campagne:
@@ -158,6 +160,17 @@ def campagnes_dues() -> list[int]:
     )
 
 
+def _places() -> tuple[int | None, datetime | None]:
+    """Messages encore permis dans l’heure, et quand la prochaine place se libère."""
+    if not settings.ENVOIS_PAR_HEURE:
+        return None, None
+    partis = Destinataire.objects.filter(traite_le__gt=timezone.now() - _HEURE).exclude(
+        etat__in=[EtatEnvoi.EN_ATTENTE, EtatEnvoi.IGNORE]
+    )
+    premier = partis.order_by("traite_le").values_list("traite_le", flat=True).first()
+    return max(0, settings.ENVOIS_PAR_HEURE - partis.count()), premier and premier + _HEURE
+
+
 def envoyer_lot(pk: int) -> None:
     maintenant = timezone.now()
     en_cours = Campagne.objects.filter(pk=pk, etat=Etat.EN_COURS)
@@ -170,11 +183,17 @@ def envoyer_lot(pk: int) -> None:
         etat=EtatEnvoi.ECHEC
     )
 
+    places, liberation = _places()
+    if places == 0:
+        en_cours.update(prochain_lot_le=liberation)
+        return
+    lot = campagne.par_lot if places is None else min(campagne.par_lot, places)
+
     suite = timedelta(minutes=campagne.pause_minutes)
     file = campagne.destinataires.filter(etat=EtatEnvoi.EN_ATTENTE)
     try:
         with expedition.Tournee(campagne) as tournee:
-            for destinataire_pk in list(file.values_list("pk", flat=True)[: campagne.par_lot]):
+            for destinataire_pk in list(file.values_list("pk", flat=True)[:lot]):
                 if not en_cours.exists():
                     return
                 _traiter(tournee, destinataire_pk)

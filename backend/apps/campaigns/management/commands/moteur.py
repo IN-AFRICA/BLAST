@@ -1,12 +1,15 @@
+import imaplib
 import logging
 import time
 
+from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import close_old_connections
 from django.utils import timezone
 
 from apps.accounts.services import nettoyer_sessions
 from apps.campaigns import selectors, services
+from apps.delivery import boite
 
 journal = logging.getLogger(__name__)
 
@@ -44,6 +47,7 @@ class Command(BaseCommand):
     def passer(self, intervalle: float, duree: float) -> None:
         fin = time.monotonic() + duree
         nettoyer_sessions()
+        self.relever()
         while True:
             self.avancer()
             echeance = selectors.prochaine_echeance()
@@ -53,6 +57,14 @@ class Command(BaseCommand):
             if time.monotonic() + attente > fin:
                 return
             time.sleep(attente)
+
+    def relever(self) -> None:
+        if not settings.LIRE_RETOURS:
+            return
+        try:
+            boite.relever()
+        except (OSError, imaplib.IMAP4.error):
+            journal.exception("La boîte d’envoi n’a pas pu être lue")
 
     def avancer(self) -> None:
         services.demarrer_programmees()

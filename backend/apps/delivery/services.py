@@ -46,7 +46,9 @@ def supprimer_domaine(auteur, domaine: Domaine) -> None:
 
 @transaction.atomic
 def noter_rebond(destinataire: Destinataire, detail: str) -> None:
-    Destinataire.objects.filter(pk=destinataire.pk).update(etat=EtatEnvoi.REBOND, traite_le=timezone.now())
+    a_noter = Destinataire.objects.filter(pk=destinataire.pk).exclude(etat=EtatEnvoi.REBOND)
+    if not a_noter.update(etat=EtatEnvoi.REBOND, traite_le=timezone.now()):
+        return
     Evenement.objects.create(destinataire=destinataire, type=TypeEvenement.REBOND, detail=detail[:500])
     bloquer_adresse(destinataire.email, Statut.REBOND)
 

@@ -1760,6 +1760,18 @@ abstract class AppLocalizations {
   /// **'{messages} messages, puis {minutes} min de pause'**
   String rythme(String messages, String minutes);
 
+  /// No description provided for @limiteEnvoi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Limite d’envoi'**
+  String get limiteEnvoi;
+
+  /// No description provided for @messagesParHeure.
+  ///
+  /// In fr, this message translates to:
+  /// **'{messages} messages par heure'**
+  String messagesParHeure(String messages);
+
   /// No description provided for @nombreEntre.
   ///
   /// In fr, this message translates to:

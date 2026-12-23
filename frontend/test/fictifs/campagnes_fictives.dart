@@ -203,6 +203,7 @@ class CampagnesFictives implements CampagnesRepository {
           : _segments.parId(c.segmentId!)?.nom,
       parLot: c.parLot,
       pauseMinutes: c.pauseMinutes,
+      parHeure: 40,
       etat: c.etat,
       message: fiche.message ?? _modeles.parId(c.modeleId),
       audience: c.etat.lancee || regles == null

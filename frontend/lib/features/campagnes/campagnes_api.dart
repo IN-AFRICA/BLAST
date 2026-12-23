@@ -100,6 +100,7 @@ Campagne lireCampagne(Json json) => Campagne(
   segmentNom: json['segment_nom'] as String?,
   parLot: json['par_lot'] as int? ?? 500,
   pauseMinutes: json['pause_minutes'] as int? ?? 10,
+  parHeure: json['par_heure'] as int? ?? 0,
   etat: EtatCampagne.values.byName(json['etat'] as String),
   message: switch (json['message']) {
     final Json m => Modele(

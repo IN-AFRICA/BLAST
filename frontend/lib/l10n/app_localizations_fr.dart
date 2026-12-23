@@ -1040,6 +1040,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get limiteEnvoi => 'Limite d’envoi';
+
+  @override
+  String messagesParHeure(String messages) {
+    return '$messages messages par heure';
+  }
+
+  @override
   String nombreEntre(String min, String max) {
     return 'Entrez un nombre entre $min et $max.';
   }

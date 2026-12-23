@@ -68,6 +68,20 @@ class CampagnesTest(CampagnePrete):
         self.assertIn("https://e.example/?a=1&b=2", message.body)
         self.assertEqual(message.extra_headers["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click")
         self.assertIn("IN AFRICA", html)
+        self.assertEqual(message.extra_headers["From"], "IN AFRICA <notify@inkappi.com>")
+        self.assertEqual(message.reply_to, ["contact@inkappi.com"])
+
+    @override_settings(ENVOIS_PAR_HEURE=3)
+    def test_la_limite_de_l_hebergeur_est_respectee(self):
+        self.assertEqual(self.lancer()["par_heure"], 3)
+        self.lot()
+        self.assertEqual(self.lot()["bilan"]["envoyes"], 3)
+        self.assertEqual(self.lot()["bilan"]["envoyes"], 3)
+        attente = Campagne.objects.get(pk=self.pk).prochain_lot_le - timezone.now()
+        self.assertGreater(attente, timedelta(minutes=59))
+        Destinataire.objects.filter(etat="envoye").update(traite_le=timezone.now() - timedelta(minutes=61))
+        self.assertEqual(self.lot()["etat"], "terminee")
+        self.assertEqual(len(mail.outbox), 5)
 
     def test_desabonnement_pendant_l_envoi(self):
         self.lancer()

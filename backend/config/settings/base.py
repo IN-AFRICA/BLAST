@@ -124,12 +124,19 @@ EMAIL_TIMEOUT = 20
 
 URL_PUBLIQUE = env("URL_PUBLIQUE", default="http://localhost:8000").rstrip("/")
 EXPEDITEUR_NOM = env("EXPEDITEUR_NOM", default="IN AFRICA")
-EXPEDITEUR_EMAIL = env("EXPEDITEUR_EMAIL", default="nouvelles@news.blast.example")
+EXPEDITEUR_EMAIL = env("EXPEDITEUR_EMAIL", default="notify@inkappi.com")
 EXPEDITEUR_ADRESSE = env("EXPEDITEUR_ADRESSE", default="")
-CONTACT_DONNEES = env("CONTACT_DONNEES", default="")
+# Reçoit les réponses aux messages, et figure sur la page de confidentialité.
+CONTACT_EMAIL = env("CONTACT_EMAIL", default="contact@inkappi.com")
 EXIGER_DOMAINE_VERIFIE = env.bool("EXIGER_DOMAINE_VERIFIE", default=True)
 DEFAULT_FROM_EMAIL = EXPEDITEUR_EMAIL
 DOMAINE_RETOURS = env("DOMAINE_RETOURS", default="")
-SERVEUR_IP = env("SERVEUR_IP", default="192.0.2.10")
-DKIM_SELECTEUR = env("DKIM_SELECTEUR", default="blast")
+# Lit les avis de non-remise dans la boîte d’envoi, avec les accès de EMAIL_URL.
+LIRE_RETOURS = env.bool("LIRE_RETOURS", default=False)
+# Limite de l’hébergeur, pour tout le domaine. 0 : aucune.
+ENVOIS_PAR_HEURE = env.int("ENVOIS_PAR_HEURE", default=40)
+# Ce que l’enregistrement SPF du domaine doit autoriser.
+SPF_AUTORISE = env("SPF_AUTORISE", default="include:spf.web-hosting.com")
+DKIM_SELECTEUR = env("DKIM_SELECTEUR", default="default")
+# Vide quand l’hébergeur gère la clé : il suffit alors qu’elle soit publiée.
 DKIM_CLE_PUBLIQUE = env("DKIM_CLE_PUBLIQUE", default="")

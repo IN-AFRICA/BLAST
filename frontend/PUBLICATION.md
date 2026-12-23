@@ -5,7 +5,7 @@ Identifiant : `tech.inafrica.blast`. Il ne pourra plus changer après le premier
 ## 1. Avant de commencer
 
 - Le serveur répond sur `https://blast.inafrica.tech`. L’application ne marche pas sans lui, et Google la teste.
-- `https://blast.inafrica.tech/confidentialite` a été relue par IN AFRICA, et `CONTACT_DONNEES` contient l’adresse à joindre (fichier `.env` du serveur).
+- `https://blast.inafrica.tech/confidentialite` a été relue par IN AFRICA, et l’adresse à joindre y est la bonne (`CONTACT_EMAIL` dans le fichier `.env` du serveur, `contact@inkappi.com` par défaut).
 - Un compte Google Play Console existe, de préférence au nom de l’organisation.
 
 ## 2. Créer la clé de signature, une seule fois
@@ -39,7 +39,7 @@ Fichier à envoyer : `build/app/outputs/bundle/release/app-release.aab`.
 
 ## 4. Remplir la fiche
 
-Textes et images : `android/fastlane/metadata/android/`, en `fr-FR` et `en-US`.
+Textes et images : `android/fastlane/metadata/android/`, en `fr-FR` et `en-US`. Les images restent sur l’ordinateur, Git les ignore.
 
 | Question | Réponse |
 | --- | --- |

@@ -1,3 +1,4 @@
+from django.conf import settings
 from rest_framework import serializers
 
 from apps.segments.api.serializers import AudienceSerializer
@@ -60,12 +61,18 @@ class CampagneSerializer(CampagneResumeSerializer):
     segment_nom = serializers.SerializerMethodField()
     message = serializers.SerializerMethodField()
     audience = serializers.SerializerMethodField()
+    par_heure = serializers.SerializerMethodField()
 
     class Meta(CampagneResumeSerializer.Meta):
         fields = [
             *CampagneResumeSerializer.Meta.fields, "modele_id", "tous_contacts", "segment_id",
-            "segment_nom", "par_lot", "pause_minutes", "message", "audience", "testee_le", "programmee_pour",
+            "segment_nom", "par_lot", "pause_minutes", "par_heure", "message", "audience", "testee_le",
+            "programmee_pour",
         ]  # fmt: skip
+
+    def get_par_heure(self, _) -> int:
+        """Limite de l’hébergeur. 0 : aucune."""
+        return settings.ENVOIS_PAR_HEURE
 
     def get_segment_nom(self, campagne) -> str | None:
         return campagne.segment_nom or (campagne.segment.nom if campagne.segment else None)

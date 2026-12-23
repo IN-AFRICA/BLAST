@@ -1,3 +1,4 @@
+import re
 from email import policy
 from email.message import EmailMessage
 from email.parser import BytesParser
@@ -7,9 +8,22 @@ from apps.tracking import jetons
 
 from .services import noter_plainte, noter_rebond
 
+ENTETE = "X-Blast-Envoi"
+_ENTETE = re.compile(rf"^{ENTETE}: *(\S+)".encode(), re.MULTILINE | re.IGNORECASE)
+
 
 def traiter(adresse: str, contenu: bytes) -> str:
-    pk = jetons.lire_adresse_retour(adresse)
+    """Retour arrivé sur l’adresse propre à un envoi."""
+    return _noter(jetons.lire_adresse_retour(adresse), contenu)
+
+
+def traiter_message(contenu: bytes) -> str:
+    """Retour arrivé dans la boîte d’envoi : l’en-tête du message d’origine dit de quel envoi il s’agit."""
+    trouve = _ENTETE.search(contenu)
+    return _noter(jetons.lire_marque(trouve.group(1).decode(errors="replace")) if trouve else None, contenu)
+
+
+def _noter(pk: int | None, contenu: bytes) -> str:
     destinataire = Destinataire.objects.filter(pk=pk).first() if pk else None
     if destinataire is None:
         return "ignore"
@@ -30,7 +44,17 @@ def _statut_definitif(message: EmailMessage) -> str | None:
             continue
         for bloc in partie.get_payload():
             statut = str(bloc.get("Status", "")).strip()
-            # 5.7.x refuse l’expéditeur ou le contenu, pas l’adresse.
-            if statut.startswith("5.") and not statut.startswith("5.7."):
-                return f"{statut} {bloc.get('Diagnostic-Code', '')}".strip()
+            diagnostic = str(bloc.get("Diagnostic-Code", ""))
+            if _definitif(statut, diagnostic):
+                return f"{statut} {diagnostic}".strip()
     return None
+
+
+def _definitif(statut: str, diagnostic: str) -> bool:
+    # 5.7.x refuse l’expéditeur ou le contenu, pas l’adresse.
+    if re.search(r"\b5\.7\.\d+", f"{statut} {diagnostic}"):
+        return False
+    # Exim, le serveur de cPanel, écrit 5.0.0 même après une simple attente trop longue.
+    if statut == "5.0.0":
+        return re.search(r"\b55[013]\b", diagnostic) is not None
+    return statut.startswith("5.")

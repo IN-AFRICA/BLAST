@@ -8,6 +8,6 @@ def confidentialite(request):
     contexte = {
         "emetteur": settings.EXPEDITEUR_NOM,
         "emetteur_adresse": settings.EXPEDITEUR_ADRESSE,
-        "contact": settings.CONTACT_DONNEES,
+        "contact": settings.CONTACT_EMAIL,
     }
     return render(request, "confidentialite.html", contexte)
