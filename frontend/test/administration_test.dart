@@ -97,6 +97,17 @@ void main() {
     expect(find.text('Lettre d’information n° 3'), findsOneWidget);
   });
 
+  testWidgets('Envoyer un lien de mot de passe depuis un compte', (
+    tester,
+  ) async {
+    await _ouvrir(tester);
+    await tester.tap(find.text('Compte gestionnaire'));
+    await attendre(tester);
+    await tester.tap(find.text('Envoyer un lien pour changer le mot de passe'));
+    await attendre(tester);
+    expect(find.text('Lien envoyé'), findsOneWidget);
+  });
+
   testWidgets('Ajouter un domaine, puis le vérifier', (tester) async {
     await _ouvrir(tester, onglet: 'Domaines d’envoi');
     expect(find.text('Vérifié'), findsOneWidget);
