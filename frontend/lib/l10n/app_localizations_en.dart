@@ -974,9 +974,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get autresActions => 'More actions';
-
-  @override
   String get exporterTout => 'Export all contacts';
 
   @override

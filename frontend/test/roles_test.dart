@@ -38,7 +38,7 @@ void main() {
     }
   });
 
-  testWidgets('Sur téléphone, l’analyste garde accueil, statistiques et plus', (
+  testWidgets('Sur téléphone, l’analyste n’a pas de menu « Plus »', (
     tester,
   ) async {
     await lancer(
@@ -48,8 +48,7 @@ void main() {
       role: Role.analyste,
     );
     expect(find.byType(NavigationDestination), findsNWidgets(3));
-    await tester.tap(find.text('Plus'));
-    await tester.pumpAndSettle();
+    expect(find.byTooltip('Plus'), findsNothing);
     await tester.tap(find.text('Paramètres'));
     await tester.pumpAndSettle();
     expect(find.text('test@example.com, Analyste'), findsOneWidget);

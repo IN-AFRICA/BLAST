@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/auth/session.dart';
 import '../../core/routing/routes.dart';
 import '../../core/settings/langue.dart';
+import '../../core/navigation/menu_plus.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../administration/administration_libelles.dart';
@@ -48,7 +49,7 @@ class ParametresPage extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.parametres)),
+      appBar: AppBar(title: Text(l10n.parametres), actions: const [MenuPlus()]),
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(

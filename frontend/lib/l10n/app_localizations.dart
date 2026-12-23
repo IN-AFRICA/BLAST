@@ -188,7 +188,7 @@ abstract class AppLocalizations {
   /// **'Administration'**
   String get administration;
 
-  /// Onglet du téléphone qui ouvre les autres sections.
+  /// Menu à trois points de la barre du haut.
   ///
   /// In fr, this message translates to:
   /// **'Plus'**
@@ -1639,12 +1639,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{email} est bloquée.'**
   String adresseBloquee(String email);
-
-  /// No description provided for @autresActions.
-  ///
-  /// In fr, this message translates to:
-  /// **'Autres actions'**
-  String get autresActions;
 
   /// No description provided for @exporterTout.
   ///

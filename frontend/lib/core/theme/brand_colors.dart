@@ -43,4 +43,7 @@ abstract final class BrandColors {
 
   /// Séparateurs de listes (divide-encre/15).
   static final encreTrait = encre.withValues(alpha: 0.15);
+
+  /// Bord des barres du bas : plus visible qu’un séparateur (encre 25 %).
+  static final encreBarre = encre.withValues(alpha: 0.25);
 }

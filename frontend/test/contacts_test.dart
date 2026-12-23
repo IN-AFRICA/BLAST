@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'package:blast/core/ui/pagination.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:blast/features/contacts/contact.dart';
@@ -98,6 +100,59 @@ void main() {
         await tester.pumpAndSettle();
       }
     }
+  });
+
+  testWidgets('La bordure du bas devient celle de la pagination', (
+    tester,
+  ) async {
+    await lancer(
+      tester,
+      ecran: const Size(360, 640),
+      enregistre: {'langue': 'fr'},
+    );
+    await tester.tap(find.text('Contacts'));
+    await attendre(tester);
+
+    bool bordureVisible() {
+      final boite = tester.widget<DecoratedBox>(
+        find
+            .ancestor(
+              of: find.byType(NavigationBar),
+              matching: find.byType(DecoratedBox),
+            )
+            .first,
+      );
+      final bord = (boite.decoration as BoxDecoration).border! as Border;
+      return bord.top.color.a > 0;
+    }
+
+    final liste = tester.state<ScrollableState>(
+      find.byWidgetPredicate(
+        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+      ),
+    );
+    final haut = tester.getTopLeft(find.byType(NavigationBar)).dy;
+    expect(bordureVisible(), isTrue);
+
+    liste.position.jumpTo(liste.position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    liste.position.jumpTo(liste.position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    final fin = liste.position.maxScrollExtent;
+    expect(bordureVisible(), isFalse);
+
+    // Pixel par pixel, il y a toujours une bordure et une seule.
+    for (var reste = 80.0; reste >= 0; reste--) {
+      liste.position.jumpTo(fin - reste);
+      await tester.pump();
+      final pagination = find.byType(Pagination, skipOffstage: false);
+      final trait = tester.getTopLeft(pagination).dy - 1;
+      expect(bordureVisible(), trait >= haut, reason: 'reste $reste');
+    }
+
+    await tester.tap(find.text('Accueil'));
+    await tester.pumpAndSettle();
+    expect(bordureVisible(), isTrue);
   });
 
   testWidgets('La fiche dit pourquoi un contact ne recevra rien', (

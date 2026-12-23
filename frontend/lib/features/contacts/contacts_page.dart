@@ -7,10 +7,12 @@ import 'package:go_router/go_router.dart';
 import '../../core/auth/role.dart';
 import '../../core/auth/session.dart';
 import '../../core/fichiers.dart';
+import '../../core/navigation/coquille.dart';
 import '../../core/navigation/section.dart';
 import '../../core/routing/routes.dart';
 import '../../core/theme/bouton_styles.dart';
 import '../../core/theme/brand_colors.dart';
+import '../../core/navigation/menu_plus.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
@@ -32,6 +34,7 @@ class ContactsPage extends ConsumerStatefulWidget {
 
 class _ContactsPageState extends ConsumerState<ContactsPage> {
   final _recherche = TextEditingController();
+  final _pagination = GlobalKey();
   Timer? _attente;
 
   @override
@@ -55,6 +58,16 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
     });
   }
 
+  /// La bordure au-dessus de la pagination touche la barre du bas quand il
+  /// reste à faire défiler exactement la hauteur des deux.
+  bool _suivreDefilement(ScrollMetrics liste) {
+    final hauteur = _pagination.currentContext?.size?.height;
+    ref
+        .read(paginationVisibleProvider.notifier)
+        .noter(hauteur != null && liste.extentAfter < hauteur + 1);
+    return false;
+  }
+
   void _effacer() {
     _attente?.cancel();
     _recherche.clear();
@@ -66,6 +79,11 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
     final l10n = AppLocalizations.of(context);
     final filtre = ref.watch(filtreContactsProvider);
     final page = ref.watch(contactsProvider);
+    ref.listen(contactsProvider, (_, page) {
+      if (page.hasError || page.value?.total == 0) {
+        ref.read(paginationVisibleProvider.notifier).noter(false);
+      }
+    });
 
     return Scaffold(
       appBar: AppBar(
@@ -98,7 +116,6 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
             ),
           ],
           _Menu(filtre: filtre),
-          const SizedBox(width: Espace.xs),
         ],
       ),
       body: LayoutBuilder(
@@ -185,20 +202,29 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
         if (large) _EnTete(marge: marge),
         const Divider(),
         Expanded(
-          child: ListView.separated(
-            // Une nouvelle page ou un nouveau filtre repart du haut.
-            key: ValueKey(filtre),
-            itemCount: contacts.length + 1,
-            separatorBuilder: (_, _) => const Divider(),
-            itemBuilder: (context, i) => i == contacts.length
-                ? Pagination(
-                    parPage: ContactsRepository.parPage,
-                    page: filtre.page,
-                    total: resultats.total,
-                    marge: marge,
-                    onPage: (page) => _appliquer(filtre.avec(page: page)),
-                  )
-                : _Ligne(contact: contacts[i], large: large, marge: marge),
+          child: NotificationListener<ScrollMetricsNotification>(
+            onNotification: (n) => _suivreDefilement(n.metrics),
+            child: NotificationListener<ScrollUpdateNotification>(
+              onNotification: (n) => _suivreDefilement(n.metrics),
+              child: ListView.separated(
+                // Une nouvelle page ou un nouveau filtre repart du haut.
+                key: ValueKey(filtre),
+                itemCount: contacts.length + 1,
+                separatorBuilder: (_, i) => i == contacts.length - 1
+                    ? Divider(color: BrandColors.encreBarre)
+                    : const Divider(),
+                itemBuilder: (context, i) => i == contacts.length
+                    ? Pagination(
+                        key: _pagination,
+                        parPage: ContactsRepository.parPage,
+                        page: filtre.page,
+                        total: resultats.total,
+                        marge: marge,
+                        onPage: (page) => _appliquer(filtre.avec(page: page)),
+                      )
+                    : _Ligne(contact: contacts[i], large: large, marge: marge),
+              ),
+            ),
           ),
         ),
       ],
@@ -206,7 +232,8 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
   }
 }
 
-/// Actions moins courantes : adresses bloquées et export.
+/// Actions moins courantes, adresses bloquées et export, puis les autres
+/// sections.
 class _Menu extends ConsumerWidget {
   const _Menu({required this.filtre});
 
@@ -237,9 +264,8 @@ class _Menu extends ConsumerWidget {
     final enregistrer = ref.watch(enregistrerFichierProvider);
     final peut =
         ref.watch(sessionProvider)?.peut(Droit.exporterContacts) ?? false;
-    return MenuAnchor(
-      consumeOutsideTap: true,
-      menuChildren: [
+    return MenuPlus(
+      actions: [
         MenuItemButton(
           onPressed: () => context.go(Routes.adressesBloquees),
           child: Text(l10n.adressesBloquees),
@@ -252,11 +278,6 @@ class _Menu extends ConsumerWidget {
             ),
           ),
       ],
-      builder: (context, menu, _) => IconButton(
-        tooltip: l10n.autresActions,
-        onPressed: () => menu.isOpen ? menu.close() : menu.open(),
-        icon: const Icon(Icons.more_vert),
-      ),
     );
   }
 }

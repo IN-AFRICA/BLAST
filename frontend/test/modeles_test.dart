@@ -18,7 +18,7 @@ const _zoe = Contact(
 Future<void> _ouvrir(WidgetTester tester, Size ecran) async {
   await lancer(tester, enregistre: {'langue': 'fr'}, ecran: ecran);
   if (ecran.width < 768) {
-    await tester.tap(find.text('Plus'));
+    await tester.tap(find.byTooltip('Plus'));
     await tester.pumpAndSettle();
   }
   await tester.tap(find.text('Modèles'));

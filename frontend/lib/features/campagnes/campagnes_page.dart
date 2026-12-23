@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/navigation/section.dart';
 import '../../core/routing/routes.dart';
 import '../../core/theme/bouton_styles.dart';
+import '../../core/navigation/menu_plus.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/carte_liste.dart';
 import '../../core/ui/etat_erreur.dart';
@@ -32,7 +33,7 @@ class CampagnesPage extends ConsumerWidget {
             icon: const Icon(Icons.add, size: 18),
             label: Text(l10n.creer),
           ),
-          const SizedBox(width: Espace.m),
+          const MenuPlus(),
         ],
       ),
       body: switch (ref.watch(campagnesProvider)) {

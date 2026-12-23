@@ -69,7 +69,7 @@ void main() {
     await tester.enterText(find.byType(SearchBar), 'helene');
     await tester.pump(const Duration(milliseconds: 350));
     await attendre(tester);
-    await tester.tap(find.byTooltip('Autres actions'));
+    await tester.tap(find.byTooltip('Plus'));
     await attendre(tester);
     await tester.tap(find.text('Exporter ces résultats'));
     await attendre(tester);
@@ -88,7 +88,7 @@ void main() {
       ],
     );
     await _contacts(tester);
-    await tester.tap(find.byTooltip('Autres actions'));
+    await tester.tap(find.byTooltip('Plus'));
     await attendre(tester);
     expect(find.text('Adresses bloquées'), findsOneWidget);
     expect(find.textContaining('Exporter'), findsNothing);
@@ -97,7 +97,7 @@ void main() {
   testWidgets('Bloquer une adresse l’ajoute à la liste', (tester) async {
     await lancer(tester, enregistre: _fr, ecran: _bureau);
     await _contacts(tester);
-    await tester.tap(find.byTooltip('Autres actions'));
+    await tester.tap(find.byTooltip('Plus'));
     await attendre(tester);
     await tester.tap(find.text('Adresses bloquées'));
     await attendre(tester);

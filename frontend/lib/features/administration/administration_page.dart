@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/navigation/coquille.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import 'domaines_onglet.dart';
@@ -17,6 +18,7 @@ class AdministrationPage extends StatelessWidget {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
+          leading: retourSection(context),
           title: Text(l10n.administration),
           bottom: TabBar(
             isScrollable: true,

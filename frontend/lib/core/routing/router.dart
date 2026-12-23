@@ -66,7 +66,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.connexion, builder: (_, _) => const ConnexionPage()),
       // Une branche par section : chacune garde son état quand on en change.
       StatefulShellRoute.indexedStack(
-        builder: (_, _, shell) => Coquille(shell: shell),
+        builder: (_, state, shell) =>
+            Coquille(shell: shell, adresse: state.uri.path),
         branches: [
           for (final section in Section.values)
             StatefulShellBranch(

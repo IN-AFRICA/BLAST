@@ -978,9 +978,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get autresActions => 'Autres actions';
-
-  @override
   String get exporterTout => 'Exporter tous les contacts';
 
   @override

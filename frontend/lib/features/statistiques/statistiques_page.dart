@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/navigation/section.dart';
 import '../../core/theme/brand_colors.dart';
+import '../../core/navigation/menu_plus.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
@@ -47,7 +48,10 @@ class _StatistiquesPageState extends ConsumerState<StatistiquesPage> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.statistiques)),
+      appBar: AppBar(
+        title: Text(l10n.statistiques),
+        actions: const [MenuPlus()],
+      ),
       body: Column(
         children: [
           Padding(

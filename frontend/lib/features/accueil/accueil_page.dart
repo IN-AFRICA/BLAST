@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/auth/role.dart';
 import '../../core/auth/session.dart';
 import '../../core/routing/routes.dart';
+import '../../core/navigation/menu_plus.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/carte_liste.dart';
 import '../../core/ui/etat_erreur.dart';
@@ -52,7 +53,7 @@ class AccueilPage extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.accueil)),
+      appBar: AppBar(title: Text(l10n.accueil), actions: const [MenuPlus()]),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(Espace.m),
         child: Center(

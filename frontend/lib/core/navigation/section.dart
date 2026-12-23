@@ -51,7 +51,12 @@ enum Section {
     Icons.admin_panel_settings,
     droit: Droit.administrer,
   ),
-  parametres(Routes.parametres, Icons.settings_outlined, Icons.settings);
+  parametres(
+    Routes.parametres,
+    Icons.settings_outlined,
+    Icons.settings,
+    enBas: true,
+  );
 
   const Section(
     this.route,
@@ -65,7 +70,8 @@ enum Section {
   final IconData icone;
   final IconData iconeActive;
 
-  /// Présente dans la barre du bas sur téléphone ; les autres sont sous « Plus ».
+  /// Présente dans la barre du bas sur téléphone ; les autres s’ouvrent en
+  /// plein écran depuis le menu du haut.
   final bool enBas;
 
   /// Null : ouverte à toute personne connectée.

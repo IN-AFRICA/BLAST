@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/navigation/section.dart';
 import '../../core/routing/routes.dart';
 import '../../core/theme/bouton_styles.dart';
+import '../../core/navigation/coquille.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/carte_liste.dart';
 import '../../core/ui/etat_erreur.dart';
@@ -31,6 +32,7 @@ class ModelesPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: retourSection(context),
         title: Text(l10n.modeles),
         actions: [
           FilledButton.icon(

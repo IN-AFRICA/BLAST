@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:blast/core/navigation/barre_laterale.dart';
+import 'package:blast/core/navigation/coquille.dart';
 
 import 'lancer.dart';
 
@@ -47,7 +49,7 @@ void main() {
     expect(find.text('Entreprises minières du Katanga'), findsOneWidget);
   });
 
-  testWidgets('Sur téléphone, les autres sections sont sous « Plus »', (
+  testWidgets('Sur téléphone, une section à part se quitte par le retour', (
     tester,
   ) async {
     await lancer(
@@ -61,13 +63,62 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Formation pour les mines'), findsOneWidget);
 
-    await tester.tap(find.text('Plus'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Modèles'));
-    await tester.pumpAndSettle();
-    expect(find.text('Nouvelles du mois'), findsOneWidget);
+    for (final (section, contenu) in [
+      ('Segments', 'Entreprises minières du Katanga'),
+      ('Modèles', 'Nouvelles du mois'),
+      ('Administration', 'gestion@blast.example'),
+    ]) {
+      await tester.tap(find.byTooltip('Plus'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(section));
+      await tester.pumpAndSettle();
+      expect(find.text(contenu), findsOneWidget, reason: section);
+      expect(find.byType(NavigationBar), findsNothing, reason: section);
 
-    final bas = tester.widget<NavigationBar>(find.byType(NavigationBar));
-    expect(bas.selectedIndex, 4);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text('Formation pour les mines'), findsOneWidget);
+      expect(find.byType(NavigationBar), findsOneWidget);
+    }
+  });
+
+  testWidgets('Le retour du téléphone remonte sans empiler les sections', (
+    tester,
+  ) async {
+    await lancer(
+      tester,
+      ecran: const Size(360, 640),
+      enregistre: {'langue': 'fr'},
+    );
+    final router = GoRouter.of(tester.element(find.byType(Coquille)));
+    String adresse() => router.state.uri.path;
+
+    // Le même écran, ouvert deux fois, ne laisse qu’un seul retour.
+    await tester.tap(find.text('Statistiques'));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.text('Contacts'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Plus'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Modèles'));
+      await tester.pumpAndSettle();
+      if (i == 0) {
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(adresse(), '/contacts');
+      }
+    }
+    await tester.tap(find.text('Nouvelles du mois'));
+    await tester.pumpAndSettle();
+    expect(adresse(), startsWith('/modeles/'));
+
+    for (final attendue in ['/modeles', '/contacts', '/']) {
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await tester.pumpAndSettle();
+      expect(adresse(), attendue);
+    }
+    // Depuis l’accueil, le retour quitte Blast.
+    expect(await tester.binding.handlePopRoute(), isFalse);
   });
 }
