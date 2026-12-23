@@ -7,6 +7,7 @@ class Action(models.TextChoices):
     CONTACT_ENREGISTRE = "contactEnregistre"
     CONTACT_SUPPRIME = "contactSupprime"
     CONTACT_DESABONNE = "contactDesabonne"
+    CONFIRMATION_DEMANDEE = "confirmationDemandee"
     ADRESSE_BLOQUEE = "adresseBloquee"
     CONTACTS_IMPORTES = "contactsImportes"
     CONTACTS_EXPORTES = "contactsExportes"

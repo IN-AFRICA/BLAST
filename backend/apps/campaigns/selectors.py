@@ -5,6 +5,7 @@ from django.db.models import Count, F, Min, Q, QuerySet, Value
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 
+from apps.contacts.selectors import confirmations_prevues
 from apps.segments import selectors as segments
 from apps.segments.regles import TOUS
 
@@ -64,6 +65,7 @@ def prochaine_echeance() -> datetime | None:
         depart=Min("programmee_pour", filter=Q(etat=Etat.PROGRAMMEE)),
         lot=Min("prochain_lot_le", filter=Q(etat=Etat.EN_COURS)),
     )
+    echeances |= confirmations_prevues().aggregate(confirmation=Min("confirmation_prevue_le"))
     return min(filter(None, echeances.values()), default=None)
 
 

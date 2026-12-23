@@ -42,6 +42,12 @@ class Contact(models.Model):
     cree_le = models.DateTimeField(auto_now_add=True)
     modifie_le = models.DateTimeField(auto_now=True)
 
+    # Quand la personne a confirmé elle-même, depuis cette adresse.
+    confirme_le = models.DateTimeField(null=True, blank=True)
+    confirmation_prevue_le = models.DateTimeField(null=True, blank=True, db_index=True)
+    confirmation_demandee_le = models.DateTimeField(null=True, blank=True, db_index=True)
+    confirmation_essais = models.PositiveSmallIntegerField(default=0)
+
     recherche = models.TextField(editable=False)
     entreprise_simple = models.CharField(max_length=400, editable=False)
     poste_simple = models.CharField(max_length=400, editable=False)

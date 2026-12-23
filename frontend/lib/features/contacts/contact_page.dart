@@ -100,6 +100,7 @@ class _Fiche extends ConsumerWidget {
     StatutContact.rebond => l10n.blocageRebond,
     StatutContact.plainte => l10n.blocagePlainte,
     StatutContact.actif => switch (contact.etatConsentement) {
+      EtatConsentement.aConfirmer => l10n.blocageAConfirmer,
       EtatConsentement.manquant => l10n.blocageSansConsentement,
       EtatConsentement.retire => l10n.blocageConsentementRetire,
       EtatConsentement.recu || EtatConsentement.exception => null,
@@ -108,7 +109,6 @@ class _Fiche extends ConsumerWidget {
 
   Future<void> _desabonner(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);
-    final messages = ScaffoldMessenger.of(context);
     final oui = await confirmer(
       context,
       titre: l10n.desabonnerTitre,
@@ -117,8 +117,24 @@ class _Fiche extends ConsumerWidget {
       danger: true,
     );
     if (!oui || !context.mounted) return;
+    await _agir(
+      context,
+      ref,
+      (contacts) => contacts.desabonner(contact.id),
+      l10n.desabonnementEnregistre,
+    );
+  }
+
+  Future<void> _agir(
+    BuildContext context,
+    WidgetRef ref,
+    Future<void> Function(ContactsRepository contacts) action,
+    String succes,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final messages = ScaffoldMessenger.of(context);
     try {
-      await ref.read(contactsRepositoryProvider).desabonner(contact.id);
+      await action(ref.read(contactsRepositoryProvider));
     } on Exception {
       messages.showSnackBar(SnackBar(content: Text(l10n.operationImpossible)));
       return;
@@ -126,9 +142,7 @@ class _Fiche extends ConsumerWidget {
     if (!context.mounted) return;
     ref.read(revisionContactsProvider.notifier).augmenter();
     ref.invalidate(contactProvider(contact.id));
-    messages.showSnackBar(
-      SnackBar(content: Text(l10n.desabonnementEnregistre)),
-    );
+    messages.showSnackBar(SnackBar(content: Text(succes)));
   }
 
   @override
@@ -137,6 +151,9 @@ class _Fiche extends ConsumerWidget {
     final dates = MaterialLocalizations.of(context);
     final blocage = _blocage(l10n);
     final consentement = contact.consentement;
+    final aConfirmer =
+        contact.statut == StatutContact.actif &&
+        contact.etatConsentement == EtatConsentement.aConfirmer;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(Espace.m),
@@ -150,7 +167,12 @@ class _Fiche extends ConsumerWidget {
               if (blocage != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: Espace.m),
-                  child: MessageAlerte(blocage, icone: Icons.block),
+                  child: MessageAlerte(
+                    blocage,
+                    icone: aConfirmer
+                        ? Icons.mark_email_unread_outlined
+                        : Icons.block,
+                  ),
                 ),
               BlocInfos(l10n.activite, [
                 (l10n.entreprise, contact.entreprise),
@@ -187,6 +209,16 @@ class _Fiche extends ConsumerWidget {
                     (l10n.motif, consentement.base.libelle(l10n)),
                     (l10n.justification, consentement.texte),
                   ],
+                  if (contact.confirmeLe case final confirmeLe?)
+                    (l10n.confirmation, dates.formatShortDate(confirmeLe))
+                  else if (aConfirmer && contact.demandePrevue)
+                    (l10n.confirmation, l10n.demandePrevue)
+                  else if (contact.demandeLe case final demandeLe?
+                      when aConfirmer)
+                    (
+                      l10n.confirmation,
+                      l10n.demandeEnvoyee(dates.formatShortDate(demandeLe)),
+                    ),
                   if (consentement.retrait case final retrait?)
                     (l10n.dateRetrait, dates.formatShortDate(retrait)),
                 ],
@@ -194,6 +226,17 @@ class _Fiche extends ConsumerWidget {
               CarteHistorique(contact.id),
               if (contact.statut == StatutContact.actif)
                 GroupeLignes([
+                  if (contact.peutRedemander)
+                    ListTile(
+                      leading: const Icon(Icons.forward_to_inbox_outlined),
+                      title: Text(l10n.demanderConfirmation),
+                      onTap: () => _agir(
+                        context,
+                        ref,
+                        (contacts) => contacts.demanderConfirmation(contact.id),
+                        l10n.demandePrevue,
+                      ),
+                    ),
                   ListTile(
                     leading: const Icon(Icons.unsubscribe_outlined),
                     title: Text(l10n.enregistrerDesabonnement),

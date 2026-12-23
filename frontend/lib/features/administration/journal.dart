@@ -9,6 +9,7 @@ enum ActionAudit {
   contactEnregistre,
   contactSupprime,
   contactDesabonne,
+  confirmationDemandee,
   adresseBloquee,
   contactsImportes,
   contactsExportes,

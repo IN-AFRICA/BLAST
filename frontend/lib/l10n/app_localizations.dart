@@ -440,6 +440,12 @@ abstract class AppLocalizations {
   /// **'Reçu'**
   String get consentementRecu;
 
+  /// No description provided for @consentementAConfirmer.
+  ///
+  /// In fr, this message translates to:
+  /// **'À confirmer'**
+  String get consentementAConfirmer;
+
   /// No description provided for @consentementManquant.
   ///
   /// In fr, this message translates to:
@@ -608,6 +614,36 @@ abstract class AppLocalizations {
   /// **'Ne recevra aucune campagne : aucun consentement enregistré.'**
   String get blocageSansConsentement;
 
+  /// No description provided for @blocageAConfirmer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne recevra aucune campagne : son inscription n’est pas encore confirmée.'**
+  String get blocageAConfirmer;
+
+  /// No description provided for @confirmation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmation'**
+  String get confirmation;
+
+  /// No description provided for @demandePrevue.
+  ///
+  /// In fr, this message translates to:
+  /// **'La demande va partir'**
+  String get demandePrevue;
+
+  /// No description provided for @demandeEnvoyee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandée le {date}'**
+  String demandeEnvoyee(String date);
+
+  /// No description provided for @demanderConfirmation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander la confirmation'**
+  String get demanderConfirmation;
+
   /// No description provided for @blocageConsentementRetire.
   ///
   /// In fr, this message translates to:
@@ -775,6 +811,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Oui, et je peux le prouver'**
   String get consentementOui;
+
+  /// No description provided for @consentementOuiDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque personne devra confirmer par e-mail.'**
+  String get consentementOuiDetail;
 
   /// No description provided for @dateConsentement.
   ///
@@ -949,6 +991,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Cette personne a-t-elle accepté de recevoir vos e-mails ?'**
   String get consentementQuestionContact;
+
+  /// No description provided for @contactAConfirmer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette personne devra confirmer par e-mail.'**
+  String get contactAConfirmer;
 
   /// No description provided for @contactSansConsentement.
   ///
@@ -2473,6 +2521,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Contact désabonné'**
   String get auditContactDesabonne;
+
+  /// No description provided for @auditConfirmationDemandee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmation demandée'**
+  String get auditConfirmationDemandee;
 
   /// No description provided for @auditAdresseBloquee.
   ///

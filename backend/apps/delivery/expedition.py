@@ -1,5 +1,6 @@
 import html
 import re
+from contextlib import contextmanager
 from email.utils import formataddr
 from smtplib import (
     SMTPConnectError,
@@ -50,19 +51,18 @@ def liens_a_suivre(corps: str) -> list[str]:
     return list(dict.fromkeys(urls))
 
 
-def _composer(message: dict, valeurs: dict, email: str, desabonnement: str, corps: str, pixel: str = ""):
+def _composer(objet: str, corps: str, email: str, desabonnement: str, corps_suivi: str = "", pixel: str = ""):
     contexte = {
-        "corps": personnaliser_html(corps, valeurs),
+        "corps": corps_suivi or corps,
         "emetteur": settings.EXPEDITEUR_NOM,
         "adresse": settings.EXPEDITEUR_ADRESSE,
         "desabonnement": desabonnement,
         "pixel": pixel,
     }
-    texte = texte_brut(personnaliser_html(message["html"], valeurs))
     pied = "\n".join(filter(None, [settings.EXPEDITEUR_NOM, settings.EXPEDITEUR_ADRESSE]))
     courriel = EmailMultiAlternatives(
-        subject=personnaliser_objet(message["objet"], valeurs),
-        body=f"{texte}\n\n{pied}\nSe désabonner : {desabonnement}\n",
+        subject=objet,
+        body=f"{texte_brut(corps)}\n\n{pied}\nSe désabonner : {desabonnement}\n",
         from_email=settings.EXPEDITEUR_EMAIL,
         to=[email],
         reply_to=[settings.CONTACT_EMAIL] if settings.CONTACT_EMAIL else None,
@@ -112,15 +112,35 @@ def _ouvrir():
     return connexion
 
 
-def envoyer_test(message: dict, adresses: list[str]) -> None:
+@contextmanager
+def connexion_ouverte():
     connexion = _ouvrir()
     try:
-        for adresse in adresses:
-            valeurs = {**_EXEMPLE, "email": adresse}
-            lien = f"{settings.URL_PUBLIQUE}/u/exemple"
-            _transmettre(_composer(message, valeurs, adresse, lien, message["html"]), connexion)
+        yield connexion
     finally:
         connexion.close()
+
+
+def envoyer_test(message: dict, adresses: list[str]) -> None:
+    lien = f"{settings.URL_PUBLIQUE}/u/exemple"
+    with connexion_ouverte() as connexion:
+        for adresse in adresses:
+            valeurs = {**_EXEMPLE, "email": adresse}
+            objet = personnaliser_objet(message["objet"], valeurs)
+            corps = personnaliser_html(message["html"], valeurs)
+            _transmettre(_composer(objet, corps, adresse, lien), connexion)
+
+
+def demander_confirmation(contact, connexion) -> None:
+    contexte = {
+        "prenom": contact.prenom,
+        "emetteur": settings.EXPEDITEUR_NOM,
+        "lien": jetons.url_confirmation(contact),
+    }
+    corps = render_to_string("courriel/confirmation.html", contexte)
+    courriel = _composer("Confirmez votre inscription", corps, contact.email, jetons.url_refus(contact))
+    courriel.extra_headers[ENTETE] = f"c{jetons.pour_contact('avis', contact)}"
+    _transmettre(courriel, connexion)
 
 
 class Tournee:
@@ -147,12 +167,13 @@ class Tournee:
         return _HREF.sub(suivre, self.message["html"])
 
     def envoyer(self, destinataire, contact) -> None:
+        valeurs = {champ: getattr(contact, champ) for champ in VARIABLES}
         courriel = _composer(
-            self.message,
-            {champ: getattr(contact, champ) for champ in VARIABLES},
+            personnaliser_objet(self.message["objet"], valeurs),
+            personnaliser_html(self.message["html"], valeurs),
             destinataire.email,
             jetons.url_desabonnement(destinataire.pk),
-            self._corps_suivi(destinataire.pk),
+            personnaliser_html(self._corps_suivi(destinataire.pk), valeurs),
             jetons.url_pixel(destinataire.pk),
         )
         courriel.extra_headers[ENTETE] = jetons.marque(destinataire.pk)

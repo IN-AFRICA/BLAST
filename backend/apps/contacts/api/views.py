@@ -63,6 +63,15 @@ class DesabonnementView(APIView):
         return Response(status=204)
 
 
+class ConfirmationView(APIView):
+    droit = Droit.GERER_CONTACTS
+
+    @extend_schema(request=None, responses={204: None})
+    def post(self, request, pk):
+        services.demander_confirmation(request.user, get_object_or_404(Contact, pk=pk))
+        return Response(status=204)
+
+
 class ChoixView(APIView):
     droit = Droit.GERER_CONTACTS
 

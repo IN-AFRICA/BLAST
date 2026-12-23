@@ -1,5 +1,6 @@
 from datetime import date
 
+from django.utils import timezone
 from rest_framework.test import APITestCase
 
 from apps.accounts.droits import Role
@@ -17,7 +18,7 @@ class ApiTest(APITestCase):
         self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {_ouvrir(utilisateur).acces}")
 
     def creer_contact(self, email, consenti=True, **champs) -> Contact:
-        contact = Contact.objects.create(email=email, **champs)
+        contact = Contact.objects.create(email=email, **{"confirme_le": timezone.now(), **champs})
         if consenti:
             Consentement.objects.create(contact=contact, date=date(2026, 1, 1), canal="Salon", texte="Oui")
         return contact

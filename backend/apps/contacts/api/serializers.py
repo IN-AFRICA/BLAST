@@ -44,8 +44,9 @@ class ContactSerializer(serializers.ModelSerializer):
         fields = [
             "id", "email", "prenom", "nom", "entreprise", "poste", "secteur", "taille",
             "categorie", "pays", "province", "ville", "tags", "statut", "consentement",
+            "confirme_le", "confirmation_prevue_le", "confirmation_demandee_le",
         ]  # fmt: skip
-        read_only_fields = ["statut"]
+        read_only_fields = ["statut", "confirme_le", "confirmation_prevue_le", "confirmation_demandee_le"]
 
     def to_representation(self, contact):
         actuel = next(iter(contact.actuels), None)

@@ -131,6 +131,8 @@ class Command(BaseCommand):
             prenom=prenom, nom=nom, entreprise=entreprise, poste=POSTES[i % 7], secteur=secteur,
             taille=taille, categorie=CATEGORIES[i % 3], pays="RD Congo", province=province,
             ville=ville, statut=statut,
+            confirme_le=None if i % 16 == 2 else timezone.now() - timedelta(days=90),
+            confirmation_demandee_le=timezone.now() - timedelta(days=2) if i % 16 == 2 else None,
         )  # fmt: skip
         noms = {TAGS[i % 5]} | ({TAGS[(i // 2 + 1) % 5]} if i % 2 == 0 else set())
         contact.tags.set([Tag.objects.get_or_create(nom=nom)[0] for nom in noms])
@@ -181,7 +183,7 @@ class Command(BaseCommand):
         )  # fmt: skip
         campagne.documents.set([document] if document else [])
         for contact in contacts:
-            if not contact.consentements.exists():
+            if not contact.confirme_le or not contact.consentements.exists():
                 continue
             tirage = contact.pk * 7 + campagne.pk * 11
             rebond = derniere and contact.statut == Statut.REBOND

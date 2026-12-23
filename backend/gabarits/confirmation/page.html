@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titre %}Confirmer mon inscription{% endblock %}
+{% block contenu %}
+{% if etat == "question" %}
+<h1>Confirmer votre inscription ?</h1>
+<p>{{ email }} recevra les messages d’{{ nous }}.</p>
+<form method="post"><button>Confirmer</button></form>
+<p class="sortie"><a href="{{ refus }}">Ne jamais recevoir de message</a></p>
+{% elif etat == "fait" %}
+<h1>Votre inscription est confirmée</h1>
+<p>Merci. Vous pouvez fermer cette page.</p>
+{% else %}
+<h1>Ce lien n’est plus valable</h1>
+<p>Répondez au message reçu pour vous inscrire.</p>
+{% endif %}
+{% endblock %}

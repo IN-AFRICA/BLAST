@@ -83,6 +83,10 @@ class ContactsApi implements ContactsRepository {
   Future<void> desabonner(String id) => _api.post('contacts/$id/unsubscribe');
 
   @override
+  Future<void> demanderConfirmation(String id) =>
+      _api.post('contacts/$id/confirmation');
+
+  @override
   Future<({List<AdresseBloquee> adresses, int total})> adressesBloquees(
     int page,
   ) async {
@@ -183,6 +187,9 @@ Contact _lire(Json json) => Contact(
     ),
     _ => null,
   },
+  confirmeLe: lireDate(json['confirme_le']),
+  demandeLe: lireDate(json['confirmation_demandee_le']),
+  demandePrevue: json['confirmation_prevue_le'] != null,
 );
 
 Json _ecrire(Contact c) => {

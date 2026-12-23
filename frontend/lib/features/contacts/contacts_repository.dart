@@ -36,6 +36,9 @@ abstract interface class ContactsRepository {
   /// Enregistre une demande reçue par téléphone ou par courrier. Définitif.
   Future<void> desabonner(String id);
 
+  /// Renvoie l’e-mail qui demande de confirmer l’inscription.
+  Future<void> demanderConfirmation(String id);
+
   Future<({List<AdresseBloquee> adresses, int total})> adressesBloquees(
     int page,
   );

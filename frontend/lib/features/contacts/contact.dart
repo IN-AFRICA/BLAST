@@ -6,6 +6,9 @@ enum StatutContact { actif, desabonne, rebond, plainte }
 enum EtatConsentement {
   recu,
 
+  /// Consentement noté, mais la personne n’a pas encore confirmé par e-mail.
+  aConfirmer,
+
   /// Pas de consentement, mais une exception justifiée.
   exception,
   manquant,
@@ -64,7 +67,12 @@ class Contact {
     this.tags = const [],
     this.statut = StatutContact.actif,
     this.consentement,
+    this.confirmeLe,
+    this.demandeLe,
+    this.demandePrevue = false,
   });
+
+  static const delaiRappel = Duration(days: 1);
 
   final String id;
   final String email;
@@ -86,6 +94,21 @@ class Contact {
   final StatutContact statut;
   final Consentement? consentement;
 
+  /// Quand la personne a confirmé son inscription depuis cette adresse.
+  final DateTime? confirmeLe;
+
+  /// Dernière demande de confirmation partie, et s’il y en a une en attente.
+  final DateTime? demandeLe;
+  final bool demandePrevue;
+
+  /// Une demande par jour au plus : le serveur refuse au-delà.
+  bool get peutRedemander =>
+      statut == StatutContact.actif &&
+      etatConsentement == EtatConsentement.aConfirmer &&
+      !demandePrevue &&
+      (demandeLe == null ||
+          DateTime.now().difference(demandeLe!) > delaiRappel);
+
   /// L’adresse quand le nom est inconnu.
   String get nomAffiche {
     final complet = '$prenom $nom'.trim();
@@ -101,7 +124,8 @@ class Contact {
   EtatConsentement get etatConsentement => switch (consentement) {
     null => EtatConsentement.manquant,
     Consentement(retrait: _?) => EtatConsentement.retire,
-    Consentement(base: BaseLegale.consentement) => EtatConsentement.recu,
+    Consentement(base: BaseLegale.consentement) =>
+      confirmeLe == null ? EtatConsentement.aConfirmer : EtatConsentement.recu,
     _ => EtatConsentement.exception,
   };
 }

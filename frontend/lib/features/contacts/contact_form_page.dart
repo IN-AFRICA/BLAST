@@ -307,6 +307,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                           SaisieConsentement(
                             controller: _consentement,
                             detailNon: l10n.contactSansConsentement,
+                            detailOui: l10n.contactAConfirmer,
                           ),
                         ],
                       ],

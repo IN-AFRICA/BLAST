@@ -241,7 +241,8 @@ void main() {
     await tester.tap(find.text('Zoé Essai'));
     await tester.pumpAndSettle();
     expect(find.text('J’accepte.'), findsOneWidget);
-    expect(find.textContaining('Ne recevra aucune campagne'), findsNothing);
+    expect(find.textContaining('pas encore confirmée'), findsOneWidget);
+    expect(find.text('La demande va partir'), findsOneWidget);
   });
 
   testWidgets('Sans colonne d’adresses, on ne peut pas continuer', (

@@ -4,6 +4,8 @@ from email.message import EmailMessage
 from email.parser import BytesParser
 
 from apps.campaigns.models import Destinataire
+from apps.contacts.models import Contact, Statut
+from apps.contacts.services import bloquer_adresse
 from apps.tracking import jetons
 
 from .services import noter_plainte, noter_rebond
@@ -14,26 +16,39 @@ _ENTETE = re.compile(rf"^{ENTETE}: *(\S+)".encode(), re.MULTILINE | re.IGNORECAS
 
 def traiter(adresse: str, contenu: bytes) -> str:
     """Retour arrivé sur l’adresse propre à un envoi."""
-    return _noter(jetons.lire_adresse_retour(adresse), contenu)
+    return _noter(_destinataire(jetons.lire_adresse_retour(adresse)), contenu)
 
 
 def traiter_message(contenu: bytes) -> str:
     """Retour arrivé dans la boîte d’envoi : l’en-tête du message d’origine dit de quel envoi il s’agit."""
     trouve = _ENTETE.search(contenu)
-    return _noter(jetons.lire_marque(trouve.group(1).decode(errors="replace")) if trouve else None, contenu)
+    marque = trouve.group(1).decode(errors="replace") if trouve else ""
+    # Une demande de confirmation ne vient d’aucune campagne.
+    if marque.startswith("c"):
+        return _noter(jetons.contact_de("avis", marque[1:]), contenu)
+    return _noter(_destinataire(jetons.lire_marque(marque)), contenu)
 
 
-def _noter(pk: int | None, contenu: bytes) -> str:
-    destinataire = Destinataire.objects.filter(pk=pk).first() if pk else None
-    if destinataire is None:
+def _destinataire(pk: int | None) -> Destinataire | None:
+    return Destinataire.objects.filter(pk=pk).first() if pk else None
+
+
+def _noter(cible: Destinataire | Contact | None, contenu: bytes) -> str:
+    if cible is None:
         return "ignore"
     message = BytesParser(policy=policy.default).parsebytes(contenu)
     genre = message.get_param("report-type", "")
     if genre == "feedback-report":
-        noter_plainte(destinataire)
+        if isinstance(cible, Contact):
+            bloquer_adresse(cible.email, Statut.PLAINTE)
+        else:
+            noter_plainte(cible)
         return "plainte"
     if genre == "delivery-status" and (statut := _statut_definitif(message)):
-        noter_rebond(destinataire, statut)
+        if isinstance(cible, Contact):
+            bloquer_adresse(cible.email, Statut.REBOND)
+        else:
+            noter_rebond(cible, statut)
         return "rebond"
     return "ignore"
 

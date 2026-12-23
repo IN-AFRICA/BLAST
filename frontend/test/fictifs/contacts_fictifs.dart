@@ -95,10 +95,12 @@ class ContactsFictifs implements ContactsRepository {
     final index = _contacts.indexWhere((c) => c.id == contact.id);
     if (index < 0) {
       if (contact.id.isNotEmpty) throw Exception('Contact supprimé');
-      final nouveau = contact.avecStatut(
-        _suppressions[contact.email] ?? StatutContact.actif,
-        id: '${++_dernierId}',
-      );
+      final nouveau = contact
+          .avecStatut(
+            _suppressions[contact.email] ?? StatutContact.actif,
+            id: '${++_dernierId}',
+          )
+          .aConfirmer();
       _contacts.insert(0, nouveau);
       return nouveau;
     }
@@ -112,7 +114,13 @@ class ContactsFictifs implements ContactsRepository {
         statut = _suppressions[contact.email] ?? statut;
       }
     }
-    return _contacts[index] = contact.avecStatut(statut);
+    if (contact.email != ancien.email || ancien.confirmeLe == null) {
+      return _contacts[index] = contact.avecStatut(statut).aConfirmer();
+    }
+    return _contacts[index] = contact.avecStatut(
+      statut,
+      confirmeLe: ancien.confirmeLe,
+    );
   }
 
   @override
@@ -167,6 +175,15 @@ class ContactsFictifs implements ContactsRepository {
     if (index < 0) throw Exception('Contact supprimé');
     _desabonner(index);
     _journal?.noter(ActionAudit.contactDesabonne, _contacts[index].email);
+  }
+
+  @override
+  Future<void> demanderConfirmation(String id) async {
+    await Future<void>.delayed(_delai);
+    final index = _contacts.indexWhere((c) => c.id == id);
+    if (!_contacts[index].peutRedemander) throw Exception('Trop tôt');
+    _contacts[index] = _contacts[index].aConfirmer();
+    _journal?.noter(ActionAudit.confirmationDemandee, _contacts[index].email);
   }
 
   /// Pour les campagnes fictives : ce que le serveur mail remonte.
@@ -295,6 +312,7 @@ class ContactsFictifs implements ContactsRepository {
           }.toList(),
           statut: _suppressions[email] ?? StatutContact.actif,
           consentement: demande.consentement,
+          demandePrevue: true,
         ),
       );
     }
@@ -317,6 +335,8 @@ extension on Contact {
     StatutContact statut, {
     String? id,
     Consentement? consentement,
+    DateTime? confirmeLe,
+    bool? demandePrevue,
   }) => Contact(
     id: id ?? this.id,
     email: email,
@@ -333,7 +353,12 @@ extension on Contact {
     tags: tags,
     statut: statut,
     consentement: consentement ?? this.consentement,
+    confirmeLe: demandePrevue == null ? confirmeLe ?? this.confirmeLe : null,
+    demandeLe: demandeLe,
+    demandePrevue: demandePrevue ?? this.demandePrevue,
   );
+
+  Contact aConfirmer() => avecStatut(statut, demandePrevue: true);
 }
 
 const _prenoms = [
@@ -446,5 +471,9 @@ Contact _contact(int i) {
     tags: {_tags[i % 5], if (i.isEven) _tags[(i ~/ 2 + 1) % 5]}.toList(),
     statut: statut,
     consentement: consentement,
+    confirmeLe: i == 50 ? null : date,
+    demandeLe: i == 50 ? DateTime.now().subtract(_ilYa) : null,
   );
 }
+
+const _ilYa = Duration(days: 2);

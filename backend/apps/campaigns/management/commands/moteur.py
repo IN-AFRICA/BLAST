@@ -10,12 +10,13 @@ from django.utils import timezone
 from apps.accounts.services import nettoyer_sessions
 from apps.campaigns import selectors, services
 from apps.delivery import boite
+from apps.delivery.confirmations import envoyer_demandes
 
 journal = logging.getLogger(__name__)
 
 
 class Command(BaseCommand):
-    help = "Fait partir les campagnes programmées et les lots en attente."
+    help = "Fait partir les demandes de confirmation, les campagnes programmées et les lots en attente."
 
     def add_arguments(self, parser):
         parser.add_argument("--intervalle", type=float, default=2.0, help="Secondes entre deux passages")
@@ -68,5 +69,6 @@ class Command(BaseCommand):
 
     def avancer(self) -> None:
         services.demarrer_programmees()
+        envoyer_demandes()
         for pk in services.campagnes_dues():
             services.envoyer_lot(pk)

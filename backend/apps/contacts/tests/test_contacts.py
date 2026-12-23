@@ -18,7 +18,8 @@ class ContactsTest(ApiTest):
         self.assertEqual(contact["email"], "helene@mines.example")
         self.assertEqual(contact["consentement"]["canal"], "Salon")
         self.assertEqual(self.appeler("get", "contacts?recherche=HELENE mines")["total"], 1)
-        self.assertEqual(self.appeler("get", "contacts?tag=Emploi&consentement=recu")["total"], 1)
+        self.assertEqual(self.appeler("get", "contacts?tag=Emploi&consentement=aConfirmer")["total"], 1)
+        self.assertEqual(self.appeler("get", "contacts?consentement=recu")["total"], 0)
         self.assertEqual(self.appeler("get", "contacts?consentement=manquant")["total"], 0)
 
         contact["ville"] = "Likasi"
@@ -100,6 +101,7 @@ class ImportTest(ApiTest):
         neuf = Contact.objects.get(email="neuf@test.example")
         self.assertEqual([tag.nom for tag in neuf.tags.all()], ["Emploi"])
         self.assertEqual(neuf.consentements.get().source, "Import")
+        self.assertEqual(list(Contact.objects.exclude(confirmation_prevue_le=None)), [neuf])
         self.assertEqual(Contact.objects.get(email="bloque@test.example").statut, "plainte")
 
     def test_tags_proches_restent_distincts(self):

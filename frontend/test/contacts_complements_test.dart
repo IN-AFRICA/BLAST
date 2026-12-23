@@ -133,6 +133,25 @@ void main() {
     expect(find.text('Enregistrer un désabonnement'), findsNothing);
   });
 
+  testWidgets('Redemander la confirmation depuis la fiche', (tester) async {
+    final depot = ContactsFictifs();
+    final attente = depot.tous.firstWhere((c) => c.peutRedemander);
+    expect(attente.joignable, isFalse);
+    await lancer(tester, enregistre: _fr, ecran: const Size(360, 720));
+    GoRouter.of(tester.element(find.byType(Coquille)))
+        .go('/contacts/${attente.id}');
+    await attendre(tester);
+    expect(find.text('À confirmer'), findsOneWidget);
+    expect(find.textContaining('Demandée le'), findsOneWidget);
+    await tester.ensureVisible(find.text('Demander la confirmation'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Demander la confirmation'));
+    await attendre(tester);
+    expect(find.text('La demande va partir'), findsWidgets);
+    expect(find.text('Demander la confirmation'), findsNothing);
+    expect(find.textContaining('Demandée le'), findsNothing);
+  });
+
   testWidgets('L’historique d’un contact, de la fiche à la liste complète', (
     tester,
   ) async {

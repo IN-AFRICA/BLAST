@@ -24,6 +24,7 @@ extension ActionAuditLibelle on ActionAudit {
     ActionAudit.contactEnregistre => l10n.auditContactEnregistre,
     ActionAudit.contactSupprime => l10n.auditContactSupprime,
     ActionAudit.contactDesabonne => l10n.auditContactDesabonne,
+    ActionAudit.confirmationDemandee => l10n.auditConfirmationDemandee,
     ActionAudit.adresseBloquee => l10n.auditAdresseBloquee,
     ActionAudit.contactsImportes => l10n.auditContactsImportes,
     ActionAudit.contactsExportes => l10n.auditContactsExportes,

@@ -1,9 +1,10 @@
 import csv
 import io
 from collections.abc import Iterable
+from datetime import timedelta
 
 from django.db import IntegrityError, transaction
-from django.db.models import QuerySet
+from django.db.models import Q, QuerySet
 from django.utils import timezone
 
 from apps.audit.models import Action
@@ -11,12 +12,14 @@ from apps.audit.services import noter
 from common.erreurs import ErreurMetier
 from common.texte import email_valide, normaliser_email
 
-from .models import Consentement, Contact, Statut, Suppression, Tag
+from .models import BaseLegale, Consentement, Contact, Statut, Suppression, Tag
+from .selectors import a_confirmer
 
 CHAMPS = (
     "prenom", "nom", "entreprise", "poste", "secteur", "taille",
     "categorie", "pays", "province", "ville",
 )  # fmt: skip
+DELAI_RAPPEL = timedelta(days=1)
 _LOT = 500
 
 
@@ -45,13 +48,16 @@ def enregistrer(auteur, donnees: dict, contact: Contact | None = None) -> Contac
     email = normaliser_email(donnees["email"])
     try:
         with transaction.atomic():
-            contact = contact or Contact()
+            # Relu sous verrou : la personne peut confirmer ou se désabonner au même moment.
+            verrouille = contact and Contact.objects.select_for_update().filter(pk=contact.pk).first()
+            contact = verrouille or Contact()
             ancien_email = contact.email
             contact.email = email
             for champ in CHAMPS:
                 setattr(contact, champ, donnees.get(champ, ""))
             if email != ancien_email:
                 _suivre_adresse(contact)
+            _suivre_confirmation(contact, donnees.get("consentement"))
             contact.save()
             contact.tags.set(_tags(donnees.get("tags", [])))
             _changer_consentement(contact, donnees.get("consentement"))
@@ -69,6 +75,38 @@ def _suivre_adresse(contact: Contact) -> None:
         Suppression.objects.get_or_create(email=contact.email, defaults={"raison": contact.statut})
     else:
         contact.statut = _raison(contact.email) or Statut.ACTIF
+    # Seule la nouvelle adresse peut confirmer pour elle-même.
+    contact.confirme_le = contact.confirmation_demandee_le = contact.confirmation_prevue_le = None
+
+
+def _a_demander(statut: str, consentement: dict | None) -> bool:
+    return statut == Statut.ACTIF and bool(consentement) and consentement["base"] == BaseLegale.CONSENTEMENT
+
+
+def _suivre_confirmation(contact: Contact, consentement: dict | None) -> None:
+    if consentement is None:
+        contact.confirme_le = contact.confirmation_demandee_le = None
+    if contact.confirme_le or not _a_demander(contact.statut, consentement):
+        contact.confirmation_prevue_le = None
+    elif not contact.confirmation_prevue_le and not contact.confirmation_demandee_le:
+        contact.confirmation_prevue_le = timezone.now()
+        contact.confirmation_essais = 0
+
+
+@transaction.atomic
+def demander_confirmation(auteur, contact: Contact) -> None:
+    maintenant = timezone.now()
+    en_attente = Contact.objects.filter(a_confirmer(), pk=contact.pk, confirmation_prevue_le=None)
+    recents = Q(confirmation_demandee_le__gt=maintenant - DELAI_RAPPEL)
+    if not en_attente.exclude(recents).update(confirmation_prevue_le=maintenant, confirmation_essais=0):
+        raise ErreurMetier("confirmationImpossible")
+    noter(auteur, Action.CONFIRMATION_DEMANDEE, contact.email)
+
+
+def confirmer(contact: Contact) -> None:
+    Contact.objects.filter(a_confirmer(), pk=contact.pk).update(
+        confirme_le=timezone.now(), confirmation_prevue_le=None
+    )
 
 
 def supprimer(auteur, contact: Contact) -> None:
@@ -111,6 +149,7 @@ def importer(auteur, lignes: list[dict], consentement: dict | None, simulation: 
     connus = {email for (email,) in _dans(Contact, "email", valides, "email")}
     raisons = dict(_dans(Suppression, "email", valides, "email", "raison"))
 
+    maintenant = timezone.now()
     vus: set[str] = set()
     rejets, nouveaux, noms_tags = [], [], []
     for ligne, email in zip(lignes, emails, strict=True):
@@ -134,6 +173,8 @@ def importer(auteur, lignes: list[dict], consentement: dict | None, simulation: 
             **{champ: ligne.get(champ, "") for champ in CHAMPS},
         )
         contact.preparer_recherche()
+        if _a_demander(contact.statut, consentement):
+            contact.confirmation_prevue_le = maintenant
         nouveaux.append(contact)
         noms_tags.append(ligne.get("tags", []))
 

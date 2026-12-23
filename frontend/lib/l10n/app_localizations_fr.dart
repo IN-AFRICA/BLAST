@@ -210,6 +210,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get consentementRecu => 'Reçu';
 
   @override
+  String get consentementAConfirmer => 'À confirmer';
+
+  @override
   String get consentementManquant => 'Manquant';
 
   @override
@@ -298,6 +301,24 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get blocageSansConsentement =>
       'Ne recevra aucune campagne : aucun consentement enregistré.';
+
+  @override
+  String get blocageAConfirmer =>
+      'Ne recevra aucune campagne : son inscription n’est pas encore confirmée.';
+
+  @override
+  String get confirmation => 'Confirmation';
+
+  @override
+  String get demandePrevue => 'La demande va partir';
+
+  @override
+  String demandeEnvoyee(String date) {
+    return 'Demandée le $date';
+  }
+
+  @override
+  String get demanderConfirmation => 'Demander la confirmation';
 
   @override
   String get blocageConsentementRetire =>
@@ -441,6 +462,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get consentementOui => 'Oui, et je peux le prouver';
 
   @override
+  String get consentementOuiDetail =>
+      'Chaque personne devra confirmer par e-mail.';
+
+  @override
   String get dateConsentement => 'Date du consentement';
 
   @override
@@ -577,6 +602,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get consentementQuestionContact =>
       'Cette personne a-t-elle accepté de recevoir vos e-mails ?';
+
+  @override
+  String get contactAConfirmer => 'Cette personne devra confirmer par e-mail.';
 
   @override
   String get contactSansConsentement =>
@@ -1463,6 +1491,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get auditContactDesabonne => 'Contact désabonné';
+
+  @override
+  String get auditConfirmationDemandee => 'Confirmation demandée';
 
   @override
   String get auditAdresseBloquee => 'Adresse bloquée';

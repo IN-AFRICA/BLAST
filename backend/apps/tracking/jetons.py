@@ -5,6 +5,8 @@ from django.core import signing
 from django.urls import reverse
 from django.utils.crypto import constant_time_compare, salted_hmac
 
+from apps.contacts.models import Contact
+
 
 def _signer(usage: str) -> signing.Signer:
     return signing.Signer(salt=f"blast.suivi.{usage}")
@@ -33,8 +35,31 @@ def lire(usage: str, jeton: str) -> list[int] | None:
         return None
 
 
+def _signature(usage: str, valeur: str) -> str:
+    return salted_hmac(f"blast.{usage}", valeur, algorithm="sha256").hexdigest()
+
+
+def pour_contact(usage: str, contact: Contact) -> str:
+    """Ne vaut plus rien dès que le contact change d’adresse."""
+    return f"{contact.pk}-{_signature(usage, f'{contact.pk}.{contact.email}')[:32]}"
+
+
+def contact_de(usage: str, jeton: str) -> Contact | None:
+    trouve = re.match(r"([0-9]{1,18})-", jeton)
+    contact = Contact.objects.filter(pk=trouve.group(1)).first() if trouve else None
+    return contact if contact and constant_time_compare(jeton, pour_contact(usage, contact)) else None
+
+
+def url_confirmation(contact: Contact) -> str:
+    return _url("confirmation", pour_contact("confirmation", contact))
+
+
+def url_refus(contact: Contact) -> str:
+    return _url("refus", pour_contact("refus", contact))
+
+
 def _signature_retour(pk: int) -> str:
-    return salted_hmac("blast.retour", str(pk), algorithm="sha256").hexdigest()[:16]
+    return _signature("retour", str(pk))[:16]
 
 
 def marque(destinataire_pk: int) -> str:

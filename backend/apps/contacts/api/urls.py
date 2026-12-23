@@ -9,5 +9,6 @@ urlpatterns = [
     path("contacts/import", views.ImportView.as_view()),
     path("contacts/<int:pk>", views.ContactView.as_view()),
     path("contacts/<int:pk>/unsubscribe", views.DesabonnementView.as_view()),
+    path("contacts/<int:pk>/confirmation", views.ConfirmationView.as_view()),
     path("suppressions", views.SuppressionsView.as_view()),
 ]

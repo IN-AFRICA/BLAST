@@ -185,6 +185,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
           child: SaisieConsentement(
             controller: _consentement,
             detailNon: l10n.consentementNonDetail,
+            detailOui: l10n.consentementOuiDetail,
           ),
         ),
         [

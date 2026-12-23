@@ -23,6 +23,7 @@ extension StatutContactLibelle on StatutContact {
 extension EtatConsentementLibelle on EtatConsentement {
   String libelle(AppLocalizations l10n) => switch (this) {
     EtatConsentement.recu => l10n.consentementRecu,
+    EtatConsentement.aConfirmer => l10n.consentementAConfirmer,
     EtatConsentement.exception => l10n.consentementException,
     EtatConsentement.manquant => l10n.consentementManquant,
     EtatConsentement.retire => l10n.consentementRetire,
