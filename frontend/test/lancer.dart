@@ -10,6 +10,8 @@ import 'package:blast/core/auth/session.dart';
 import 'package:blast/core/settings/langue.dart';
 import 'package:blast/main.dart';
 
+import 'fictifs/depots_fictifs.dart';
+
 class _SessionOuverte extends SessionController {
   _SessionOuverte(this._role);
 
@@ -37,8 +39,10 @@ Future<SharedPreferences> lancer(
   final preferences = await SharedPreferences.getInstance();
   await tester.pumpWidget(
     ProviderScope(
+      retry: (_, _) => null,
       overrides: [
         preferencesProvider.overrideWithValue(preferences),
+        ...depotsFictifs,
         ...remplacements,
         if (connecte) sessionProvider.overrideWith(() => _SessionOuverte(role)),
       ],

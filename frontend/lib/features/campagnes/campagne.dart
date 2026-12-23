@@ -128,7 +128,16 @@ class Campagne {
 }
 
 /// Où en est le message d’un destinataire.
-enum EtatEnvoi { enAttente, envoye, rebond, ignore, annule }
+enum EtatEnvoi {
+  enAttente,
+  envoye,
+
+  /// Refusé plusieurs fois par le serveur mail, sans que l’adresse soit fausse.
+  echec,
+  rebond,
+  ignore,
+  annule,
+}
 
 /// Un destinataire de la liste figée au lancement.
 @immutable

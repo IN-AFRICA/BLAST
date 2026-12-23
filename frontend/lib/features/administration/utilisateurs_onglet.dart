@@ -116,6 +116,7 @@ class _DialogueUtilisateurState extends ConsumerState<_DialogueUtilisateur> {
   late Role _role = widget.utilisateur?.role ?? Role.analyste;
   late bool _actif = widget.utilisateur?.actif ?? true;
   bool _enCours = false;
+  bool _lienEnvoye = false;
   String? _erreur;
 
   @override
@@ -123,6 +124,28 @@ class _DialogueUtilisateurState extends ConsumerState<_DialogueUtilisateur> {
     _nom.dispose();
     _email.dispose();
     super.dispose();
+  }
+
+  Future<void> _envoyerLien(Utilisateur utilisateur) async {
+    final l10n = AppLocalizations.of(context);
+    setState(() {
+      _enCours = true;
+      _erreur = null;
+    });
+    String? erreur;
+    try {
+      await ref
+          .read(utilisateursRepositoryProvider)
+          .envoyerLien(utilisateur.id);
+    } on Exception {
+      erreur = l10n.operationImpossible;
+    }
+    if (!mounted) return;
+    setState(() {
+      _enCours = false;
+      _erreur = erreur;
+      _lienEnvoye = erreur == null;
+    });
   }
 
   Future<void> _valider() async {
@@ -215,7 +238,7 @@ class _DialogueUtilisateurState extends ConsumerState<_DialogueUtilisateur> {
                   ],
                 ),
               ),
-              if (utilisateur != null)
+              if (utilisateur != null) ...[
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   value: _actif,
@@ -223,6 +246,22 @@ class _DialogueUtilisateurState extends ConsumerState<_DialogueUtilisateur> {
                   title: Text(l10n.compteActif),
                   subtitle: Text(l10n.compteActifAide),
                 ),
+                if (utilisateur.actif)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: _enCours || _lienEnvoye
+                          ? null
+                          : () => _envoyerLien(utilisateur),
+                      icon: Icon(
+                        _lienEnvoye ? Icons.check : Icons.key_outlined,
+                      ),
+                      label: Text(
+                        _lienEnvoye ? l10n.lienEnvoye : l10n.envoyerLien,
+                      ),
+                    ),
+                  ),
+              ],
               if (_erreur case final erreur?) ...[
                 const SizedBox(height: Espace.s),
                 Text(

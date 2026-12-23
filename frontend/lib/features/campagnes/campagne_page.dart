@@ -197,8 +197,8 @@ class _EtatState extends ConsumerState<_Etat> {
     var message = succes;
     try {
       await action();
-    } on Exception {
-      message = l10n.operationImpossible;
+    } on Exception catch (erreur) {
+      message = refusDe(erreur, l10n);
     }
     if (!mounted) return;
     setState(() => _enCours = false);

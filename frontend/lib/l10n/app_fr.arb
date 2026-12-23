@@ -490,5 +490,12 @@
   "auditUtilisateurInvite": "Utilisateur invité",
   "auditUtilisateurModifie": "Utilisateur modifié",
   "auditDomaineAjoute": "Domaine ajouté",
-  "auditDomaineSupprime": "Domaine supprimé"
+  "auditDomaineSupprime": "Domaine supprimé",
+  "demandeExpiree": "Le délai est dépassé. Entrez de nouveau votre mot de passe.",
+  "envoiEchec": "Échec",
+  "domaineNonVerifie": "Le domaine d’envoi n’est pas vérifié. Un administrateur doit le configurer.",
+  "envoiImpossible": "Le serveur mail ne répond pas. Réessayez dans quelques minutes.",
+  "campagneDepassee": "La campagne a changé entre-temps. Vérifiez son état.",
+  "envoyerLien": "Envoyer un lien pour changer le mot de passe",
+  "lienEnvoye": "Lien envoyé"
 }

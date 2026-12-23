@@ -5,9 +5,9 @@ import 'package:blast/features/contacts/contact.dart';
 import 'package:blast/features/segments/segment.dart';
 import 'package:blast/features/segments/segment_form_page.dart';
 import 'package:blast/features/segments/segment_libelles.dart';
-import 'package:blast/features/segments/segments_fictifs.dart';
 import 'package:blast/l10n/app_localizations_fr.dart';
 
+import 'fictifs/segments_fictifs.dart';
 import 'lancer.dart';
 
 Condition _secteur(String valeur) => Condition(valeurs: [valeur]);

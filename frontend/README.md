@@ -1,17 +1,26 @@
-# blast
+# Blast, application Flutter
 
-A new Flutter project.
+```
+flutter pub get
+flutter run -d edge
+```
 
-## Getting Started
+L’application parle au serveur Django de l’ordinateur : lancez-le d’abord, voir [backend/README.md](../backend/README.md).
 
-This project is a starting point for a Flutter application.
+| Appareil | Adresse du serveur |
+| --- | --- |
+| Web, Windows | `http://localhost:8000` (par défaut) |
+| Émulateur Android | `http://10.0.2.2:8000` (par défaut) |
+| Téléphone branché en USB | `adb reverse tcp:8000 tcp:8000`, puis `flutter run --dart-define=API_URL=http://localhost:8000` |
+| Version mobile publiée | `flutter build apk --dart-define=API_URL=https://…` (obligatoire) |
 
-A few resources to get you started if this is your first Flutter project:
+Sur le web, ouvrez l’application avec `localhost`, pas `127.0.0.1` : sinon le navigateur n’envoie pas le cookie de session. En ligne, l’application web et l’API partagent la même adresse.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Vérifications
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+flutter analyze
+flutter test
+```
+
+Les tests n’ont pas besoin du serveur : ils utilisent les données de `test/fictifs/`.

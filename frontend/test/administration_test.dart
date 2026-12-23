@@ -4,9 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:blast/core/auth/auth_service.dart';
 import 'package:blast/core/auth/role.dart';
 import 'package:blast/core/texte.dart';
-import 'package:blast/features/administration/journal.dart';
 import 'package:blast/features/administration/utilisateurs.dart';
 
+import 'fictifs/auth_fictif.dart';
+import 'fictifs/journal_fictif.dart';
+import 'fictifs/utilisateurs_fictifs.dart';
 import 'lancer.dart';
 
 Future<void> _ouvrir(WidgetTester tester, {String? onglet}) async {

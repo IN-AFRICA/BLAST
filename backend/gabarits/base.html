@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% block titre %}Blast{% endblock %}</title>
+<style>
+body { margin: 0; font: 16px/1.5 Inter, system-ui, sans-serif; color: #041428; background: #EEF6FC; }
+main { max-width: 440px; margin: 10vh auto; padding: 32px; background: #fff; border-radius: 24px; box-sizing: border-box; }
+h1 { font-size: 24px; line-height: 1.25; margin: 0 0 16px; }
+label { display: block; margin: 16px 0 4px; font-weight: 600; }
+input { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; border: 1px solid #8A95A1; border-radius: 12px; }
+button { margin-top: 24px; padding: 12px 24px; font: inherit; font-weight: 600; color: #fff; background: #004AAD; border: 0; border-radius: 999px; cursor: pointer; }
+.erreur { color: #B4571F; }
+</style>
+</head>
+<body><main>{% block contenu %}{% endblock %}</main></body>
+</html>

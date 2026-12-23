@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/api/api.dart';
 import '../../core/dates.dart';
 import '../../core/ui/etiquette.dart';
 import '../../l10n/app_localizations.dart';
@@ -28,6 +29,7 @@ extension EtatEnvoiLibelle on EtatEnvoi {
   String libelle(AppLocalizations l10n) => switch (this) {
     EtatEnvoi.enAttente => l10n.envoiEnAttente,
     EtatEnvoi.envoye => l10n.envoiEnvoye,
+    EtatEnvoi.echec => l10n.envoiEchec,
     EtatEnvoi.rebond => l10n.envoiRebond,
     EtatEnvoi.ignore => l10n.envoiIgnore,
     EtatEnvoi.annule => l10n.envoiAnnule,
@@ -36,10 +38,20 @@ extension EtatEnvoiLibelle on EtatEnvoi {
   TonEtiquette get ton => switch (this) {
     EtatEnvoi.enAttente => TonEtiquette.neutre,
     EtatEnvoi.envoye => TonEtiquette.succes,
-    EtatEnvoi.rebond => TonEtiquette.alerte,
+    EtatEnvoi.echec || EtatEnvoi.rebond => TonEtiquette.alerte,
     EtatEnvoi.ignore || EtatEnvoi.annule => TonEtiquette.discret,
   };
 }
+
+/// Pourquoi le serveur a refusé une action sur une campagne.
+String refusDe(Exception erreur, AppLocalizations l10n) => switch (erreur) {
+  ApiException(code: 'domaineNonVerifie') => l10n.domaineNonVerifie,
+  ApiException(code: 'envoiImpossible') => l10n.envoiImpossible,
+  ApiException(code: 'etatInvalide') => l10n.campagneDepassee,
+  ApiException(code: 'aucunContact') => l10n.lancementSansContact,
+  ApiException(code: 'dateFuture') => l10n.dateFuture,
+  _ => l10n.operationImpossible,
+};
 
 /// Destinataires choisis : « Tous les contacts » ou le nom du segment.
 String cibleDe(Campagne campagne, AppLocalizations l10n) =>

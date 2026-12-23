@@ -2,17 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:blast/features/administration/journal.dart';
 import 'package:blast/features/campagnes/campagne.dart';
-import 'package:blast/features/campagnes/campagnes_fictives.dart';
 import 'package:blast/features/contacts/contact.dart';
-import 'package:blast/features/contacts/contacts_fictifs.dart';
-import 'package:blast/features/contacts/contacts_repository.dart';
 import 'package:blast/features/modeles/modele.dart';
-import 'package:blast/features/modeles/modeles_fictifs.dart';
-import 'package:blast/features/segments/segments_fictifs.dart';
-import 'package:blast/features/segments/segments_repository.dart';
 
+import 'fictifs/campagnes_fictives.dart';
+import 'fictifs/contacts_fictifs.dart';
+import 'fictifs/depots_fictifs.dart';
+import 'fictifs/journal_fictif.dart';
+import 'fictifs/modeles_fictifs.dart';
+import 'fictifs/segments_fictifs.dart';
 import 'lancer.dart';
 
 class _Depots {

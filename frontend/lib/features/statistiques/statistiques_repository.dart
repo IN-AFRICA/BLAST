@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/api/api.dart';
 import '../campagnes/campagne.dart';
-import '../campagnes/campagnes_fictives.dart';
-import '../campagnes/campagnes_repository.dart';
 import '../contacts/contacts_repository.dart';
+import 'statistiques_api.dart';
 
 enum Periode {
   mois(30),
@@ -22,29 +22,8 @@ abstract interface class StatistiquesRepository {
   Future<Statistiques> lire(Periode periode);
 }
 
-/// PROVISOIRE : calculées sur les campagnes fictives.
-class StatistiquesFictives implements StatistiquesRepository {
-  StatistiquesFictives(this._campagnes);
-
-  final CampagnesFictives _campagnes;
-
-  @override
-  Future<Statistiques> lire(Periode periode) async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-    final debut = DateTime.now().subtract(Duration(days: periode.jours));
-    final campagnes = [
-      for (final c in _campagnes.lancees)
-        if (c.lanceeLe!.isAfter(debut)) c,
-    ]..sort((a, b) => b.lanceeLe!.compareTo(a.lanceeLe!));
-    return (
-      total: campagnes.fold(const Bilan(), (total, c) => total + c.bilan),
-      campagnes: campagnes,
-    );
-  }
-}
-
 final statistiquesRepositoryProvider = Provider<StatistiquesRepository>(
-  (ref) => StatistiquesFictives(ref.watch(campagnesFictivesProvider)),
+  (ref) => StatistiquesApi(ref.watch(apiProvider)),
 );
 
 final statistiquesProvider = FutureProvider.autoDispose

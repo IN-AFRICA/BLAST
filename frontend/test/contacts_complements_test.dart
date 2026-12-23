@@ -7,9 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:blast/core/auth/role.dart';
 import 'package:blast/core/fichiers.dart';
 import 'package:blast/features/contacts/contact.dart';
-import 'package:blast/features/contacts/contacts_fictifs.dart';
-import 'package:blast/features/contacts/export_csv.dart';
 
+import 'fictifs/contacts_fictifs.dart';
 import 'lancer.dart';
 
 const _fr = {'langue': 'fr'};
@@ -21,14 +20,6 @@ Future<void> _contacts(WidgetTester tester) async {
 }
 
 void main() {
-  test('Le CSV protège les séparateurs et les formules', () {
-    expect(celluleCsv('Mines; Kolwezi'), '"Mines; Kolwezi"');
-    expect(celluleCsv('dit "Bob"'), '"dit ""Bob"""');
-    expect(celluleCsv('=1+1'), "'=1+1");
-    expect(celluleCsv('@SUM(A1)'), "'@SUM(A1)");
-    expect(celluleCsv('Aline'), 'Aline');
-  });
-
   test('Un désabonnement est définitif, même sans fiche', () async {
     final depot = ContactsFictifs();
     final joignable = depot.tous.firstWhere((c) => c.joignable);

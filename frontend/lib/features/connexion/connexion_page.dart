@@ -105,6 +105,10 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
       erreur = l10n.connexionRefusee;
     } on CodeInvalide {
       erreur = l10n.codeRefuse;
+    } on DemandeExpiree {
+      erreur = l10n.demandeExpiree;
+      suite = null;
+      _code.clear();
     } on TropDEssais {
       erreur = l10n.tropDEssais;
     } on Exception {

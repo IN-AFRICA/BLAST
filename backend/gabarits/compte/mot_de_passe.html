@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titre %}Votre mot de passe Blast{% endblock %}
+{% block contenu %}
+{% if expire %}
+<h1>Ce lien n’est plus valable</h1>
+<p>Demandez à un administrateur de Blast de vous en envoyer un nouveau.</p>
+{% elif termine %}
+<h1>Mot de passe enregistré</h1>
+<p>Vous pouvez maintenant vous connecter à Blast.</p>
+{% else %}
+<h1>Choisissez votre mot de passe</h1>
+<form method="post">
+{% csrf_token %}
+{% for champ in form %}
+<label for="{{ champ.id_for_label }}">{% if forloop.first %}Nouveau mot de passe{% else %}Le même, encore une fois{% endif %}</label>
+{{ champ }}
+{% for erreur in champ.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+{% endfor %}
+<button>Enregistrer</button>
+</form>
+{% endif %}
+{% endblock %}

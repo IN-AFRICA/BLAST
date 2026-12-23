@@ -2,9 +2,9 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../administration/journal.dart';
+import '../../core/api/api.dart';
 import 'contact.dart';
-import 'contacts_fictifs.dart';
+import 'contacts_api.dart';
 import 'import/import_contacts.dart';
 
 /// Accès aux contacts. La recherche et la pagination se font côté serveur :
@@ -50,14 +50,8 @@ abstract interface class ContactsRepository {
   });
 }
 
-/// PROVISOIRE : données fictives, à remplacer par l’API Django. Les segments
-/// s’en servent aussi.
-final contactsFictifsProvider = Provider(
-  (ref) => ContactsFictifs(ref.watch(journalFictifProvider)),
-);
-
 final contactsRepositoryProvider = Provider<ContactsRepository>(
-  (ref) => ref.watch(contactsFictifsProvider),
+  (ref) => ContactsApi(ref.watch(apiProvider)),
 );
 
 /// Augmente à chaque ajout, modification ou suppression de contacts. Tout ce

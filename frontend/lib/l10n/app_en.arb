@@ -446,5 +446,12 @@
   "auditUtilisateurInvite": "User invited",
   "auditUtilisateurModifie": "User updated",
   "auditDomaineAjoute": "Domain added",
-  "auditDomaineSupprime": "Domain deleted"
+  "auditDomaineSupprime": "Domain deleted",
+  "demandeExpiree": "This took too long. Enter your password again.",
+  "envoiEchec": "Failed",
+  "domaineNonVerifie": "The sending domain is not verified. An administrator must set it up.",
+  "envoiImpossible": "The mail server is not responding. Try again in a few minutes.",
+  "campagneDepassee": "The campaign has changed in the meantime. Check its status.",
+  "envoyerLien": "Send a link to change the password",
+  "lienEnvoye": "Link sent"
 }

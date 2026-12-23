@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:blast/features/contacts/contact.dart';
 import 'package:blast/features/contacts/contact_form_page.dart';
-import 'package:blast/features/contacts/contacts_fictifs.dart';
 
+import 'fictifs/contacts_fictifs.dart';
 import 'lancer.dart';
 
 Future<void> _ouvrir(

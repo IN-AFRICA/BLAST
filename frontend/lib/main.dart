@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/auth/session.dart';
 import 'core/routing/router.dart';
 import 'core/settings/langue.dart';
 import 'core/theme/app_theme.dart';
@@ -10,11 +11,14 @@ import 'l10n/app_localizations.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final preferences = await SharedPreferences.getInstance();
+  final container = ProviderContainer(
+    overrides: [preferencesProvider.overrideWithValue(preferences)],
+    // Un échec s’affiche tout de suite, avec un bouton pour réessayer.
+    retry: (_, _) => null,
+  );
+  await container.read(sessionProvider.notifier).restaurer();
   runApp(
-    ProviderScope(
-      overrides: [preferencesProvider.overrideWithValue(preferences)],
-      child: const BlastApp(),
-    ),
+    UncontrolledProviderScope(container: container, child: const BlastApp()),
   );
 }
 

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#FFFFFF;color:#041428;font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5">
+<div style="max-width:640px;margin:0 auto;padding:24px 16px">
+{{ corps|safe }}
+<hr style="border:0;border-top:1px solid #D9DEE3;margin:32px 0 16px">
+<p style="font-size:13px;color:#5A6573">{{ emetteur }}{% if adresse %}<br>{{ adresse }}{% endif %}<br><a href="{{ desabonnement }}" style="color:#5A6573">Se désabonner</a></p>
+</div>
+{% if pixel %}<img src="{{ pixel }}" width="1" height="1" alt="">{% endif %}
+</body>
+</html>

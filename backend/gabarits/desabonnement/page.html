@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titre %}Se désabonner{% endblock %}
+{% block contenu %}
+{% if etat == "question" %}
+<h1>Ne plus recevoir nos messages ?</h1>
+<p>Plus aucun message ne sera envoyé à {{ email }}.</p>
+<form method="post"><button>Me désabonner</button></form>
+{% elif etat == "fait" %}
+<h1>Vous êtes désabonné</h1>
+<p>Vous ne recevrez plus nos messages.</p>
+{% elif etat == "exemple" %}
+<h1>Lien d’exemple</h1>
+<p>Ce message était un test. Dans une vraie campagne, ce lien désabonne le destinataire.</p>
+{% else %}
+<h1>Ce lien n’est pas valable</h1>
+<p>Répondez au message reçu pour demander votre désabonnement.</p>
+{% endif %}
+{% endblock %}

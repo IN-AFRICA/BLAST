@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../administration/journal.dart';
+import '../../core/api/api.dart';
 import 'modele.dart';
-import 'modeles_fictifs.dart';
+import 'modeles_api.dart';
 
 abstract interface class ModelesRepository {
   Future<List<Modele>> lister();
@@ -16,13 +16,8 @@ abstract interface class ModelesRepository {
   Future<void> supprimer(String id);
 }
 
-/// PROVISOIRE : données fictives, à remplacer par l’API Django.
-final modelesFictifsProvider = Provider(
-  (ref) => ModelesFictifs(ref.watch(journalFictifProvider)),
-);
-
 final modelesRepositoryProvider = Provider<ModelesRepository>(
-  (ref) => ref.watch(modelesFictifsProvider),
+  (ref) => ModelesApi(ref.watch(apiProvider)),
 );
 
 final modelesProvider = FutureProvider.autoDispose<List<Modele>>(

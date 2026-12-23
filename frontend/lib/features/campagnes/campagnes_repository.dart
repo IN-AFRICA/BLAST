@@ -2,12 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../administration/journal.dart';
+import '../../core/api/api.dart';
 import '../contacts/contacts_repository.dart';
-import '../modeles/modeles_repository.dart';
-import '../segments/segments_repository.dart';
 import 'campagne.dart';
-import 'campagnes_fictives.dart';
+import 'campagnes_api.dart';
 
 abstract interface class CampagnesRepository {
   static const parPage = 25;
@@ -41,18 +39,8 @@ abstract interface class CampagnesRepository {
   Future<PageEnvois> destinataires(String id, {EtatEnvoi? etat, int page = 0});
 }
 
-/// PROVISOIRE : données fictives, à remplacer par l’API Django.
-final campagnesFictivesProvider = Provider(
-  (ref) => CampagnesFictives(
-    ref.watch(contactsFictifsProvider),
-    ref.watch(segmentsFictifsProvider),
-    ref.watch(modelesFictifsProvider),
-    ref.watch(journalFictifProvider),
-  ),
-);
-
 final campagnesRepositoryProvider = Provider<CampagnesRepository>(
-  (ref) => ref.watch(campagnesFictivesProvider),
+  (ref) => CampagnesApi(ref.watch(apiProvider)),
 );
 
 final campagnesProvider = FutureProvider.autoDispose<List<Campagne>>((ref) {
@@ -67,7 +55,16 @@ final campagneProvider = FutureProvider.autoDispose.family<Campagne?, String>((
 ) async {
   Timer? relire;
   ref.onDispose(() => relire?.cancel());
-  final campagne = await ref.watch(campagnesRepositoryProvider).trouver(id);
+  final Campagne? campagne;
+  try {
+    campagne = await ref.watch(campagnesRepositoryProvider).trouver(id);
+  } on Exception {
+    // Une coupure n’arrête pas le suivi d’un envoi.
+    if (ref.mounted) {
+      relire = Timer(const Duration(seconds: 10), ref.invalidateSelf);
+    }
+    rethrow;
+  }
   if (!ref.mounted) return campagne;
   final delai = switch (campagne?.etat) {
     EtatCampagne.enCours => const Duration(seconds: 3),

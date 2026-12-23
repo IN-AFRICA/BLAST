@@ -1,18 +1,23 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../api/api.dart';
 import 'auth_service.dart';
 
-/// Session en cours ; null si personne n’est connecté. Gardée en mémoire
-/// seulement : recharger l’application demande de se reconnecter.
+/// Session en cours ; null si personne n’est connecté.
 final sessionProvider = NotifierProvider<SessionController, Session?>(
   SessionController.new,
 );
 
 class SessionController extends Notifier<Session?> {
   @override
-  Session? build() => null;
+  Session? build() {
+    ref.listen(sessionPerdueProvider, (_, _) => state = null);
+    return null;
+  }
 
   AuthService get _service => ref.read(authServiceProvider);
+
+  Future<void> restaurer() async => state = await _service.restaurer();
 
   /// Rend une demande de code si le compte a la double authentification, et
   /// null si la session est ouverte.
