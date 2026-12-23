@@ -193,8 +193,8 @@ class _DialogueUtilisateurState extends ConsumerState<_DialogueUtilisateur> {
     return AlertDialog(
       scrollable: true,
       title: Text(utilisateur?.nom ?? l10n.inviterTitre),
-      content: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
+      content: SizedBox(
+        width: 420,
         child: Form(
           key: _cle,
           child: Column(

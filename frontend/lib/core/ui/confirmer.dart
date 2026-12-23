@@ -23,10 +23,7 @@ Future<bool> confirmer(
       title: Text(titre),
       content: message == null
           ? null
-          : ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Text(message),
-            ),
+          : SizedBox(width: 420, child: Text(message)),
       actionsOverflowButtonSpacing: Espace.xs,
       actions: [
         FilledButton.tonal(

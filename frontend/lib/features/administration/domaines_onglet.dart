@@ -237,8 +237,8 @@ class _DialogueDomaineState extends ConsumerState<_DialogueDomaine> {
     return AlertDialog(
       scrollable: true,
       title: Text(l10n.ajouterDomaine),
-      content: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
+      content: SizedBox(
+        width: 420,
         child: TextField(
           controller: _nom,
           autofocus: true,
@@ -248,6 +248,7 @@ class _DialogueDomaineState extends ConsumerState<_DialogueDomaine> {
           decoration: InputDecoration(
             labelText: l10n.domaine,
             helperText: l10n.domaineAide,
+            helperMaxLines: 2,
             errorText: _erreur,
           ),
         ),

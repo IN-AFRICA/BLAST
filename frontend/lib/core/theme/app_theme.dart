@@ -128,7 +128,9 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         height: 68,
-        labelTextStyle: WidgetStatePropertyAll(text.labelMedium),
+        labelTextStyle: WidgetStatePropertyAll(
+          text.labelMedium!.copyWith(fontSize: 11, letterSpacing: 0),
+        ),
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             color: states.contains(WidgetState.selected)

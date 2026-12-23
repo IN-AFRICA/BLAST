@@ -59,23 +59,20 @@ class _DialogueTestState extends State<_DialogueTest> {
     return AlertDialog(
       scrollable: true,
       title: Text(l10n.envoyerTest),
-      content: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Espace.m,
-        children: [
-          TextField(
-            controller: _adresses,
-            autofocus: true,
-            minLines: 1,
-            maxLines: 5,
-            autocorrect: false,
-            keyboardType: TextInputType.emailAddress,
-            decoration: InputDecoration(
-              labelText: l10n.testAdresses,
-              errorText: _erreur,
-            ),
+      content: SizedBox(
+        width: 420,
+        child: TextField(
+          controller: _adresses,
+          autofocus: true,
+          minLines: 1,
+          maxLines: 5,
+          autocorrect: false,
+          keyboardType: TextInputType.emailAddress,
+          decoration: InputDecoration(
+            labelText: l10n.testAdresses,
+            errorText: _erreur,
           ),
-        ],
+        ),
       ),
       actionsOverflowButtonSpacing: Espace.xs,
       actions: [
@@ -160,8 +157,8 @@ class _DialogueLancementState extends State<_DialogueLancement> {
     return AlertDialog(
       scrollable: true,
       title: Text(l10n.lancerTitre),
-      content: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
+      content: SizedBox(
+        width: 420,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
