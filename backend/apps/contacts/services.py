@@ -35,7 +35,7 @@ def _changer_consentement(contact: Contact, nouveau: dict | None) -> None:
     if actuel and nouveau and all(getattr(actuel, champ) == valeur for champ, valeur in nouveau.items()):
         return
     if actuel:
-        actuel.actuel = False
+        actuel.actuel = None
         actuel.save(update_fields=["actuel"])
     if nouveau:
         Consentement.objects.create(contact=contact, source="Saisie", **nouveau)
@@ -157,10 +157,11 @@ def _ecrire(auteur, contacts: list[Contact], noms_tags: list[list[str]], consent
             Contact.objects.bulk_create(contacts, batch_size=_LOT)
     except IntegrityError:
         raise ErreurMetier("importConcurrent") from None
+    pks = dict(_dans(Contact, "email", [contact.email for contact in contacts], "email", "pk"))
     tags = {tag.nom: tag.pk for tag in _tags({nom for noms in noms_tags for nom in noms})}
     Contact.tags.through.objects.bulk_create(
         [
-            Contact.tags.through(contact_id=contact.pk, tag_id=tags[nom])
+            Contact.tags.through(contact_id=pks[contact.email], tag_id=tags[nom])
             for contact, noms in zip(contacts, noms_tags, strict=True)
             for nom in {nom.strip() for nom in noms if nom.strip()}
         ],
@@ -168,7 +169,7 @@ def _ecrire(auteur, contacts: list[Contact], noms_tags: list[list[str]], consent
     )
     if consentement:
         Consentement.objects.bulk_create(
-            [Consentement(contact=contact, source="Import", **consentement) for contact in contacts],
+            [Consentement(contact_id=pks[contact.email], source="Import", **consentement) for contact in contacts],
             batch_size=_LOT,
         )
     noter(auteur, Action.CONTACTS_IMPORTES, len(contacts))

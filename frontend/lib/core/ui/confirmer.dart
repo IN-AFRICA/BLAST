@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../theme/bouton_styles.dart';
+import '../theme/tokens.dart';
 
 /// Demande confirmation avant une action qui compte, comme ConfirmDialog sur le
 /// site : lancer une campagne, supprimer des contacts. Renvoie vrai si la
@@ -26,6 +27,7 @@ Future<bool> confirmer(
               constraints: const BoxConstraints(maxWidth: 420),
               child: Text(message),
             ),
+      actionsOverflowButtonSpacing: Espace.xs,
       actions: [
         FilledButton.tonal(
           onPressed: () => Navigator.of(context).pop(false),

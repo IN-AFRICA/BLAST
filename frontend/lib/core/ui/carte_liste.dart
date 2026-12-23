@@ -18,7 +18,7 @@ class CarteListe extends StatelessWidget {
   final String detail;
   final String pied;
 
-  /// État affiché au-dessus du titre.
+  /// État affiché à droite du titre.
   final Widget? etiquette;
   final VoidCallback onTap;
 
@@ -33,32 +33,37 @@ class CarteListe extends StatelessWidget {
           child: InkWell(
             onTap: onTap,
             child: Padding(
-              padding: const EdgeInsets.all(Espace.l),
+              padding: const EdgeInsets.all(Espace.m),
               child: Row(
-                spacing: Espace.m,
+                spacing: Espace.s,
                 children: [
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (etiquette case final etiquette?) ...[
-                          etiquette,
-                          const SizedBox(height: Espace.xs),
-                        ],
-                        Text(titre, style: text.titleLarge),
-                        const SizedBox(height: Espace.xs),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: Espace.s,
+                          children: [
+                            Expanded(
+                              child: Text(titre, style: text.titleMedium),
+                            ),
+                            ?etiquette,
+                          ],
+                        ),
+                        const SizedBox(height: Espace.xxs),
                         Text(
                           detail,
-                          maxLines: 3,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: text.bodySmall,
                         ),
-                        const SizedBox(height: Espace.s),
+                        const SizedBox(height: Espace.xs),
                         Text(pied, style: text.titleSmall),
                       ],
                     ),
                   ),
-                  const Icon(Icons.chevron_right),
+                  if (etiquette == null) const Icon(Icons.chevron_right),
                 ],
               ),
             ),

@@ -104,12 +104,6 @@ abstract class AppLocalizations {
   /// **'Blast'**
   String get appTitle;
 
-  /// Phrase sous le nom de l’application, sur l’accueil.
-  ///
-  /// In fr, this message translates to:
-  /// **'La diffusion d’e-mails d’IN AFRICA.'**
-  String get accueilSlogan;
-
   /// No description provided for @parametres.
   ///
   /// In fr, this message translates to:
@@ -121,12 +115,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Langue'**
   String get langue;
-
-  /// No description provided for @langueDescription.
-  ///
-  /// In fr, this message translates to:
-  /// **'Langue de l’interface de Blast, sur cet appareil.'**
-  String get langueDescription;
 
   /// Option qui suit la langue du téléphone ou de l’ordinateur.
   ///
@@ -157,12 +145,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Design system'**
   String get designSystem;
-
-  /// No description provided for @designSystemDescription.
-  ///
-  /// In fr, this message translates to:
-  /// **'Couleurs, textes et composants de l’identité IN AFRICA.'**
-  String get designSystemDescription;
 
   /// No description provided for @accueil.
   ///
@@ -218,23 +200,11 @@ abstract class AppLocalizations {
   /// **'Aucun contact'**
   String get contactsVideTitre;
 
-  /// No description provided for @contactsVideMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vos contacts s’afficheront ici, après un import CSV ou Excel ou un ajout à la main.'**
-  String get contactsVideMessage;
-
   /// No description provided for @segmentsVideTitre.
   ///
   /// In fr, this message translates to:
   /// **'Aucun segment'**
   String get segmentsVideTitre;
-
-  /// No description provided for @segmentsVideMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Un segment regroupe des contacts selon des conditions : secteur, ville, centres d’intérêt.'**
-  String get segmentsVideMessage;
 
   /// No description provided for @campagnesVideTitre.
   ///
@@ -242,35 +212,17 @@ abstract class AppLocalizations {
   /// **'Aucune campagne'**
   String get campagnesVideTitre;
 
-  /// No description provided for @campagnesVideMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vos campagnes s’afficheront ici, du brouillon à l’envoi.'**
-  String get campagnesVideMessage;
-
   /// No description provided for @modelesVideTitre.
   ///
   /// In fr, this message translates to:
   /// **'Aucun modèle'**
   String get modelesVideTitre;
 
-  /// No description provided for @modelesVideMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Un modèle garde l’objet et le contenu d’un message, à réutiliser d’une campagne à l’autre.'**
-  String get modelesVideMessage;
-
   /// No description provided for @statistiquesVideTitre.
   ///
   /// In fr, this message translates to:
   /// **'Aucune statistique'**
   String get statistiquesVideTitre;
-
-  /// No description provided for @statistiquesVideMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les envois, clics, rebonds et désabonnements s’afficheront ici après la première campagne.'**
-  String get statistiquesVideMessage;
 
   /// No description provided for @connexionTitre.
   ///
@@ -341,7 +293,7 @@ abstract class AppLocalizations {
   /// No description provided for @motDePasseOublie.
   ///
   /// In fr, this message translates to:
-  /// **'Mot de passe oublié ? Demandez à un administrateur de Blast de le réinitialiser.'**
+  /// **'Mot de passe oublié ? Contactez un administrateur.'**
   String get motDePasseOublie;
 
   /// No description provided for @compte.
@@ -403,12 +355,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucun résultat'**
   String get aucunResultat;
-
-  /// No description provided for @aucunResultatMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucun contact ne correspond à cette recherche et à ces filtres.'**
-  String get aucunResultatMessage;
 
   /// No description provided for @chargementImpossible.
   ///
@@ -677,13 +623,13 @@ abstract class AppLocalizations {
   /// No description provided for @importFichierAide.
   ///
   /// In fr, this message translates to:
-  /// **'Un contact par ligne, avec les titres des colonnes sur la première ligne. Seule l’adresse e-mail est obligatoire. Pour un classeur Excel, la première feuille est lue.'**
+  /// **'Une ligne par contact, avec les titres des colonnes en premier. Seule l’adresse e-mail est obligatoire.'**
   String get importFichierAide;
 
   /// No description provided for @importFichierLimites.
   ///
   /// In fr, this message translates to:
-  /// **'CSV ou Excel (.xlsx), {mo} Mo et {lignes} lignes au maximum.'**
+  /// **'CSV ou Excel (.xlsx, première feuille), {mo} Mo et {lignes} lignes au maximum.'**
   String importFichierLimites(int mo, int lignes);
 
   /// No description provided for @choisirFichier.
@@ -733,12 +679,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{nom} : {lignes, plural, one{{lignes} ligne} other{{lignes} lignes}}'**
   String fichierLu(String nom, int lignes);
-
-  /// No description provided for @importColonnesAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pour chaque information, choisissez la colonne du fichier qui la contient.'**
-  String get importColonnesAide;
 
   /// No description provided for @nePasImporter.
   ///
@@ -809,7 +749,7 @@ abstract class AppLocalizations {
   /// No description provided for @consentementNonDetail.
   ///
   /// In fr, this message translates to:
-  /// **'Les contacts seront importés, mais aucune campagne ne leur sera envoyée.'**
+  /// **'Aucune campagne ne leur sera envoyée.'**
   String get consentementNonDetail;
 
   /// No description provided for @consentementOui.
@@ -817,12 +757,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Oui, et je peux le prouver'**
   String get consentementOui;
-
-  /// No description provided for @consentementOuiDetail.
-  ///
-  /// In fr, this message translates to:
-  /// **'La même preuve sera enregistrée pour tous les contacts du fichier.'**
-  String get consentementOuiDetail;
 
   /// No description provided for @dateConsentement.
   ///
@@ -926,12 +860,6 @@ abstract class AppLocalizations {
   /// **'{nombre, plural, one{{nombre} contact importé} other{{nombre} contacts importés}}'**
   String importTermine(int nombre);
 
-  /// No description provided for @importAvecConsentement.
-  ///
-  /// In fr, this message translates to:
-  /// **'La preuve est enregistrée sur chaque fiche.'**
-  String get importAvecConsentement;
-
   /// No description provided for @importSansConsentement.
   ///
   /// In fr, this message translates to:
@@ -1009,12 +937,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ce contact ne recevra aucune campagne.'**
   String get contactSansConsentement;
-
-  /// No description provided for @contactAvecConsentement.
-  ///
-  /// In fr, this message translates to:
-  /// **'La preuve sera enregistrée sur la fiche.'**
-  String get contactAvecConsentement;
 
   /// No description provided for @adresseDejaUtilisee.
   ///
@@ -1328,12 +1250,6 @@ abstract class AppLocalizations {
   /// **'Nom du modèle'**
   String get nomModele;
 
-  /// No description provided for @nomModeleAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pour vous repérer, jamais montré aux destinataires.'**
-  String get nomModeleAide;
-
   /// No description provided for @objetMessage.
   ///
   /// In fr, this message translates to:
@@ -1361,7 +1277,7 @@ abstract class AppLocalizations {
   /// No description provided for @variablesAide.
   ///
   /// In fr, this message translates to:
-  /// **'Après une variable, une barre donne le texte à écrire si l’information manque : {exemple}'**
+  /// **'Texte de remplacement si l’information manque : {exemple}'**
   String variablesAide(String exemple);
 
   /// No description provided for @insererVariable.
@@ -1472,23 +1388,11 @@ abstract class AppLocalizations {
   /// **'IN AFRICA. Se désabonner'**
   String get piedMessage;
 
-  /// No description provided for @piedMessageAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'L’émetteur et le lien de désabonnement sont ajoutés à chaque message.'**
-  String get piedMessageAide;
-
   /// No description provided for @champsACorriger.
   ///
   /// In fr, this message translates to:
   /// **'Corrigez les champs signalés.'**
   String get champsACorriger;
-
-  /// No description provided for @modificationsNonEnregistrees.
-  ///
-  /// In fr, this message translates to:
-  /// **'Modifications non enregistrées'**
-  String get modificationsNonEnregistrees;
 
   /// No description provided for @modeleEnregistre.
   ///
@@ -1559,7 +1463,7 @@ abstract class AppLocalizations {
   /// No description provided for @codeAide.
   ///
   /// In fr, this message translates to:
-  /// **'Ouvrez votre application d’authentification et entrez le code à 6 chiffres.'**
+  /// **'Entrez le code à 6 chiffres de votre application d’authentification.'**
   String get codeAide;
 
   /// No description provided for @code.
@@ -1591,18 +1495,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Double authentification'**
   String get doubleAuth;
-
-  /// No description provided for @doubleAuthActive.
-  ///
-  /// In fr, this message translates to:
-  /// **'Un code est demandé à chaque connexion.'**
-  String get doubleAuthActive;
-
-  /// No description provided for @doubleAuthInactive.
-  ///
-  /// In fr, this message translates to:
-  /// **'Protège votre compte même si votre mot de passe est volé.'**
-  String get doubleAuthInactive;
 
   /// No description provided for @doubleAuthCle.
   ///
@@ -1658,23 +1550,11 @@ abstract class AppLocalizations {
   /// **'Exception : client existant'**
   String get exceptionClient;
 
-  /// No description provided for @exceptionClientDetail.
-  ///
-  /// In fr, this message translates to:
-  /// **'Adresse reçue lors d’une vente ou d’une prestation, pour des offres analogues.'**
-  String get exceptionClientDetail;
-
   /// No description provided for @exceptionImpersonnelle.
   ///
   /// In fr, this message translates to:
-  /// **'Exception : adresse d’entreprise impersonnelle'**
+  /// **'Exception : adresse générale (contact@…)'**
   String get exceptionImpersonnelle;
-
-  /// No description provided for @exceptionImpersonnelleDetail.
-  ///
-  /// In fr, this message translates to:
-  /// **'Adresse générale, comme contact@, sans nom de personne.'**
-  String get exceptionImpersonnelleDetail;
 
   /// No description provided for @justification.
   ///
@@ -1715,7 +1595,7 @@ abstract class AppLocalizations {
   /// No description provided for @desabonnerMessage.
   ///
   /// In fr, this message translates to:
-  /// **'À utiliser quand la personne le demande par téléphone ou par courrier. Elle ne recevra plus aucune campagne, et vous ne pourrez pas annuler.'**
+  /// **'Cette personne ne recevra plus aucune campagne. Vous ne pourrez pas annuler.'**
   String get desabonnerMessage;
 
   /// No description provided for @desabonnementEnregistre.
@@ -1729,12 +1609,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Adresses bloquées'**
   String get adressesBloquees;
-
-  /// No description provided for @adressesBloqueesAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ces adresses ne recevront plus aucune campagne, même si le contact est ajouté de nouveau.'**
-  String get adressesBloqueesAide;
 
   /// No description provided for @aucuneAdresseBloquee.
   ///
@@ -1826,12 +1700,6 @@ abstract class AppLocalizations {
   /// **'Nom de la campagne'**
   String get nomCampagne;
 
-  /// No description provided for @nomCampagneAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pour vous seulement : les destinataires ne le voient pas.'**
-  String get nomCampagneAide;
-
   /// No description provided for @modele.
   ///
   /// In fr, this message translates to:
@@ -1843,12 +1711,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Destinataires'**
   String get destinataires;
-
-  /// No description provided for @destinatairesAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Seuls les contacts joignables recevront le message.'**
-  String get destinatairesAide;
 
   /// No description provided for @tousLesContacts.
   ///
@@ -1874,12 +1736,6 @@ abstract class AppLocalizations {
   /// **'Rythme d’envoi'**
   String get rythmeEnvoi;
 
-  /// No description provided for @rythmeEnvoiAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Un envoi progressif protège la réputation de votre domaine.'**
-  String get rythmeEnvoiAide;
-
   /// No description provided for @parLot.
   ///
   /// In fr, this message translates to:
@@ -1903,12 +1759,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Entrez un nombre entre {min} et {max}.'**
   String nombreEntre(String min, String max);
-
-  /// No description provided for @campagneEnregistrerAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Rien ne part avant le lancement.'**
-  String get campagneEnregistrerAide;
 
   /// No description provided for @campagneEnregistree.
   ///
@@ -2045,7 +1895,7 @@ abstract class AppLocalizations {
   /// No description provided for @envoyesLe.
   ///
   /// In fr, this message translates to:
-  /// **'{nombre, plural, =0{Aucun message envoyé} one{{nombre} message envoyé} other{{nombre} messages envoyés}}, lancement le {date}'**
+  /// **'{nombre, plural, =0{Aucun envoi} one{{nombre} envoyé} other{{nombre} envoyés}}, lancée le {date}'**
   String envoyesLe(int nombre, String date);
 
   /// No description provided for @resume.
@@ -2089,12 +1939,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Envoyer un test'**
   String get envoyerTest;
-
-  /// No description provided for @testAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le message part avec les données d’un contact d’exemple. Vérifiez le rendu et les liens.'**
-  String get testAide;
 
   /// No description provided for @testAdresses.
   ///
@@ -2161,12 +2005,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Choisir la date et l’heure'**
   String get choisirDate;
-
-  /// No description provided for @heureAppareil.
-  ///
-  /// In fr, this message translates to:
-  /// **'À l’heure de cet appareil.'**
-  String get heureAppareil;
 
   /// No description provided for @dateFuture.
   ///
@@ -2348,22 +2186,28 @@ abstract class AppLocalizations {
   /// **'Campagnes récentes'**
   String get campagnesRecentes;
 
-  /// No description provided for @periodeMois.
+  /// No description provided for @derniersTrenteJours.
   ///
   /// In fr, this message translates to:
   /// **'30 derniers jours'**
+  String get derniersTrenteJours;
+
+  /// No description provided for @periodeMois.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 jours'**
   String get periodeMois;
 
   /// No description provided for @periodeTrimestre.
   ///
   /// In fr, this message translates to:
-  /// **'90 derniers jours'**
+  /// **'90 jours'**
   String get periodeTrimestre;
 
   /// No description provided for @periodeAnnee.
   ///
   /// In fr, this message translates to:
-  /// **'12 derniers mois'**
+  /// **'12 mois'**
   String get periodeAnnee;
 
   /// No description provided for @tauxClicTitre.
@@ -2371,12 +2215,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Taux de clic par campagne'**
   String get tauxClicTitre;
-
-  /// No description provided for @tauxClicAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Part des messages remis qui ont reçu au moins un clic.'**
-  String get tauxClicAide;
 
   /// No description provided for @clicsSurRemis.
   ///
@@ -2389,12 +2227,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Détail par campagne'**
   String get detailCampagnes;
-
-  /// No description provided for @ouverturesAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les ouvertures sont indicatives : beaucoup de messageries les bloquent ou les faussent. Fiez-vous plutôt aux clics.'**
-  String get ouverturesAide;
 
   /// No description provided for @plaintesASurveiller.
   ///
@@ -2411,7 +2243,7 @@ abstract class AppLocalizations {
   /// No description provided for @plaintesAide.
   ///
   /// In fr, this message translates to:
-  /// **'{taux} des messages remis ont été signalés comme indésirables. Restez sous 0,1 % : à partir de 0,3 %, les messageries bloquent les envois.'**
+  /// **'{taux} des messages remis ont été signalés comme indésirables. Restez sous 0,1 %.'**
   String plaintesAide(String taux);
 
   /// No description provided for @utilisateurs.
@@ -2419,12 +2251,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Utilisateurs'**
   String get utilisateurs;
-
-  /// No description provided for @utilisateursAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Touchez un compte pour changer son rôle ou le désactiver.'**
-  String get utilisateursAide;
 
   /// No description provided for @inviter.
   ///
@@ -2437,18 +2263,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Inviter une personne'**
   String get inviterTitre;
-
-  /// No description provided for @inviterAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Elle recevra un lien pour choisir son mot de passe.'**
-  String get inviterAide;
-
-  /// No description provided for @envoyerInvitation.
-  ///
-  /// In fr, this message translates to:
-  /// **'Envoyer l’invitation'**
-  String get envoyerInvitation;
 
   /// No description provided for @invitationEnvoyee.
   ///
@@ -2473,12 +2287,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Compte actif'**
   String get compteActif;
-
-  /// No description provided for @compteActifAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Un compte désactivé ne peut plus se connecter.'**
-  String get compteActifAide;
 
   /// No description provided for @compteDesactive.
   ///
@@ -2507,19 +2315,19 @@ abstract class AppLocalizations {
   /// No description provided for @roleAdministrateurDetail.
   ///
   /// In fr, this message translates to:
-  /// **'Tout, y compris l’export, les utilisateurs et le journal.'**
+  /// **'Tous les droits'**
   String get roleAdministrateurDetail;
 
   /// No description provided for @roleGestionnaireDetail.
   ///
   /// In fr, this message translates to:
-  /// **'Contacts, segments, modèles, campagnes et statistiques.'**
+  /// **'Contacts et campagnes'**
   String get roleGestionnaireDetail;
 
   /// No description provided for @roleAnalysteDetail.
   ///
   /// In fr, this message translates to:
-  /// **'Statistiques seulement.'**
+  /// **'Statistiques seulement'**
   String get roleAnalysteDetail;
 
   /// No description provided for @domaines.
@@ -2527,12 +2335,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Domaines d’envoi'**
   String get domaines;
-
-  /// No description provided for @domainesAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les messageries vérifient que vos messages viennent bien de votre domaine.'**
-  String get domainesAide;
 
   /// No description provided for @domaine.
   ///
@@ -2543,7 +2345,7 @@ abstract class AppLocalizations {
   /// No description provided for @domaineAide.
   ///
   /// In fr, this message translates to:
-  /// **'Un sous-domaine réservé aux campagnes protège votre adresse habituelle, par exemple news.votredomaine.com.'**
+  /// **'Par exemple : news.votredomaine.com'**
   String get domaineAide;
 
   /// No description provided for @domaineInvalide.
@@ -2585,7 +2387,7 @@ abstract class AppLocalizations {
   /// No description provided for @dnsAide.
   ///
   /// In fr, this message translates to:
-  /// **'Créez ces enregistrements chez l’hébergeur de votre domaine, puis vérifiez. La prise en compte peut demander quelques heures.'**
+  /// **'À créer chez l’hébergeur du domaine. La prise en compte peut demander quelques heures.'**
   String get dnsAide;
 
   /// No description provided for @supprimerDomaineTitre.
@@ -2611,12 +2413,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Journal d’audit'**
   String get journal;
-
-  /// No description provided for @journalAide.
-  ///
-  /// In fr, this message translates to:
-  /// **'Qui a fait quoi, et quand. Le journal ne peut pas être modifié.'**
-  String get journalAide;
 
   /// No description provided for @journalVide.
   ///

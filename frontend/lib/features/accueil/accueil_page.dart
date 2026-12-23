@@ -9,6 +9,7 @@ import '../../core/theme/tokens.dart';
 import '../../core/ui/carte_liste.dart';
 import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etiquette.dart';
+import '../../core/ui/groupe_boutons.dart';
 import '../../l10n/app_localizations.dart';
 import '../campagnes/campagne_libelles.dart';
 import '../campagnes/campagnes_repository.dart';
@@ -16,8 +17,8 @@ import '../statistiques/statistiques_page.dart';
 import '../statistiques/statistiques_repository.dart';
 import '../statistiques/tuiles_bilan.dart';
 
-/// Tableau de bord : ce qu’on peut faire, les campagnes récentes, les chiffres
-/// du mois.
+/// Tableau de bord : ce qu’on peut faire, les chiffres du mois, les campagnes
+/// récentes.
 class AccueilPage extends ConsumerWidget {
   const AccueilPage({super.key});
 
@@ -39,7 +40,13 @@ class AccueilPage extends ConsumerWidget {
       child: Row(
         children: [
           Expanded(child: Text(libelle, style: text.titleLarge)),
-          TextButton(onPressed: ouvrir, child: Text(l10n.toutVoir)),
+          TextButton(
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: Espace.xs),
+            ),
+            onPressed: ouvrir,
+            child: Text(l10n.toutVoir),
+          ),
         ],
       ),
     );
@@ -54,33 +61,30 @@ class AccueilPage extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(l10n.accueilSlogan, style: text.bodyLarge),
-                if (campagnes || contacts) ...[
-                  const SizedBox(height: Espace.m),
-                  Wrap(
-                    spacing: Espace.s,
-                    runSpacing: Espace.s,
-                    children: [
-                      if (campagnes)
-                        FilledButton.icon(
-                          onPressed: () => context.go(Routes.nouvelleCampagne),
-                          icon: const Icon(Icons.add, size: 18),
-                          label: Text(l10n.creerCampagne),
-                        ),
-                      if (contacts)
-                        FilledButton.tonal(
-                          onPressed: () => context.go(Routes.importContacts),
-                          child: Text(l10n.importerContacts),
-                        ),
-                    ],
-                  ),
-                ],
-                titre(l10n.periodeMois, () => context.go(Routes.statistiques)),
+                if (campagnes || contacts)
+                  GroupeBoutons([
+                    if (contacts)
+                      FilledButton.tonalIcon(
+                        onPressed: () => context.go(Routes.importContacts),
+                        icon: const Icon(Icons.upload_file, size: 18),
+                        label: Text(l10n.importerContacts),
+                      ),
+                    if (campagnes)
+                      FilledButton.icon(
+                        onPressed: () => context.go(Routes.nouvelleCampagne),
+                        icon: const Icon(Icons.add, size: 18),
+                        label: Text(l10n.creerCampagne),
+                      ),
+                  ]),
+                titre(
+                  l10n.derniersTrenteJours,
+                  () => context.go(Routes.statistiques),
+                ),
                 switch (ref.watch(statistiquesProvider(Periode.mois))) {
                   AsyncValue(value: final stats?) => Column(
                     children: [
                       AlertePlaintes(stats.total),
-                      TuilesBilan(stats.total),
+                      TuilesBilan(stats.total, essentiel: true),
                     ],
                   ),
                   AsyncValue(isLoading: true) => attente,
@@ -95,9 +99,9 @@ class AccueilPage extends ConsumerWidget {
                     () => context.go(Routes.campagnes),
                   ),
                   switch (ref.watch(campagnesProvider)) {
-                    AsyncValue(value: []) => Text(l10n.campagnesVideMessage),
+                    AsyncValue(value: []) => Text(l10n.campagnesVideTitre),
                     AsyncValue(value: final liste?) => Column(
-                      spacing: Espace.s,
+                      spacing: Espace.xs,
                       children: [
                         for (final c in liste.take(3))
                           CarteListe(

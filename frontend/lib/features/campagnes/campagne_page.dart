@@ -49,6 +49,7 @@ class CampagnePage extends ConsumerWidget {
     final campagne = charge.value;
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 0,
         title: Text(campagne?.nom ?? l10n.campagne),
         actions: [
           if (campagne?.etat == EtatCampagne.brouillon) ...[
@@ -118,7 +119,7 @@ class _Contenu extends StatelessWidget {
               _Etat(c),
               if (c.etat.lancee) ...[
                 TuilesBilan(c.bilan),
-                const SizedBox(height: Espace.m),
+                const SizedBox(height: Espace.s),
               ],
               BlocInfos(l10n.resume, [
                 (l10n.destinataires, cibleDe(c, l10n)),
@@ -145,14 +146,13 @@ class _Contenu extends StatelessWidget {
                   child: ExpansionTile(
                     shape: const Border(),
                     tilePadding: const EdgeInsets.symmetric(
-                      horizontal: Espace.l,
-                      vertical: Espace.xs,
+                      horizontal: Espace.m,
                     ),
                     childrenPadding: const EdgeInsets.fromLTRB(
-                      Espace.l,
+                      Espace.m,
                       0,
-                      Espace.l,
-                      Espace.l,
+                      Espace.m,
+                      Espace.m,
                     ),
                     title: Text(
                       l10n.apercu,
@@ -164,7 +164,7 @@ class _Contenu extends StatelessWidget {
                   ),
                 ),
               if (c.etat.lancee) ...[
-                const SizedBox(height: Espace.m),
+                const SizedBox(height: Espace.s),
                 _Destinataires(c.id),
               ],
             ],
@@ -281,17 +281,17 @@ class _EtatState extends ConsumerState<_Etat> {
     );
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: Espace.m),
+      padding: const EdgeInsets.only(bottom: Espace.s),
       child: Card(
         color: BrandColors.brume,
         child: Padding(
-          padding: const EdgeInsets.all(Espace.l),
+          padding: const EdgeInsets.all(Espace.m),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Etiquette(c.etat.libelle(l10n), ton: c.etat.ton),
               const SizedBox(height: Espace.s),
-              Text(avancementDe(c, context), style: text.titleLarge),
+              Text(avancementDe(c, context), style: text.titleSmall),
               if (c.etat == EtatCampagne.enCours ||
                   c.etat == EtatCampagne.enPause) ...[
                 const SizedBox(height: Espace.s),
@@ -403,7 +403,7 @@ class _DestinatairesState extends ConsumerState<_Destinataires> {
     final demande = (id: widget.campagneId, etat: _etat, page: _page);
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(Espace.l),
+        padding: const EdgeInsets.all(Espace.m),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -448,7 +448,12 @@ class _DestinatairesState extends ConsumerState<_Destinataires> {
                               children: [
                                 Text(envoi.nom, style: text.titleSmall),
                                 if (envoi.nom != envoi.email)
-                                  Text(envoi.email, style: text.bodySmall),
+                                  Text(
+                                    envoi.email,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: text.bodySmall,
+                                  ),
                                 if (_reactions(envoi, l10n) case final r
                                     when r.isNotEmpty)
                                   Text(r, style: text.bodySmall),
@@ -473,7 +478,7 @@ class _DestinatairesState extends ConsumerState<_Destinataires> {
                 ],
               ),
               AsyncValue(isLoading: true) => const Padding(
-                padding: EdgeInsets.all(Espace.l),
+                padding: EdgeInsets.all(Espace.m),
                 child: Center(child: CircularProgressIndicator()),
               ),
               _ => EtatErreur(

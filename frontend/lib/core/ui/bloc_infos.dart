@@ -16,16 +16,16 @@ class BlocInfos extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.only(bottom: Espace.m),
+      padding: const EdgeInsets.only(bottom: Espace.s),
       child: Card(
         child: Padding(
-          padding: const EdgeInsets.all(Espace.l),
+          padding: const EdgeInsets.all(Espace.m),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(titre, style: text.titleLarge),
               for (final (libelle, valeur) in lignes) ...[
-                const SizedBox(height: Espace.s),
+                const SizedBox(height: Espace.xs),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: Espace.m,

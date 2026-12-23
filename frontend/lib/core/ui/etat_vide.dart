@@ -3,20 +3,20 @@ import 'package:flutter/material.dart';
 import '../theme/brand_colors.dart';
 import '../theme/tokens.dart';
 
-/// Écran ou liste sans contenu : dit ce qui s’affichera ici, et propose
-/// l’action pour commencer quand il y en a une.
+/// Écran ou liste sans contenu, avec l’action pour commencer quand il y en a
+/// une.
 class EtatVide extends StatelessWidget {
   const EtatVide({
     super.key,
     required this.icone,
     required this.titre,
-    required this.message,
+    this.message,
     this.action,
   });
 
   final IconData icone;
   final String titre;
-  final String message;
+  final String? message;
   final Widget? action;
 
   @override
@@ -41,12 +41,16 @@ class EtatVide extends StatelessWidget {
                 style: text.headlineSmall,
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: Espace.xs),
-              Text(
-                message,
-                style: text.bodyMedium!.copyWith(color: BrandColors.encreDouce),
-                textAlign: TextAlign.center,
-              ),
+              if (message case final message?) ...[
+                const SizedBox(height: Espace.xs),
+                Text(
+                  message,
+                  style: text.bodyMedium!.copyWith(
+                    color: BrandColors.encreDouce,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
               if (action != null) ...[
                 const SizedBox(height: Espace.l),
                 action!,

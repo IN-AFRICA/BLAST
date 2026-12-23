@@ -387,6 +387,10 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         barrierColor: BrandColors.encre.withValues(alpha: 0.5),
         shape: fenetre,
+        insetPadding: const EdgeInsets.symmetric(
+          horizontal: Espace.m,
+          vertical: Espace.l,
+        ),
         titleTextStyle: text.headlineSmall,
         contentTextStyle: text.bodyLarge!.copyWith(
           color: BrandColors.encre.withValues(alpha: 0.8),

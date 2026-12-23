@@ -13,17 +13,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Blast';
 
   @override
-  String get accueilSlogan => 'IN AFRICA’s email broadcasting.';
-
-  @override
   String get parametres => 'Settings';
 
   @override
   String get langue => 'Language';
-
-  @override
-  String get langueDescription =>
-      'Language of the Blast interface on this device.';
 
   @override
   String get langueAppareil => 'Device language';
@@ -39,10 +32,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get designSystem => 'Design system';
-
-  @override
-  String get designSystemDescription =>
-      'Colours, text and components of the IN AFRICA identity.';
 
   @override
   String get accueil => 'Home';
@@ -72,36 +61,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactsVideTitre => 'No contacts';
 
   @override
-  String get contactsVideMessage =>
-      'Your contacts will appear here once imported from CSV or Excel, or added by hand.';
-
-  @override
   String get segmentsVideTitre => 'No segments';
-
-  @override
-  String get segmentsVideMessage =>
-      'A segment groups contacts by conditions: industry, city, interests.';
 
   @override
   String get campagnesVideTitre => 'No campaigns';
 
   @override
-  String get campagnesVideMessage =>
-      'Your campaigns will appear here, from draft to delivery.';
-
-  @override
   String get modelesVideTitre => 'No templates';
 
   @override
-  String get modelesVideMessage =>
-      'A template keeps a message’s subject and content, ready to reuse in any campaign.';
-
-  @override
   String get statistiquesVideTitre => 'No statistics';
-
-  @override
-  String get statistiquesVideMessage =>
-      'Sends, clicks, bounces and unsubscribes will appear here after the first campaign.';
 
   @override
   String get connexionTitre => 'Sign in';
@@ -139,7 +108,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get motDePasseOublie =>
-      'Forgot your password? Ask a Blast administrator to reset it.';
+      'Forgot your password? Contact an administrator.';
 
   @override
   String get compte => 'Account';
@@ -196,10 +165,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aucunResultat => 'No results';
-
-  @override
-  String get aucunResultatMessage =>
-      'No contact matches this search and these filters.';
 
   @override
   String get chargementImpossible => 'Could not load';
@@ -352,7 +317,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importFichierAide =>
-      'One contact per row, with column titles on the first row. Only the email address is required. For an Excel workbook, the first sheet is read.';
+      'One row per contact, with column titles first. Only the email address is required.';
 
   @override
   String importFichierLimites(int mo, int lignes) {
@@ -364,7 +329,7 @@ class AppLocalizationsEn extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String lignesString = lignesNumberFormat.format(lignes);
 
-    return 'CSV or Excel (.xlsx), up to $moString MB and $lignesString rows.';
+    return 'CSV or Excel (.xlsx, first sheet), up to $moString MB and $lignesString rows.';
   }
 
   @override
@@ -419,10 +384,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get importColonnesAide =>
-      'For each piece of information, choose the file column that contains it.';
-
-  @override
   String get nePasImporter => 'Do not import';
 
   @override
@@ -465,15 +426,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentementNon => 'No, or I don’t know';
 
   @override
-  String get consentementNonDetail =>
-      'Contacts will be imported, but no campaign will be sent to them.';
+  String get consentementNonDetail => 'No campaign will be sent to them.';
 
   @override
   String get consentementOui => 'Yes, and I can prove it';
-
-  @override
-  String get consentementOuiDetail =>
-      'The same proof will be recorded for every contact in the file.';
 
   @override
   String get dateConsentement => 'Date of consent';
@@ -576,9 +532,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get importAvecConsentement => 'The proof is recorded on each contact.';
-
-  @override
   String get importSansConsentement =>
       'Without proof of consent, these contacts will not receive any campaign.';
 
@@ -619,10 +572,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get contactSansConsentement =>
       'This contact will not receive any campaign.';
-
-  @override
-  String get contactAvecConsentement =>
-      'The proof will be recorded on the contact.';
 
   @override
   String get adresseDejaUtilisee => 'Another contact already has this address.';
@@ -813,9 +762,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nomModele => 'Template name';
 
   @override
-  String get nomModeleAide => 'For your reference, never shown to recipients.';
-
-  @override
   String get objetMessage => 'Message subject';
 
   @override
@@ -829,7 +775,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String variablesAide(String exemple) {
-    return 'After a variable, a bar gives the text to use when the information is missing: $exemple';
+    return 'Fallback text when the information is missing: $exemple';
   }
 
   @override
@@ -892,14 +838,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get piedMessage => 'IN AFRICA. Unsubscribe';
 
   @override
-  String get piedMessageAide =>
-      'The sender and the unsubscribe link are added to every message.';
-
-  @override
   String get champsACorriger => 'Fix the highlighted fields.';
-
-  @override
-  String get modificationsNonEnregistrees => 'Unsaved changes';
 
   @override
   String get modeleEnregistre => 'Template saved.';
@@ -937,8 +876,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get codeTitre => 'Verification code';
 
   @override
-  String get codeAide =>
-      'Open your authenticator app and enter the 6 digit code.';
+  String get codeAide => 'Enter the 6 digit code from your authenticator app.';
 
   @override
   String get code => 'Code';
@@ -955,13 +893,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get doubleAuth => 'Two factor authentication';
-
-  @override
-  String get doubleAuthActive => 'A code is required at each sign in.';
-
-  @override
-  String get doubleAuthInactive =>
-      'Protects your account even if your password is stolen.';
 
   @override
   String get doubleAuthCle =>
@@ -993,15 +924,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exceptionClient => 'Exception: existing customer';
 
   @override
-  String get exceptionClientDetail =>
-      'Address received during a sale or service, for similar offers.';
-
-  @override
-  String get exceptionImpersonnelle => 'Exception: generic company address';
-
-  @override
-  String get exceptionImpersonnelleDetail =>
-      'General address, such as contact@, with no personal name.';
+  String get exceptionImpersonnelle => 'Exception: general address (contact@…)';
 
   @override
   String get justification => 'Justification';
@@ -1024,17 +947,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get desabonnerMessage =>
-      'Use this when the person asks by phone or by post. They will no longer receive any campaign, and you cannot undo this.';
+      'This person will no longer receive any campaign. You cannot undo this.';
 
   @override
   String get desabonnementEnregistre => 'Unsubscribe request recorded.';
 
   @override
   String get adressesBloquees => 'Blocked addresses';
-
-  @override
-  String get adressesBloqueesAide =>
-      'These addresses will no longer receive any campaign, even if the contact is added again.';
 
   @override
   String get aucuneAdresseBloquee => 'No blocked addresses';
@@ -1087,17 +1006,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nomCampagne => 'Campaign name';
 
   @override
-  String get nomCampagneAide => 'For you only: recipients do not see it.';
-
-  @override
   String get modele => 'Template';
 
   @override
   String get destinataires => 'Recipients';
-
-  @override
-  String get destinatairesAide =>
-      'Only reachable contacts will receive the message.';
 
   @override
   String get tousLesContacts => 'All contacts';
@@ -1110,10 +1022,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rythmeEnvoi => 'Sending pace';
-
-  @override
-  String get rythmeEnvoiAide =>
-      'Sending gradually protects your domain’s reputation.';
 
   @override
   String get parLot => 'Messages per batch';
@@ -1130,9 +1038,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String nombreEntre(String min, String max) {
     return 'Enter a number between $min and $max.';
   }
-
-  @override
-  String get campagneEnregistrerAide => 'Nothing is sent before you launch.';
 
   @override
   String get campagneEnregistree => 'Campaign saved.';
@@ -1222,9 +1127,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       nombre,
       locale: localeName,
-      other: '$nombreString messages sent',
-      one: '$nombreString message sent',
-      zero: 'No messages sent',
+      other: '$nombreString sent',
+      one: '$nombreString sent',
+      zero: 'None sent',
     );
     return '$_temp0, launched on $date';
   }
@@ -1249,10 +1154,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get envoyerTest => 'Send a test';
-
-  @override
-  String get testAide =>
-      'The message is sent with the details of a sample contact. Check the layout and the links.';
 
   @override
   String get testAdresses => 'Addresses, separated by commas';
@@ -1300,9 +1201,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get choisirDate => 'Choose the date and time';
-
-  @override
-  String get heureAppareil => 'In this device’s time zone.';
 
   @override
   String get dateFuture => 'Choose a date in the future.';
@@ -1409,20 +1307,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get campagnesRecentes => 'Recent campaigns';
 
   @override
-  String get periodeMois => 'Last 30 days';
+  String get derniersTrenteJours => 'Last 30 days';
 
   @override
-  String get periodeTrimestre => 'Last 90 days';
+  String get periodeMois => '30 days';
 
   @override
-  String get periodeAnnee => 'Last 12 months';
+  String get periodeTrimestre => '90 days';
+
+  @override
+  String get periodeAnnee => '12 months';
 
   @override
   String get tauxClicTitre => 'Click rate by campaign';
-
-  @override
-  String get tauxClicAide =>
-      'Share of delivered messages with at least one click.';
 
   @override
   String clicsSurRemis(int nombre, int total) {
@@ -1440,10 +1337,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailCampagnes => 'Details by campaign';
 
   @override
-  String get ouverturesAide =>
-      'Opens are indicative: many mail services block or distort them. Rely on clicks instead.';
-
-  @override
   String get plaintesASurveiller => 'Complaints to watch';
 
   @override
@@ -1451,28 +1344,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String plaintesAide(String taux) {
-    return '$taux of delivered messages were reported as spam. Stay under 0.1%: from 0.3%, mail services block your messages.';
+    return '$taux of delivered messages were reported as spam. Stay under 0.1%.';
   }
 
   @override
   String get utilisateurs => 'Users';
 
   @override
-  String get utilisateursAide =>
-      'Tap an account to change its role or turn it off.';
-
-  @override
   String get inviter => 'Invite';
 
   @override
   String get inviterTitre => 'Invite someone';
-
-  @override
-  String get inviterAide =>
-      'They will receive a link to choose their password.';
-
-  @override
-  String get envoyerInvitation => 'Send invitation';
 
   @override
   String get invitationEnvoyee => 'Invitation sent.';
@@ -1485,9 +1367,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compteActif => 'Account active';
-
-  @override
-  String get compteActifAide => 'A deactivated account can no longer sign in.';
 
   @override
   String get compteDesactive => 'Deactivated';
@@ -1503,29 +1382,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'At least one active administrator must remain.';
 
   @override
-  String get roleAdministrateurDetail =>
-      'Everything, including export, users and the log.';
+  String get roleAdministrateurDetail => 'Full access';
 
   @override
-  String get roleGestionnaireDetail =>
-      'Contacts, segments, templates, campaigns and statistics.';
+  String get roleGestionnaireDetail => 'Contacts and campaigns';
 
   @override
-  String get roleAnalysteDetail => 'Statistics only.';
+  String get roleAnalysteDetail => 'Statistics only';
 
   @override
   String get domaines => 'Sending domains';
 
   @override
-  String get domainesAide =>
-      'Mail services check that your messages really come from your domain.';
-
-  @override
   String get domaine => 'Domain';
 
   @override
-  String get domaineAide =>
-      'A subdomain used only for campaigns protects your usual address, for example news.yourdomain.com.';
+  String get domaineAide => 'For example: news.yourdomain.com';
 
   @override
   String get domaineInvalide =>
@@ -1548,7 +1420,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dnsAide =>
-      'Create these records with your domain host, then verify. It may take a few hours.';
+      'Create these with your domain host. It may take a few hours.';
 
   @override
   String get supprimerDomaineTitre => 'Delete this domain?';
@@ -1562,10 +1434,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journal => 'Audit log';
-
-  @override
-  String get journalAide =>
-      'Who did what, and when. The log cannot be changed.';
 
   @override
   String get journalVide => 'No action of this kind.';

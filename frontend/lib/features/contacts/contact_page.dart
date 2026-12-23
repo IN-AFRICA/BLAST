@@ -28,6 +28,7 @@ class ContactPage extends ConsumerWidget {
     final trouve = ref.watch(contactProvider(id)).value != null;
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 0,
         title: Text(l10n.ficheContact),
         actions: [
           if (trouve) ...[
@@ -140,7 +141,7 @@ class _Fiche extends ConsumerWidget {
     final consentement = contact.consentement;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(Espace.l),
+      padding: const EdgeInsets.all(Espace.m),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: Largeur.texte),
@@ -149,7 +150,7 @@ class _Fiche extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  Initiales(contact.nomAffiche, rayon: 32),
+                  Initiales(contact.nomAffiche, rayon: 28),
                   const SizedBox(width: Espace.m),
                   Expanded(
                     child: Column(
@@ -169,7 +170,7 @@ class _Fiche extends ConsumerWidget {
                 ],
               ),
               if (blocage != null) ...[
-                const SizedBox(height: Espace.l),
+                const SizedBox(height: Espace.m),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -186,7 +187,7 @@ class _Fiche extends ConsumerWidget {
                   ],
                 ),
               ],
-              const SizedBox(height: Espace.l),
+              const SizedBox(height: Espace.m),
               BlocInfos(l10n.activite, [
                 (l10n.entreprise, contact.entreprise),
                 (l10n.poste, contact.poste),

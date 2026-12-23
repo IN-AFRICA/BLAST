@@ -58,7 +58,6 @@ class _ApercuModeleState extends State<ApercuModele> {
       children: [
         Wrap(
           spacing: Espace.xs,
-          runSpacing: Espace.xs,
           children: [
             ChoiceChip(
               label: Text(l10n.contactComplet),
@@ -110,8 +109,6 @@ class _ApercuModeleState extends State<ApercuModele> {
             ),
           ),
         ),
-        const SizedBox(height: Espace.xs),
-        Text(l10n.piedMessageAide, style: text.bodySmall),
       ],
     );
   }

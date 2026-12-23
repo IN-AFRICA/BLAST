@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/routing/routes.dart';
 import '../../core/texte.dart';
-import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/ui/barre_enregistrer.dart';
 import '../../core/ui/champ_suggere.dart';
 import '../../core/ui/garde_modifications.dart';
 import '../../l10n/app_localizations.dart';
@@ -26,6 +26,7 @@ class ContactFormPage extends StatelessWidget {
     final id = this.id;
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 0,
         title: Text(id == null ? l10n.nouveauContact : l10n.modifierContact),
       ),
       body: id == null
@@ -217,126 +218,110 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
     return GardeModifications(
       modifie: _modifie,
       enCours: _enCours,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(Espace.l),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: Largeur.texte),
-            child: Form(
-              key: _cle,
-              onChanged: _noterModification,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _Groupe(l10n.identite, [
-                    TextFormField(
-                      controller: _email,
-                      validator: _validerEmail,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      autocorrect: false,
-                      decoration: InputDecoration(labelText: l10n.email),
-                    ),
-                    simple(_prenom, l10n.prenom),
-                    simple(_nom, l10n.nom),
-                  ]),
-                  _Groupe(l10n.activite, [
-                    simple(_entreprise, l10n.entreprise),
-                    simple(_poste, l10n.poste),
-                    suggere(_secteur, l10n.secteur, choix?.secteurs),
-                    suggere(
-                      _taille,
-                      l10n.tailleEntreprise,
-                      {..._tailles, ...?choix?.tailles}.toList(),
-                    ),
-                    suggere(_categorie, l10n.categorie, choix?.categories),
-                  ]),
-                  _Groupe(l10n.localisation, [
-                    suggere(_ville, l10n.ville, choix?.villes),
-                    suggere(_province, l10n.province, choix?.provinces),
-                    suggere(_pays, l10n.pays, choix?.pays),
-                  ]),
-                  Text(l10n.centresInteret, style: text.titleLarge),
-                  const SizedBox(height: Espace.m),
-                  Wrap(
-                    spacing: Espace.xs,
-                    runSpacing: Espace.xs,
-                    children: [
-                      for (final tag in {...?choix?.tags, ..._tags})
-                        FilterChip(
-                          label: Text(tag),
-                          selected: _tags.contains(tag),
-                          onSelected: (oui) => setState(() {
-                            oui ? _tags.add(tag) : _tags.remove(tag);
-                            _modifie = true;
-                          }),
+      child: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(Espace.m),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: Largeur.texte),
+                  child: Form(
+                    key: _cle,
+                    onChanged: _noterModification,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _Groupe(l10n.identite, [
+                          TextFormField(
+                            controller: _email,
+                            validator: _validerEmail,
+                            keyboardType: TextInputType.emailAddress,
+                            textInputAction: TextInputAction.next,
+                            autocorrect: false,
+                            decoration: InputDecoration(labelText: l10n.email),
+                          ),
+                          simple(_prenom, l10n.prenom),
+                          simple(_nom, l10n.nom),
+                        ]),
+                        _Groupe(l10n.activite, [
+                          simple(_entreprise, l10n.entreprise),
+                          simple(_poste, l10n.poste),
+                          suggere(_secteur, l10n.secteur, choix?.secteurs),
+                          suggere(
+                            _taille,
+                            l10n.tailleEntreprise,
+                            {..._tailles, ...?choix?.tailles}.toList(),
+                          ),
+                          suggere(
+                            _categorie,
+                            l10n.categorie,
+                            choix?.categories,
+                          ),
+                        ]),
+                        _Groupe(l10n.localisation, [
+                          suggere(_ville, l10n.ville, choix?.villes),
+                          suggere(_province, l10n.province, choix?.provinces),
+                          suggere(_pays, l10n.pays, choix?.pays),
+                        ]),
+                        Text(l10n.centresInteret, style: text.titleLarge),
+                        const SizedBox(height: Espace.xs),
+                        Wrap(
+                          spacing: Espace.xs,
+                          children: [
+                            for (final tag in {...?choix?.tags, ..._tags})
+                              FilterChip(
+                                label: Text(tag),
+                                selected: _tags.contains(tag),
+                                onSelected: (oui) => setState(() {
+                                  oui ? _tags.add(tag) : _tags.remove(tag);
+                                  _modifie = true;
+                                }),
+                              ),
+                          ],
                         ),
-                    ],
-                  ),
-                  const SizedBox(height: Espace.m),
-                  TextField(
-                    controller: _nouveauTag,
-                    onSubmitted: (_) => _ajouterTag(),
-                    decoration: InputDecoration(
-                      labelText: l10n.autreCentreInteret,
-                      suffixIcon: Padding(
-                        padding: const EdgeInsets.only(right: Espace.xxs),
-                        child: IconButton(
-                          tooltip: l10n.ajouter,
-                          onPressed: _ajouterTag,
-                          icon: const Icon(Icons.add),
+                        const SizedBox(height: Espace.xs),
+                        TextField(
+                          controller: _nouveauTag,
+                          onSubmitted: (_) => _ajouterTag(),
+                          decoration: InputDecoration(
+                            labelText: l10n.autreCentreInteret,
+                            suffixIcon: Padding(
+                              padding: const EdgeInsets.only(right: Espace.xxs),
+                              child: IconButton(
+                                tooltip: l10n.ajouter,
+                                onPressed: _ajouterTag,
+                                icon: const Icon(Icons.add),
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
+                        // Une preuve enregistrée ne se modifie pas.
+                        if (_initial?.consentement == null) ...[
+                          const SizedBox(height: Espace.l),
+                          Text(
+                            l10n.consentementQuestionContact,
+                            style: text.titleLarge,
+                          ),
+                          const SizedBox(height: Espace.m),
+                          SaisieConsentement(
+                            controller: _consentement,
+                            detailNon: l10n.contactSansConsentement,
+                          ),
+                        ],
+                      ],
                     ),
                   ),
-                  // Une preuve enregistrée ne se modifie pas.
-                  if (_initial?.consentement == null) ...[
-                    const SizedBox(height: Espace.xl),
-                    Text(
-                      l10n.consentementQuestionContact,
-                      style: text.titleLarge,
-                    ),
-                    const SizedBox(height: Espace.m),
-                    SaisieConsentement(
-                      controller: _consentement,
-                      detailNon: l10n.contactSansConsentement,
-                      detailOui: l10n.contactAvecConsentement,
-                    ),
-                  ],
-                  if (_erreur != null) ...[
-                    const SizedBox(height: Espace.m),
-                    Semantics(
-                      liveRegion: true,
-                      child: Text(
-                        _erreur!,
-                        style: text.bodyMedium!.copyWith(
-                          color: BrandColors.cuivre,
-                        ),
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: Espace.xl),
-                  Wrap(
-                    spacing: Espace.s,
-                    runSpacing: Espace.s,
-                    children: [
-                      FilledButton.tonal(
-                        onPressed: _enCours
-                            ? null
-                            : () => Navigator.of(context).maybePop(),
-                        child: Text(l10n.annuler),
-                      ),
-                      FilledButton(
-                        onPressed: _enCours ? null : _enregistrer,
-                        child: Text(l10n.enregistrer),
-                      ),
-                    ],
-                  ),
-                ],
+                ),
               ),
             ),
           ),
-        ),
+          BarreEnregistrer(
+            message: _erreur ?? '',
+            alerte: _erreur != null,
+            onEnregistrer: _enCours ? null : _enregistrer,
+          ),
+        ],
       ),
     );
   }
@@ -352,7 +337,7 @@ class _Groupe extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: Espace.xl),
+      padding: const EdgeInsets.only(bottom: Espace.l),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -365,7 +350,7 @@ class _Groupe extends StatelessWidget {
                   : contraintes.maxWidth;
               return Wrap(
                 spacing: Espace.m,
-                runSpacing: Espace.m,
+                runSpacing: Espace.s,
                 children: [
                   for (final champ in champs)
                     SizedBox(width: largeur, child: champ),

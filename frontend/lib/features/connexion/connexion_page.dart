@@ -245,7 +245,6 @@ class _Panneau extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     return ColoredBox(
       color: BrandColors.encre,
       child: CustomPaint(
@@ -255,16 +254,8 @@ class _Panneau extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const BlastLogo(hauteur: 48, surSombre: true),
               const Spacer(),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 440),
-                child: Text(
-                  l10n.accueilSlogan,
-                  style: Theme.of(context).textTheme.displaySmall!
-                      .copyWith(color: BrandColors.blanc),
-                ),
-              ),
+              const BlastLogo(hauteur: 88, surSombre: true),
               const Spacer(),
               const BrandMark(
                 size: 40,

@@ -30,6 +30,7 @@ class SegmentFormPage extends ConsumerWidget {
     final charge = id == null ? null : ref.watch(segmentProvider(id));
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 0,
         title: Text(id == null ? l10n.nouveauSegment : l10n.modifierSegment),
         actions: [
           if (charge?.value != null) ...[

@@ -45,15 +45,12 @@ class DoubleAuth extends ConsumerWidget {
       clipBehavior: Clip.antiAlias,
       child: SwitchListTile(
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: Espace.l,
+          horizontal: Espace.m,
           vertical: Espace.xs,
         ),
         value: active,
         onChanged: (oui) => _changer(context, ref, oui),
         title: Text(l10n.doubleAuth),
-        subtitle: Text(
-          active ? l10n.doubleAuthActive : l10n.doubleAuthInactive,
-        ),
       ),
     );
   }

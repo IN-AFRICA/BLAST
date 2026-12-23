@@ -46,13 +46,12 @@ class ModelesPage extends ConsumerWidget {
         AsyncValue(value: []) => EtatVide(
           icone: Section.modeles.icone,
           titre: l10n.modelesVideTitre,
-          message: l10n.modelesVideMessage,
           action: FilledButton(onPressed: creer, child: Text(l10n.creerModele)),
         ),
         AsyncValue(value: final modeles?) => ListView.separated(
-          padding: const EdgeInsets.all(Espace.l),
+          padding: const EdgeInsets.all(Espace.m),
           itemCount: modeles.length,
-          separatorBuilder: (_, _) => const SizedBox(height: Espace.m),
+          separatorBuilder: (_, _) => const SizedBox(height: Espace.s),
           itemBuilder: (_, i) => CarteListe(
             titre: modeles[i].nom,
             detail: l10n.objetDuMessage(modeles[i].objet),

@@ -54,12 +54,10 @@ class ParametresPage extends ConsumerWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: Largeur.texte),
           child: ListView(
-            padding: const EdgeInsets.all(Espace.l),
+            padding: const EdgeInsets.all(Espace.m),
             children: [
-              Text(l10n.langue, style: text.headlineSmall),
-              const SizedBox(height: Espace.xxs),
-              Text(l10n.langueDescription, style: text.bodySmall),
-              const SizedBox(height: Espace.m),
+              Text(l10n.langue, style: text.titleLarge),
+              const SizedBox(height: Espace.s),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: Espace.xs),
@@ -87,8 +85,8 @@ class ParametresPage extends ConsumerWidget {
                 ),
               ),
               if (session != null) ...[
-                const SizedBox(height: Espace.xl),
-                Text(l10n.compte, style: text.headlineSmall),
+                const SizedBox(height: Espace.l),
+                Text(l10n.compte, style: text.titleLarge),
                 const SizedBox(height: Espace.xxs),
                 Text(
                   l10n.compteConnecteRole(
@@ -110,18 +108,17 @@ class ParametresPage extends ConsumerWidget {
                 ),
               ],
               if (kDebugMode) ...[
-                const SizedBox(height: Espace.xl),
-                Text(l10n.developpement, style: text.headlineSmall),
+                const SizedBox(height: Espace.l),
+                Text(l10n.developpement, style: text.titleLarge),
                 const SizedBox(height: Espace.m),
                 Card(
                   clipBehavior: Clip.antiAlias,
                   child: ListTile(
                     contentPadding: const EdgeInsets.symmetric(
-                      horizontal: Espace.l,
+                      horizontal: Espace.m,
                       vertical: Espace.xs,
                     ),
                     title: Text(l10n.designSystem),
-                    subtitle: Text(l10n.designSystemDescription),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.push(Routes.designSystem),
                   ),

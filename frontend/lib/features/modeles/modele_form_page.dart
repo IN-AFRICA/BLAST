@@ -30,6 +30,7 @@ class ModeleFormPage extends ConsumerWidget {
     final charge = id == null ? null : ref.watch(modeleProvider(id));
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 0,
         title: Text(id == null ? l10n.nouveauModele : l10n.modifierModele),
         actions: [
           if (charge?.value != null) ...[
@@ -203,8 +204,14 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                   : Column(
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(top: Espace.s),
+                          padding: const EdgeInsets.fromLTRB(
+                            Espace.m,
+                            Espace.s,
+                            Espace.m,
+                            0,
+                          ),
                           child: SegmentedButton<bool>(
+                            expandedInsets: EdgeInsets.zero,
                             segments: [
                               ButtonSegment(
                                 value: false,
@@ -242,11 +249,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
             ),
           ),
           BarreEnregistrer(
-            message: _invalide
-                ? l10n.champsACorriger
-                : _modifie
-                ? l10n.modificationsNonEnregistrees
-                : '',
+            message: _invalide ? l10n.champsACorriger : '',
             alerte: _invalide,
             onEnregistrer: _enCours ? null : _enregistrer,
           ),
@@ -280,10 +283,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
             textInputAction: TextInputAction.next,
             validator: (v) =>
                 (v ?? '').trim().isEmpty ? l10n.champObligatoire : null,
-            decoration: InputDecoration(
-              labelText: l10n.nomModele,
-              helperText: l10n.nomModeleAide,
-            ),
+            decoration: InputDecoration(labelText: l10n.nomModele),
           ),
           const SizedBox(height: Espace.m),
           TextFormField(
@@ -303,7 +303,8 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
             ),
           ),
           const SizedBox(height: Espace.m),
-          Wrap(
+          // Sur une seule ligne, même sur un petit téléphone.
+          Row(
             children: [
               for (final (icone, nom, action) in [
                 (Icons.title, l10n.titre, () => html('<h1>', '</h1>\n')),
@@ -343,9 +344,17 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                   ),
                 ),
               ])
-                IconButton(tooltip: nom, onPressed: action, icon: Icon(icone)),
-              _MenuVariables(
-                onChoisir: (v) => _inserer(_html, _focusHtml, '{{$v}}'),
+                Flexible(
+                  child: IconButton(
+                    tooltip: nom,
+                    onPressed: action,
+                    icon: Icon(icone),
+                  ),
+                ),
+              Flexible(
+                child: _MenuVariables(
+                  onChoisir: (v) => _inserer(_html, _focusHtml, '{{$v}}'),
+                ),
               ),
             ],
           ),

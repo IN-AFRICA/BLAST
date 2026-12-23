@@ -11,7 +11,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
       await lancer(tester);
       expect(find.text('Accueil'), findsOneWidget);
-      expect(find.text('La diffusion d’e-mails d’IN AFRICA.'), findsOneWidget);
+      expect(find.text('Campagnes récentes'), findsOneWidget);
     },
   );
 
@@ -39,6 +39,6 @@ void main() {
 
   testWidgets('Une langue enregistrée s’applique au démarrage', (tester) async {
     await lancer(tester, enregistre: {'langue': 'en'});
-    expect(find.text('IN AFRICA’s email broadcasting.'), findsOneWidget);
+    expect(find.text('Recent campaigns'), findsOneWidget);
   });
 }

@@ -66,7 +66,8 @@ class Contact(models.Model):
 
 class Consentement(models.Model):
     contact = models.ForeignKey(Contact, models.CASCADE, related_name="consentements")
-    actuel = models.BooleanField(default=True)
+    # Null pour une ancienne preuve : MySQL n’a pas de contrainte d’unicité partielle.
+    actuel = models.BooleanField(null=True, default=True)
     base = models.CharField(max_length=24, choices=BaseLegale.choices, default=BaseLegale.CONSENTEMENT)
     date = models.DateField()
     canal = models.CharField(max_length=200, blank=True)
@@ -77,9 +78,7 @@ class Consentement(models.Model):
 
     class Meta:
         db_table = "consents"
-        constraints = [
-            models.UniqueConstraint(fields=["contact"], condition=Q(actuel=True), name="un_consentement_actuel")
-        ]
+        constraints = [models.UniqueConstraint(fields=["contact", "actuel"], name="un_consentement_actuel")]
 
 
 class Suppression(models.Model):

@@ -160,12 +160,10 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
           ? EtatVide(
               icone: Section.contacts.icone,
               titre: l10n.contactsVideTitre,
-              message: l10n.contactsVideMessage,
             )
           : EtatVide(
               icone: Icons.search_off,
               titre: l10n.aucunResultat,
-              message: l10n.aucunResultatMessage,
               action: FilledButton.tonal(
                 onPressed: _effacer,
                 child: Text(l10n.effacerFiltres),

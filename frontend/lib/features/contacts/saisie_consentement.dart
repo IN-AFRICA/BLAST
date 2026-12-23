@@ -73,12 +73,10 @@ class SaisieConsentement extends StatelessWidget {
     super.key,
     required this.controller,
     required this.detailNon,
-    required this.detailOui,
   });
 
   final ConsentementController controller;
   final String detailNon;
-  final String detailOui;
 
   @override
   Widget build(BuildContext context) {
@@ -105,22 +103,18 @@ class SaisieConsentement extends StatelessWidget {
                     children: [
                       for (final (choix, titre, detail) in [
                         (_Choix.non, l10n.consentementNon, detailNon),
-                        (_Choix.oui, l10n.consentementOui, detailOui),
-                        (
-                          _Choix.client,
-                          l10n.exceptionClient,
-                          l10n.exceptionClientDetail,
-                        ),
+                        (_Choix.oui, l10n.consentementOui, null),
+                        (_Choix.client, l10n.exceptionClient, null),
                         (
                           _Choix.impersonnelle,
                           l10n.exceptionImpersonnelle,
-                          l10n.exceptionImpersonnelleDetail,
+                          null,
                         ),
                       ])
                         RadioListTile(
                           value: choix,
                           title: Text(titre),
-                          subtitle: Text(detail),
+                          subtitle: detail == null ? null : Text(detail),
                         ),
                     ],
                   ),

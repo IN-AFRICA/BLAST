@@ -39,16 +39,15 @@ class SegmentsPage extends ConsumerWidget {
         AsyncValue(value: []) => EtatVide(
           icone: Section.segments.icone,
           titre: l10n.segmentsVideTitre,
-          message: l10n.segmentsVideMessage,
           action: FilledButton(
             onPressed: creer,
             child: Text(l10n.creerSegment),
           ),
         ),
         AsyncValue(value: final segments?) => ListView.separated(
-          padding: const EdgeInsets.all(Espace.l),
+          padding: const EdgeInsets.all(Espace.m),
           itemCount: segments.length,
-          separatorBuilder: (_, _) => const SizedBox(height: Espace.m),
+          separatorBuilder: (_, _) => const SizedBox(height: Espace.s),
           itemBuilder: (_, i) => CarteListe(
             titre: segments[i].nom,
             detail: resumer(segments[i].regles, l10n),

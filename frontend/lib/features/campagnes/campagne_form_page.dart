@@ -34,6 +34,7 @@ class CampagneFormPage extends ConsumerWidget {
     final segments = ref.watch(segmentsProvider);
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 0,
         title: Text(id == null ? l10n.nouvelleCampagne : l10n.modifierCampagne),
       ),
       body: switch ((campagne, modeles, segments)) {
@@ -214,11 +215,9 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                               : null,
                           decoration: InputDecoration(
                             labelText: l10n.nomCampagne,
-                            helperText: l10n.nomCampagneAide,
-                            helperMaxLines: 2,
                           ),
                         ),
-                        const SizedBox(height: Espace.l),
+                        const SizedBox(height: Espace.m),
                         DropdownButtonFormField<String>(
                           initialValue: _modele,
                           isExpanded: true,
@@ -241,7 +240,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                             _noter();
                           },
                         ),
-                        const SizedBox(height: Espace.l),
+                        const SizedBox(height: Espace.m),
                         DropdownButtonFormField<String>(
                           initialValue: _segment,
                           isExpanded: true,
@@ -251,7 +250,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                           decoration: InputDecoration(
                             labelText: l10n.destinataires,
                             helperText: audience == null
-                                ? l10n.destinatairesAide
+                                ? null
                                 : l10n.audience(
                                     audience.joignables,
                                     audience.total,
@@ -277,10 +276,8 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                             _noter();
                           },
                         ),
-                        const SizedBox(height: Espace.xl),
+                        const SizedBox(height: Espace.l),
                         Text(l10n.rythmeEnvoi, style: text.titleLarge),
-                        const SizedBox(height: Espace.xs),
-                        Text(l10n.rythmeEnvoiAide, style: text.bodySmall),
                         const SizedBox(height: Espace.m),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -302,9 +299,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
             ),
           ),
           BarreEnregistrer(
-            message: _invalide
-                ? l10n.champsACorriger
-                : l10n.campagneEnregistrerAide,
+            message: _invalide ? l10n.champsACorriger : '',
             alerte: _invalide,
             onEnregistrer: _enCours ? null : _enregistrer,
           ),

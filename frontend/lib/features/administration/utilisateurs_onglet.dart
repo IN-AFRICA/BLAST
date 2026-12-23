@@ -44,7 +44,6 @@ class UtilisateursOnglet extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final moi = ref.watch(sessionProvider)?.email;
     return CadreOnglet(
-      aide: l10n.utilisateursAide,
       action: FilledButton(
         style: BoutonStyles.taille(TailleBouton.petit),
         onPressed: () => _ouvrir(context, ref),
@@ -60,7 +59,7 @@ class UtilisateursOnglet extends ConsumerWidget {
                   clipBehavior: Clip.antiAlias,
                   child: ListTile(
                     contentPadding: const EdgeInsets.symmetric(
-                      horizontal: Espace.l,
+                      horizontal: Espace.m,
                       vertical: Espace.xs,
                     ),
                     title: Text(u.nom),
@@ -202,8 +201,7 @@ class _DialogueUtilisateurState extends ConsumerState<_DialogueUtilisateur> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (utilisateur == null) ...[
-                Text(l10n.inviterAide),
-                const SizedBox(height: Espace.m),
+                const SizedBox(height: Espace.xs),
                 TextFormField(
                   controller: _nom,
                   autofocus: true,
@@ -244,7 +242,6 @@ class _DialogueUtilisateurState extends ConsumerState<_DialogueUtilisateur> {
                   value: _actif,
                   onChanged: (oui) => setState(() => _actif = oui),
                   title: Text(l10n.compteActif),
-                  subtitle: Text(l10n.compteActifAide),
                 ),
                 if (utilisateur.actif)
                   Align(
@@ -280,9 +277,7 @@ class _DialogueUtilisateurState extends ConsumerState<_DialogueUtilisateur> {
         ),
         FilledButton(
           onPressed: _enCours ? null : _valider,
-          child: Text(
-            utilisateur == null ? l10n.envoyerInvitation : l10n.enregistrer,
-          ),
+          child: Text(utilisateur == null ? l10n.inviter : l10n.enregistrer),
         ),
       ],
     );

@@ -27,28 +27,23 @@ class _JournalOngletState extends ConsumerState<JournalOnglet> {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     return CadreOnglet(
-      aide: l10n.journalAide,
+      filtre: FiltreMenu<ActionAudit>(
+        nom: l10n.action,
+        tous: l10n.tous,
+        valeur: _action,
+        choix: ActionAudit.values,
+        libelle: (a) => a.libelle(l10n),
+        onChoisir: (a) => setState(() {
+          _action = a;
+          _page = 0;
+        }),
+      ),
       action: IconButton(
         tooltip: l10n.actualiser,
         onPressed: () => ref.invalidate(journalProvider),
         icon: const Icon(Icons.refresh),
       ),
       contenu: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: FiltreMenu<ActionAudit>(
-            nom: l10n.action,
-            tous: l10n.tous,
-            valeur: _action,
-            choix: ActionAudit.values,
-            libelle: (a) => a.libelle(l10n),
-            onChoisir: (a) => setState(() {
-              _action = a;
-              _page = 0;
-            }),
-          ),
-        ),
-        const SizedBox(height: Espace.s),
         switch (ref.watch(journalProvider((action: _action, page: _page)))) {
           AsyncValue(value: (entrees: _, total: 0)) => Text(l10n.journalVide),
           AsyncValue(value: final journal?) => Column(

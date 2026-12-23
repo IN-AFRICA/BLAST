@@ -4,6 +4,7 @@ from smtplib import SMTPRecipientsRefused, SMTPServerDisconnected
 from unittest.mock import patch
 
 from django.core import mail
+from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.test import override_settings
 from django.utils import timezone
@@ -99,6 +100,25 @@ class CampagnesTest(CampagnePrete):
         with patch.object(services.expedition.Tournee, "envoyer", puis_suspendre):
             campagne = self.lot()
         self.assertEqual((campagne["etat"], campagne["bilan"]["envoyes"]), ("enPause", 1))
+
+    def test_cron_s_arrete_quand_il_n_y_a_rien_a_faire(self):
+        with patch("apps.campaigns.management.commands.moteur.time.sleep") as attendre:
+            call_command("moteur", duree=240)
+            self.lancer()
+            call_command("moteur", duree=30)
+        attendre.assert_not_called()
+        self.assertEqual(len(mail.outbox), 2)
+
+    def test_cron_enchaine_les_lots_proches(self):
+        self.lancer()
+
+        def avancer_l_horloge(_):
+            Campagne.objects.update(prochain_lot_le=timezone.now())
+
+        with patch("apps.campaigns.management.commands.moteur.time.sleep", side_effect=avancer_l_horloge):
+            call_command("moteur", duree=240)
+        self.assertEqual(len(mail.outbox), 5)
+        self.assertEqual(Campagne.objects.get(pk=self.pk).etat, "terminee")
 
     def test_programmation_fige_le_message(self):
         quand = timezone.now() + timedelta(hours=1)

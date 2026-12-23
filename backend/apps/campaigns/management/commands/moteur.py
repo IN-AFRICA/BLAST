@@ -3,33 +3,58 @@ import time
 
 from django.core.management.base import BaseCommand
 from django.db import close_old_connections
+from django.utils import timezone
 
-from apps.campaigns import services
+from apps.accounts.services import nettoyer_sessions
+from apps.campaigns import selectors, services
 
 journal = logging.getLogger(__name__)
 
 
 class Command(BaseCommand):
-    help = "Envoie les campagnes sans Celery ni Redis, pour le développement."
+    help = "Fait partir les campagnes programmées et les lots en attente."
 
     def add_arguments(self, parser):
-        parser.add_argument("--intervalle", type=float, default=2.0)
+        parser.add_argument("--intervalle", type=float, default=2.0, help="Secondes entre deux passages")
+        parser.add_argument(
+            "--duree",
+            type=float,
+            help="Pour cron : s’arrête après ces secondes, ou dès qu’il n’y a plus rien à faire d’ici là",
+        )
 
-    def handle(self, *args, intervalle, **options):
+    def handle(self, *args, intervalle, duree, **options):
+        if duree is None:
+            self.tourner(intervalle)
+        else:
+            self.passer(intervalle, duree)
+
+    def tourner(self, intervalle: float) -> None:
         self.stdout.write("Moteur d’envoi démarré. Ctrl+C pour arrêter.")
         try:
             while True:
-                self.avancer()
+                close_old_connections()
+                try:
+                    self.avancer()
+                except Exception:
+                    journal.exception("Le moteur continue après une erreur")
                 time.sleep(intervalle)
         except KeyboardInterrupt:
             self.stdout.write("Moteur arrêté.")
 
-    def avancer(self):
-        close_old_connections()
-        try:
-            services.demarrer_programmees()
-            for pk in services.campagnes_dues():
-                self.stdout.write(f"Campagne {pk} : envoi d’un lot")
-                services.envoyer_lot(pk)
-        except Exception:
-            journal.exception("Le moteur continue après une erreur")
+    def passer(self, intervalle: float, duree: float) -> None:
+        fin = time.monotonic() + duree
+        nettoyer_sessions()
+        while True:
+            self.avancer()
+            echeance = selectors.prochaine_echeance()
+            if echeance is None:
+                return
+            attente = max(intervalle, (echeance - timezone.now()).total_seconds())
+            if time.monotonic() + attente > fin:
+                return
+            time.sleep(attente)
+
+    def avancer(self) -> None:
+        services.demarrer_programmees()
+        for pk in services.campagnes_dues():
+            services.envoyer_lot(pk)

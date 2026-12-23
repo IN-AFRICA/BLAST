@@ -1,4 +1,4 @@
-from django.db import connection
+from django.db import IntegrityError, connection, transaction
 from django.test.utils import CaptureQueriesContext
 
 from apps.contacts.models import Consentement, Contact, Statut, Suppression
@@ -36,6 +36,10 @@ class ContactsTest(ApiTest):
         self.appeler("put", f"contacts/{contact.pk}", {"email": contact.email, "consentement": PREUVE})
         self.assertEqual(contact.consentements.count(), 2)
         self.assertEqual(contact.consentements.get(actuel=True).texte, "J’accepte")
+        self.appeler("put", f"contacts/{contact.pk}", {"email": contact.email, "consentement": {**PREUVE, "canal": "Site"}})
+        self.assertEqual(contact.consentements.filter(actuel=None).count(), 2)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Consentement.objects.create(contact=contact, date="2026-01-01", texte="Double")
 
     def test_le_desabonnement_survit_a_la_suppression(self):
         contact = self.creer_contact("a@test.example")
@@ -97,6 +101,11 @@ class ImportTest(ApiTest):
         self.assertEqual([tag.nom for tag in neuf.tags.all()], ["Emploi"])
         self.assertEqual(neuf.consentements.get().source, "Import")
         self.assertEqual(Contact.objects.get(email="bloque@test.example").statut, "plainte")
+
+    def test_tags_proches_restent_distincts(self):
+        lignes = [{"numero": 2, "email": "a@test.example", "tags": ["Événements", "evenements", "EVENEMENTS"]}]
+        self.appeler("post", "contacts/import", {"lignes": lignes, "consentement": None, "simulation": False})
+        self.assertEqual(Contact.objects.get().tags.count(), 3)
 
     def test_deux_mille_lignes(self):
         lignes = [{"numero": i, "email": f"c{i}@test.example", "tags": ["T"]} for i in range(2000)]

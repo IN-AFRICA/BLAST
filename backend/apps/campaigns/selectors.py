@@ -1,6 +1,6 @@
-from datetime import timedelta
+from datetime import datetime, timedelta
 
-from django.db.models import Count, Q, QuerySet
+from django.db.models import Count, Min, Q, QuerySet
 from django.utils import timezone
 
 from apps.segments import selectors as segments
@@ -55,6 +55,14 @@ def bilans(campagnes) -> dict[int, dict[str, int]]:
 
 def campagnes() -> QuerySet[Campagne]:
     return Campagne.objects.select_related("modele", "segment")
+
+
+def prochaine_echeance() -> datetime | None:
+    echeances = Campagne.objects.aggregate(
+        depart=Min("programmee_pour", filter=Q(etat=Etat.PROGRAMMEE)),
+        lot=Min("prochain_lot_le", filter=Q(etat=Etat.EN_COURS)),
+    )
+    return min(filter(None, echeances.values()), default=None)
 
 
 def destinataires(campagne: Campagne, etat: str = "") -> QuerySet[Destinataire]:

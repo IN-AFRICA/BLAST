@@ -28,7 +28,6 @@ class DomainesOnglet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     return CadreOnglet(
-      aide: l10n.domainesAide,
       action: FilledButton(
         style: BoutonStyles.taille(TailleBouton.petit),
         onPressed: () => _ajouter(context, ref),
@@ -118,7 +117,7 @@ class _CarteState extends ConsumerState<_Carte> {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(Espace.l),
+        padding: const EdgeInsets.all(Espace.m),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -249,7 +248,6 @@ class _DialogueDomaineState extends ConsumerState<_DialogueDomaine> {
           decoration: InputDecoration(
             labelText: l10n.domaine,
             helperText: l10n.domaineAide,
-            helperMaxLines: 3,
             errorText: _erreur,
           ),
         ),

@@ -29,18 +29,16 @@ class _StatistiquesPageState extends ConsumerState<StatistiquesPage> {
     final text = Theme.of(context).textTheme;
     final statistiques = ref.watch(statistiquesProvider(_periode));
 
-    Widget carte(String titre, String aide, Widget contenu) => Padding(
-      padding: const EdgeInsets.only(top: Espace.m),
+    Widget carte(String titre, Widget contenu) => Padding(
+      padding: const EdgeInsets.only(top: Espace.s),
       child: Card(
         child: Padding(
-          padding: const EdgeInsets.all(Espace.l),
+          padding: const EdgeInsets.all(Espace.m),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(titre, style: text.titleLarge),
-              const SizedBox(height: Espace.xxs),
-              Text(aide, style: text.bodySmall),
-              const SizedBox(height: Espace.m),
+              const SizedBox(height: Espace.s),
               contenu,
             ],
           ),
@@ -53,22 +51,22 @@ class _StatistiquesPageState extends ConsumerState<StatistiquesPage> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-              Espace.m,
-              Espace.m,
-              Espace.m,
-              Espace.xs,
-            ),
-            child: Wrap(
-              spacing: Espace.xs,
-              children: [
-                for (final periode in Periode.values)
-                  ChoiceChip(
-                    label: Text(periode.libelle(l10n)),
-                    selected: periode == _periode,
-                    onSelected: (_) => setState(() => _periode = periode),
-                  ),
-              ],
+            padding: const EdgeInsets.fromLTRB(Espace.m, Espace.s, Espace.m, 0),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: SegmentedButton<Periode>(
+                expandedInsets: EdgeInsets.zero,
+                showSelectedIcon: false,
+                segments: [
+                  for (final periode in Periode.values)
+                    ButtonSegment(
+                      value: periode,
+                      label: Text(periode.libelle(l10n)),
+                    ),
+                ],
+                selected: {_periode},
+                onSelectionChanged: (v) => setState(() => _periode = v.single),
+              ),
             ),
           ),
           Expanded(
@@ -76,7 +74,6 @@ class _StatistiquesPageState extends ConsumerState<StatistiquesPage> {
               AsyncValue(value: (total: _, campagnes: [])) => EtatVide(
                 icone: Section.statistiques.icone,
                 titre: l10n.statistiquesVideTitre,
-                message: l10n.statistiquesVideMessage,
               ),
               AsyncValue(value: final stats?) => SingleChildScrollView(
                 padding: const EdgeInsets.all(Espace.m),
@@ -88,16 +85,8 @@ class _StatistiquesPageState extends ConsumerState<StatistiquesPage> {
                       children: [
                         AlertePlaintes(stats.total),
                         TuilesBilan(stats.total),
-                        carte(
-                          l10n.tauxClicTitre,
-                          l10n.tauxClicAide,
-                          TauxClic(stats.campagnes),
-                        ),
-                        carte(
-                          l10n.detailCampagnes,
-                          l10n.ouverturesAide,
-                          _Tableau(stats.campagnes),
-                        ),
+                        carte(l10n.tauxClicTitre, TauxClic(stats.campagnes)),
+                        carte(l10n.detailCampagnes, _Detail(stats.campagnes)),
                       ],
                     ),
                   ),
@@ -178,6 +167,92 @@ class AlertePlaintes extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Tableau quand la place le permet ; sur téléphone, les chiffres de chaque
+/// campagne sous son nom.
+class _Detail extends StatelessWidget {
+  const _Detail(this.campagnes);
+
+  final List<Campagne> campagnes;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, contraintes) => contraintes.maxWidth >= Largeur.tablette
+        ? _Tableau(campagnes)
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, campagne) in campagnes.indexed) ...[
+                if (i > 0) const Divider(height: Espace.l),
+                _Chiffres(campagne),
+              ],
+            ],
+          ),
+  );
+}
+
+class _Chiffres extends StatelessWidget {
+  const _Chiffres(this.campagne);
+
+  final Campagne campagne;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final bilan = campagne.bilan;
+
+    Widget ligne(String libelle, int valeur) => MergeSemantics(
+      child: Row(
+        spacing: Espace.xs,
+        children: [
+          Expanded(
+            child: Text(
+              libelle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: text.bodySmall,
+            ),
+          ),
+          Text(nombre(context, valeur), style: text.titleSmall),
+        ],
+      ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Espace.xxs,
+      children: [
+        Text(campagne.nom, style: text.titleSmall),
+        Row(
+          spacing: Espace.l,
+          children: [
+            Expanded(
+              child: Column(
+                spacing: Espace.xxs,
+                children: [
+                  ligne(l10n.statEnvoyes, bilan.envoyes),
+                  ligne(l10n.statClics, bilan.cliques),
+                  ligne(l10n.statOuvertures, bilan.ouverts),
+                ],
+              ),
+            ),
+            Expanded(
+              child: Column(
+                spacing: Espace.xxs,
+                children: [
+                  ligne(l10n.statDesabonnements, bilan.desabonnes),
+                  ligne(l10n.statRebonds, bilan.rebonds),
+                  ligne(l10n.statPlaintes, bilan.plaintes),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

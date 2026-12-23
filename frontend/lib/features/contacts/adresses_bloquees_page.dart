@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/texte.dart';
 import '../../core/theme/bouton_styles.dart';
+import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
@@ -50,6 +51,7 @@ class _AdressesBloqueesPageState extends ConsumerState<AdressesBloqueesPage> {
     final bloquees = ref.watch(adressesBloqueesProvider(_page));
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 0,
         title: Text(l10n.adressesBloquees),
         actions: [
           FilledButton(
@@ -64,10 +66,9 @@ class _AdressesBloqueesPageState extends ConsumerState<AdressesBloqueesPage> {
         AsyncValue(value: (adresses: _, total: 0)) => EtatVide(
           icone: Icons.block,
           titre: l10n.aucuneAdresseBloquee,
-          message: l10n.adressesBloqueesAide,
         ),
         AsyncValue(value: final liste?) => ListView(
-          padding: const EdgeInsets.all(Espace.m),
+          padding: const EdgeInsets.symmetric(horizontal: Espace.m),
           children: [
             Center(
               child: ConstrainedBox(
@@ -75,13 +76,8 @@ class _AdressesBloqueesPageState extends ConsumerState<AdressesBloqueesPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      l10n.adressesBloqueesAide,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: Espace.s),
                     for (final adresse in liste.adresses) ...[
-                      const Divider(),
+                      if (adresse != liste.adresses.first) const Divider(),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: Espace.s),
                         child: Row(
@@ -90,7 +86,8 @@ class _AdressesBloqueesPageState extends ConsumerState<AdressesBloqueesPage> {
                             Expanded(
                               child: Text(
                                 adresse.email,
-                                style: Theme.of(context).textTheme.bodyMedium,
+                                style: Theme.of(context).textTheme.bodySmall!
+                                    .copyWith(color: BrandColors.encre),
                               ),
                             ),
                             Etiquette(

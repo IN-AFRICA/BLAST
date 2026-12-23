@@ -1,5 +1,4 @@
 from django.db import models
-from django.db.models import Q
 
 from apps.contacts.models import Contact
 from apps.segments.models import Segment
@@ -68,9 +67,7 @@ class Destinataire(models.Model):
         ordering = ["id"]
         constraints = [
             models.UniqueConstraint(fields=["campagne", "email"], name="un_envoi_par_adresse"),
-            models.UniqueConstraint(
-                fields=["campagne", "contact"], condition=Q(contact__isnull=False), name="un_envoi_par_contact"
-            ),
+            models.UniqueConstraint(fields=["campagne", "contact"], name="un_envoi_par_contact"),
         ]
         indexes = [models.Index(fields=["campagne", "etat", "id"], name="destinataire_file")]
 

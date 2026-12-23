@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/routing/routes.dart';
 import '../../../core/theme/brand_colors.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/ui/groupe_boutons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../contact_libelles.dart';
 import '../contacts_repository.dart';
@@ -184,7 +185,6 @@ class _ImportPageState extends ConsumerState<ImportPage> {
           child: SaisieConsentement(
             controller: _consentement,
             detailNon: l10n.consentementNonDetail,
-            detailOui: l10n.consentementOuiDetail,
           ),
         ),
         [
@@ -210,12 +210,9 @@ class _ImportPageState extends ConsumerState<ImportPage> {
       ),
       _Etape.termine => (
         l10n.importTermine(rapport!.nouveaux),
-        Text(
-          (_consentement.base != null)
-              ? l10n.importAvecConsentement
-              : l10n.importSansConsentement,
-          style: text.bodyMedium,
-        ),
+        _consentement.base != null
+            ? const SizedBox.shrink()
+            : Text(l10n.importSansConsentement, style: text.bodyMedium),
         [
           FilledButton.tonal(
             onPressed: _recommencer,
@@ -230,7 +227,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
     };
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.importerContacts)),
+      appBar: AppBar(titleSpacing: 0, title: Text(l10n.importerContacts)),
       body: Column(
         children: [
           SizedBox(
@@ -241,7 +238,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
             child: SingleChildScrollView(
               // Chaque étape s’ouvre en haut.
               key: ValueKey(_etape),
-              padding: const EdgeInsets.all(Espace.l),
+              padding: const EdgeInsets.all(Espace.m),
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: Largeur.texte),
@@ -258,7 +255,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
                         ),
                       const SizedBox(height: Espace.xxs),
                       Text(titre, style: text.headlineSmall),
-                      const SizedBox(height: Espace.l),
+                      const SizedBox(height: Espace.m),
                       contenu,
                       if (_erreur != null) ...[
                         const SizedBox(height: Espace.m),
@@ -272,12 +269,8 @@ class _ImportPageState extends ConsumerState<ImportPage> {
                           ),
                         ),
                       ],
-                      const SizedBox(height: Espace.xl),
-                      Wrap(
-                        spacing: Espace.s,
-                        runSpacing: Espace.s,
-                        children: boutons,
-                      ),
+                      const SizedBox(height: Espace.l),
+                      GroupeBoutons(boutons),
                     ],
                   ),
                 ),
@@ -373,9 +366,7 @@ class _Colonnes extends StatelessWidget {
           l10n.fichierLu(nomFichier, tableau.lignes.length),
           style: text.titleMedium,
         ),
-        const SizedBox(height: Espace.xxs),
-        Text(l10n.importColonnesAide, style: text.bodySmall),
-        const SizedBox(height: Espace.l),
+        const SizedBox(height: Espace.m),
         LayoutBuilder(
           builder: (context, contraintes) {
             final deux = contraintes.maxWidth >= 520;
@@ -432,7 +423,7 @@ class _Rapport extends StatelessWidget {
       children: [
         Card(
           child: Padding(
-            padding: const EdgeInsets.all(Espace.l),
+            padding: const EdgeInsets.all(Espace.m),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [

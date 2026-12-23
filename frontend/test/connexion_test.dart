@@ -110,9 +110,6 @@ void main() {
     await tester.enterText(find.byType(TextField), '123456');
     await tester.tap(find.text('Activer'));
     await attendre(tester);
-    expect(
-      find.text('Un code est demandé à chaque connexion.'),
-      findsOneWidget,
-    );
+    expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
   });
 }

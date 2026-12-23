@@ -55,16 +55,10 @@ if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3":
         "transaction_mode": "IMMEDIATE",
         "init_command": "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;",
     }
+elif DATABASES["default"]["ENGINE"] == "django.db.backends.mysql":
+    DATABASES["default"]["OPTIONS"] = {"charset": "utf8mb4"}
+    DATABASES["default"]["TEST"] = {"CHARSET": "utf8mb4", "COLLATION": "utf8mb4_bin"}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-REDIS_URL = env("REDIS_URL", default="")
-if REDIS_URL:
-    CACHES = {
-        "default": {
-            "BACKEND": "django.core.cache.backends.redis.RedisCache",
-            "LOCATION": REDIS_URL,
-        }
-    }
 
 LANGUAGE_CODE = "fr"
 TIME_ZONE = "Africa/Lubumbashi"
@@ -135,19 +129,3 @@ DOMAINE_RETOURS = env("DOMAINE_RETOURS", default="")
 SERVEUR_IP = env("SERVEUR_IP", default="192.0.2.10")
 DKIM_SELECTEUR = env("DKIM_SELECTEUR", default="blast")
 DKIM_CLE_PUBLIQUE = env("DKIM_CLE_PUBLIQUE", default="")
-
-CELERY_BROKER_URL = REDIS_URL
-CELERY_TASK_IGNORE_RESULT = True
-CELERY_TIMEZONE = TIME_ZONE
-CELERY_TASK_ROUTES = {"apps.campaigns.tasks.*": {"queue": "envoi"}}
-CELERY_BEAT_SCHEDULE = {
-    "avancer-campagnes": {
-        "task": "apps.campaigns.tasks.avancer_campagnes",
-        "schedule": 10.0,
-        "options": {"expires": 10},
-    },
-    "nettoyer-sessions": {
-        "task": "apps.accounts.tasks.nettoyer_sessions",
-        "schedule": 24 * 3600.0,
-    },
-}

@@ -63,7 +63,6 @@ class _DialogueTestState extends State<_DialogueTest> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Espace.m,
         children: [
-          Text(l10n.testAide),
           TextField(
             controller: _adresses,
             autofocus: true,
@@ -78,6 +77,7 @@ class _DialogueTestState extends State<_DialogueTest> {
           ),
         ],
       ),
+      actionsOverflowButtonSpacing: Espace.xs,
       actions: [
         FilledButton.tonal(
           onPressed: () => Navigator.of(context).pop(),
@@ -214,17 +214,18 @@ class _DialogueLancementState extends State<_DialogueLancement> {
                       : dateEtHeure(context, quand),
                 ),
               ),
-              const SizedBox(height: Espace.xs),
-              Text(
-                _erreur ?? l10n.heureAppareil,
-                style: text.bodySmall!.copyWith(
-                  color: _erreur == null ? null : BrandColors.cuivre,
+              if (_erreur case final erreur?) ...[
+                const SizedBox(height: Espace.xs),
+                Text(
+                  erreur,
+                  style: text.bodySmall!.copyWith(color: BrandColors.cuivre),
                 ),
-              ),
+              ],
             ],
           ],
         ),
       ),
+      actionsOverflowButtonSpacing: Espace.xs,
       actions: [
         FilledButton.tonal(
           onPressed: () => Navigator.of(context).pop(),

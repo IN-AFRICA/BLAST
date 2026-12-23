@@ -30,7 +30,7 @@ python manage.py runserver
 python manage.py moteur
 ```
 
-Le moteur envoie les campagnes sans Redis ni Celery. En développement, aucun e-mail ne part : les messages sont écrits dans `backend/courriels/`, y compris les liens d’invitation. La base est un fichier SQLite.
+Le moteur fait partir les campagnes. En développement, aucun e-mail ne part : les messages sont écrits dans `backend/courriels/`, y compris les liens d’invitation. La base est un fichier SQLite.
 
 La documentation de l’API est sur http://localhost:8000/api/docs.
 
@@ -42,9 +42,25 @@ python manage.py test apps --settings=config.settings.test
 
 ## Production
 
-Réglages `config.settings.prod`, variables décrites dans `.env.example`. Il faut PostgreSQL, Redis, un serveur mail, et :
+Réglages `config.settings.prod`, variables décrites dans `.env.example`. Il faut MariaDB 10.5 ou plus, ou PostgreSQL.
+
+Avec MariaDB, une seule fois, avant de créer les tables :
 
 ```
-celery -A config worker -Q celery,envoi -l info
-celery -A config beat -l info
+ALTER DATABASE `nom_de_la_base` CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
 ```
+
+Puis :
+
+```
+python manage.py migrate
+python manage.py createcachetable
+```
+
+Les envois sont lancés par cron toutes les 5 minutes. La commande enchaîne les lots pendant 4 minutes au plus, et s’arrête aussitôt s’il n’y a rien à envoyer :
+
+```
+*/5 * * * * cd /chemin/backend && /chemin/python manage.py moteur --duree 240
+```
+
+Une campagne lancée ou programmée part donc avec 5 minutes de retard au plus.

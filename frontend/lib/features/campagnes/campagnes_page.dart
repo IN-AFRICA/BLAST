@@ -39,16 +39,15 @@ class CampagnesPage extends ConsumerWidget {
         AsyncValue(value: []) => EtatVide(
           icone: Section.campagnes.icone,
           titre: l10n.campagnesVideTitre,
-          message: l10n.campagnesVideMessage,
           action: FilledButton(
             onPressed: creer,
             child: Text(l10n.creerCampagne),
           ),
         ),
         AsyncValue(value: final campagnes?) => ListView.separated(
-          padding: const EdgeInsets.all(Espace.l),
+          padding: const EdgeInsets.all(Espace.m),
           itemCount: campagnes.length,
-          separatorBuilder: (_, _) => const SizedBox(height: Espace.m),
+          separatorBuilder: (_, _) => const SizedBox(height: Espace.s),
           itemBuilder: (context, i) {
             final campagne = campagnes[i];
             return CarteListe(

@@ -36,17 +36,17 @@ class AdministrationPage extends StatelessWidget {
   }
 }
 
-/// Mise en page commune des onglets : une phrase et une action, puis le
-/// contenu.
+/// Mise en page commune des onglets : une action, puis le contenu.
 class CadreOnglet extends StatelessWidget {
   const CadreOnglet({
     super.key,
-    required this.aide,
+    this.filtre,
     required this.action,
     required this.contenu,
   });
 
-  final String aide;
+  /// À gauche de l’action.
+  final Widget? filtre;
   final Widget action;
   final List<Widget> contenu;
 
@@ -61,18 +61,10 @@ class CadreOnglet extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
-                spacing: Espace.m,
-                children: [
-                  Expanded(
-                    child: Text(
-                      aide,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ),
-                  action,
-                ],
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [filtre ?? const SizedBox.shrink(), action],
               ),
-              const SizedBox(height: Espace.m),
+              const SizedBox(height: Espace.s),
               ...contenu,
             ],
           ),

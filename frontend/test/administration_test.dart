@@ -73,14 +73,14 @@ void main() {
       find.byType(TextFormField).last,
       'analyse@blast.example',
     );
-    await tester.tap(find.text('Envoyer l’invitation'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Inviter').last);
     await attendre(tester);
     expect(find.text('Un compte utilise déjà cette adresse.'), findsOneWidget);
     await tester.enterText(
       find.byType(TextFormField).last,
       'nouveau@blast.example',
     );
-    await tester.tap(find.text('Envoyer l’invitation'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Inviter').last);
     await attendre(tester);
     expect(find.text('Nouveau Compte'), findsOneWidget);
 

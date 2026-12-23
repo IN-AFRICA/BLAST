@@ -76,7 +76,7 @@ void main() {
     await tester.tap(find.text('Statistiques'));
     await attendre(tester);
     expect(find.text('Lettre d’information n° 2'), findsNWidgets(2));
-    await tester.tap(find.text('30 derniers jours'));
+    await tester.tap(find.text('30 jours'));
     await attendre(tester);
     expect(find.text('Lettre d’information n° 2'), findsNothing);
     expect(find.text('Lettre d’information n° 3'), findsNWidgets(2));
