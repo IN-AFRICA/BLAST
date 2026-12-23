@@ -25,7 +25,9 @@ def code() -> dict[str, bytes]:
     fichiers = {}
     for nom in filter(None, noms.split("\0")):
         chemin = PurePosixPath(nom)
-        if chemin.name in ECARTES or "tests" in chemin.parts or not (RACINE / nom).is_file():
+        if chemin.name in ECARTES or chemin.suffix == ".md" or "tests" in chemin.parts:
+            continue
+        if not (RACINE / nom).is_file():
             continue
         fichiers[nom] = (RACINE / nom).read_bytes().replace(b"\r\n", b"\n")
     return fichiers
