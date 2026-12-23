@@ -12,28 +12,35 @@ import '../../core/ui/garde_modifications.dart';
 import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import 'apercu_modele.dart';
+import 'blocs/bloc_message.dart';
+import 'blocs/blocs_controller.dart';
+import 'blocs/editeur_blocs.dart';
+import 'editeur_html.dart';
 import 'insertion.dart';
+import 'menu_variables.dart';
 import 'modele.dart';
 import 'modeles_repository.dart';
 import 'variables.dart';
 
-/// Création d’un modèle, ou modification quand [id] est donné.
+/// Modification du modèle [id], ou création à partir de [depart].
 class ModeleFormPage extends ConsumerWidget {
-  const ModeleFormPage({super.key, this.id});
+  const ModeleFormPage({super.key, this.id, this.depart});
 
   final String? id;
+  final String? depart;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final id = this.id;
-    final charge = id == null ? null : ref.watch(modeleProvider(id));
+    final demande = id == null ? departProvider(depart!) : modeleProvider(id);
+    final charge = ref.watch(demande);
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
         title: Text(id == null ? l10n.nouveauModele : l10n.modifierModele),
         actions: [
-          if (charge?.value != null) ...[
+          if (id != null && charge.value != null) ...[
             IconButton(
               tooltip: l10n.supprimer,
               onPressed: () => supprimerAvecAccord(
@@ -41,7 +48,7 @@ class ModeleFormPage extends ConsumerWidget {
                 titre: l10n.supprimerModeleTitre,
                 message: l10n.supprimerModeleMessage,
                 supprimer: () =>
-                    ref.read(modelesRepositoryProvider).supprimer(id!),
+                    ref.read(modelesRepositoryProvider).supprimer(id),
                 succes: l10n.modeleSupprime,
                 apres: () {
                   ref.invalidate(modelesProvider);
@@ -54,19 +61,17 @@ class ModeleFormPage extends ConsumerWidget {
           ],
         ],
       ),
-      body: charge == null
-          ? const _Formulaire(null)
-          : Chargement(
-              charge,
-              squelette: const SqueletteFormulaire(),
-              onReessayer: () => ref.invalidate(modeleProvider(id!)),
-              contenu: _Formulaire.new,
-              absent: EtatVide(
-                icone: Icons.article_outlined,
-                titre: l10n.modeleIntrouvable,
-                message: l10n.modeleIntrouvableMessage,
-              ),
-            ),
+      body: Chargement(
+        charge,
+        squelette: const SqueletteFormulaire(),
+        onReessayer: () => ref.invalidate(demande),
+        contenu: _Formulaire.new,
+        absent: EtatVide(
+          icone: Icons.article_outlined,
+          titre: l10n.modeleIntrouvable,
+          message: l10n.modeleIntrouvableMessage,
+        ),
+      ),
     );
   }
 }
@@ -74,8 +79,8 @@ class ModeleFormPage extends ConsumerWidget {
 class _Formulaire extends ConsumerStatefulWidget {
   const _Formulaire(this.modele);
 
-  /// Null pour une création.
-  final Modele? modele;
+  /// Sans id pour une création.
+  final Modele modele;
 
   @override
   ConsumerState<_Formulaire> createState() => _FormulaireState();
@@ -83,21 +88,35 @@ class _Formulaire extends ConsumerStatefulWidget {
 
 class _FormulaireState extends ConsumerState<_Formulaire> {
   final _cle = GlobalKey<FormState>();
-  late final _nom = TextEditingController(text: widget.modele?.nom);
-  late final _objet = TextEditingController(text: widget.modele?.objet);
-  late final _html = TextEditingController(text: widget.modele?.html);
+  late final _nom = TextEditingController(text: widget.modele.nom);
+  late final _objet = TextEditingController(text: widget.modele.objet);
+  late final _html = TextEditingController(text: widget.modele.html);
   final _focusObjet = FocusNode();
-  final _focusHtml = FocusNode();
 
-  /// Sur petit écran, l’aperçu remplace le contenu.
+  /// Null quand le message s’écrit en HTML.
+  BlocsController? _blocs;
+
   bool _apercu = false;
   bool _enCours = false;
   bool _invalide = false;
 
   bool get _modifie =>
-      _nom.text != (widget.modele?.nom ?? '') ||
-      _objet.text != (widget.modele?.objet ?? '') ||
-      _html.text != (widget.modele?.html ?? '');
+      _nom.text != widget.modele.nom ||
+      _objet.text != widget.modele.objet ||
+      switch ((_blocs, widget.modele.blocs)) {
+        (final blocs?, final avant?) =>
+          ecrireBlocs(blocs.blocs) != ecrireBlocs(avant),
+        (null, null) => _html.text != widget.modele.html,
+        _ => true,
+      };
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.modele.blocs case final blocs?) {
+      _blocs = BlocsController(blocs)..addListener(_noter);
+    }
+  }
 
   @override
   void dispose() {
@@ -105,26 +124,17 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
     _objet.dispose();
     _html.dispose();
     _focusObjet.dispose();
-    _focusHtml.dispose();
+    _blocs?.dispose();
     super.dispose();
   }
 
-  void _inserer(
-    TextEditingController controleur,
-    FocusNode focus,
-    String avant, [
-    String apres = '',
-    String defaut = '',
-  ]) {
+  void _noter() => setState(() {});
+
+  void _inserer(String variable) {
     setState(
-      () => controleur.value = entourer(
-        controleur.value,
-        avant: avant,
-        apres: apres,
-        defaut: defaut,
-      ),
+      () => _objet.value = entourer(_objet.value, avant: '{{$variable}}'),
     );
-    focus.requestFocus();
+    _focusObjet.requestFocus();
   }
 
   String? _validerVariables(String? valeur) {
@@ -140,15 +150,16 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
   Future<void> _enregistrer() async {
     if (_enCours) return;
     final erreurs = _cle.currentState!.validateGranularly();
+    final correct = erreurs.isEmpty && (_blocs?.correct ?? true);
     setState(() {
-      _invalide = erreurs.isNotEmpty;
+      _invalide = !correct;
       if (_invalide) _apercu = false;
     });
-    if (erreurs.isNotEmpty) {
+    if (!correct) {
       // Après le retour éventuel de l’aperçu au contenu.
       await WidgetsBinding.instance.endOfFrame;
-      if (erreurs.first.mounted) {
-        await Scrollable.ensureVisible(erreurs.first.context, alignment: 0.2);
+      if (erreurs.firstOrNull case final champ? when champ.mounted) {
+        await Scrollable.ensureVisible(champ.context, alignment: 0.2);
       }
       return;
     }
@@ -161,10 +172,11 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
           .read(modelesRepositoryProvider)
           .enregistrer(
             Modele(
-              id: widget.modele?.id ?? '',
+              id: widget.modele.id,
               nom: _nom.text.trim(),
               objet: _objet.text.trim(),
               html: _html.text,
+              blocs: _blocs?.blocs,
             ),
           );
       if (!mounted) return;
@@ -179,79 +191,101 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
+  Future<void> _passerEnHtml(BlocsController blocs) async {
     final l10n = AppLocalizations.of(context);
-    return GardeModifications(
-      modifie: _modifie,
-      enCours: _enCours,
-      child: Column(
-        children: [
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, contraintes) =>
-                  contraintes.maxWidth >= Largeur.moyen
-                  ? Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(child: _defilant(_contenu(l10n))),
-                        VerticalDivider(color: BrandColors.encreTrait),
-                        Expanded(child: _defilant(_rendu())),
-                      ],
-                    )
-                  : Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(
-                            Espace.m,
-                            Espace.s,
-                            Espace.m,
-                            0,
-                          ),
-                          child: SegmentedButton<bool>(
-                            expandedInsets: EdgeInsets.zero,
-                            segments: [
-                              ButtonSegment(
-                                value: false,
-                                label: Text(l10n.contenu),
-                              ),
-                              ButtonSegment(
-                                value: true,
-                                label: Text(l10n.apercu),
-                              ),
-                            ],
-                            selected: {_apercu},
-                            showSelectedIcon: false,
-                            onSelectionChanged: (v) {
-                              // Referme le clavier, sinon il cache l’aperçu.
-                              FocusScope.of(context).unfocus();
-                              setState(() => _apercu = v.single);
-                            },
-                          ),
+    final messages = ScaffoldMessenger.of(context);
+    final oui = await confirmer(
+      context,
+      titre: l10n.passerEnHtmlTitre,
+      message: l10n.passerEnHtmlMessage,
+      action: l10n.passerEnHtml,
+    );
+    if (!oui || !mounted) return;
+    try {
+      final html = await ref
+          .read(modelesRepositoryProvider)
+          .rendre(blocs.blocs);
+      if (!mounted) return;
+      setState(() {
+        _html.text = html;
+        _blocs = null;
+      });
+      // L’éditeur l’écoute encore jusqu’à la prochaine image.
+      WidgetsBinding.instance.addPostFrameCallback((_) => blocs.dispose());
+    } on Exception {
+      messages.showSnackBar(SnackBar(content: Text(l10n.operationImpossible)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => GardeModifications(
+    modifie: _modifie,
+    enCours: _enCours,
+    child: Column(
+      children: [
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, contraintes) =>
+                _blocs == null && contraintes.maxWidth >= Largeur.moyen
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: _contenu()),
+                      VerticalDivider(
+                        width: traitFin,
+                        color: BrandColors.encreTrait,
+                      ),
+                      Expanded(child: _rendu()),
+                    ],
+                  )
+                : Column(
+                    children: [
+                      _bascule(),
+                      Expanded(
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            // Gardé en place : il porte la validation.
+                            Offstage(offstage: _apercu, child: _contenu()),
+                            if (_apercu) _rendu(),
+                          ],
                         ),
-                        Expanded(
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              // Gardé en place : il porte la validation.
-                              Offstage(
-                                offstage: _apercu,
-                                child: _defilant(_contenu(l10n)),
-                              ),
-                              if (_apercu) _defilant(_rendu()),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-            ),
+                      ),
+                    ],
+                  ),
           ),
-          BarreEnregistrer(
-            message: _invalide ? l10n.champsACorriger : '',
-            alerte: _invalide,
-            onEnregistrer: _enCours ? null : _enregistrer,
-          ),
-        ],
+        ),
+        BarreEnregistrer(
+          message: _invalide
+              ? AppLocalizations.of(context).champsACorriger
+              : '',
+          alerte: _invalide,
+          onEnregistrer: _enCours ? null : _enregistrer,
+        ),
+      ],
+    ),
+  );
+
+  Widget _bascule() {
+    final l10n = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Espace.m, Espace.s, Espace.m, 0),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: SegmentedButton<bool>(
+          expandedInsets: EdgeInsets.zero,
+          segments: [
+            ButtonSegment(value: false, label: Text(l10n.contenu)),
+            ButtonSegment(value: true, label: Text(l10n.apercu)),
+          ],
+          selected: {_apercu},
+          showSelectedIcon: false,
+          onSelectionChanged: (v) {
+            // Referme le clavier, sinon il cache l’aperçu.
+            FocusScope.of(context).unfocus();
+            setState(() => _apercu = v.single);
+          },
+        ),
       ),
     );
   }
@@ -261,163 +295,91 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
     child: enfant,
   );
 
-  Widget _rendu() => ApercuModele(objet: _objet.text, html: _html.text);
+  Widget _rendu() {
+    final blocs = _blocs;
+    if (blocs == null) {
+      return _defilant(ApercuModele(objet: _objet.text, html: _html.text));
+    }
+    final demande = renduProvider(ecrireBlocs(blocs.blocs));
+    return _defilant(
+      Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: Largeur.texte),
+          child: Consumer(
+            builder: (context, ref, _) => Chargement(
+              ref.watch(demande),
+              squelette: const SqueletteInfos(lignes: 6),
+              onReessayer: () => ref.invalidate(demande),
+              contenu: (html) => ApercuModele(objet: _objet.text, html: html),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
-  Widget _contenu(AppLocalizations l10n) {
-    final text = Theme.of(context).textTheme;
-    void changer(String _) => setState(() => _invalide = false);
-    void html(String avant, String apres, [String? defaut]) =>
-        _inserer(_html, _focusHtml, avant, apres, defaut ?? l10n.votreTexte);
+  Widget _contenu() {
+    final l10n = AppLocalizations.of(context);
+    void changer() => setState(() => _invalide = false);
 
+    final champs = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Espace.m,
+      children: [
+        TextFormField(
+          controller: _nom,
+          onChanged: (_) => changer(),
+          textInputAction: TextInputAction.next,
+          validator: (v) =>
+              (v ?? '').trim().isEmpty ? l10n.champObligatoire : null,
+          decoration: InputDecoration(labelText: l10n.nomModele),
+        ),
+        TextFormField(
+          controller: _objet,
+          focusNode: _focusObjet,
+          onChanged: (_) => changer(),
+          textInputAction: TextInputAction.next,
+          validator: _validerVariables,
+          decoration: InputDecoration(
+            labelText: l10n.objetMessage,
+            suffixIcon: Padding(
+              padding: const EdgeInsets.only(right: Espace.xxs),
+              child: MenuVariables(onChoisir: _inserer),
+            ),
+          ),
+        ),
+      ],
+    );
+    final blocs = _blocs;
     return Form(
       key: _cle,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const SizedBox(height: Espace.xs),
-          TextFormField(
-            controller: _nom,
-            onChanged: changer,
-            textInputAction: TextInputAction.next,
-            validator: (v) =>
-                (v ?? '').trim().isEmpty ? l10n.champObligatoire : null,
-            decoration: InputDecoration(labelText: l10n.nomModele),
-          ),
-          const SizedBox(height: Espace.m),
-          TextFormField(
-            controller: _objet,
-            focusNode: _focusObjet,
-            onChanged: changer,
-            textInputAction: TextInputAction.next,
-            validator: _validerVariables,
-            decoration: InputDecoration(
-              labelText: l10n.objetMessage,
-              suffixIcon: Padding(
-                padding: const EdgeInsets.only(right: Espace.xxs),
-                child: _MenuVariables(
-                  onChoisir: (v) => _inserer(_objet, _focusObjet, '{{$v}}'),
+      child: blocs == null
+          ? _defilant(
+              Padding(
+                padding: const EdgeInsets.only(top: Espace.xs),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: Espace.m,
+                  children: [
+                    champs,
+                    EditeurHtml(
+                      controleur: _html,
+                      onChange: changer,
+                      validator: _validerVariables,
+                    ),
+                  ],
                 ),
               ),
-            ),
-          ),
-          const SizedBox(height: Espace.m),
-          // Sur une seule ligne, même sur un petit téléphone.
-          Row(
-            children: [
-              for (final (icone, nom, action) in [
-                (Icons.title, l10n.titre, () => html('<h1>', '</h1>\n')),
-                (Icons.notes, l10n.paragraphe, () => html('<p>', '</p>\n')),
-                (
-                  Icons.format_bold,
-                  l10n.gras,
-                  () => html('<strong>', '</strong>'),
-                ),
-                (
-                  Icons.format_list_bulleted,
-                  l10n.liste,
-                  () => html('<ul>\n  <li>', '</li>\n</ul>\n'),
-                ),
-                (
-                  Icons.link,
-                  l10n.lien,
-                  () => html('<a href="https://">', '</a>'),
-                ),
-                (
-                  Icons.smart_button_outlined,
-                  l10n.bouton,
-                  () => html(
-                    '<p><a href="https://" style="display: inline-block; '
-                        'padding: 12px 24px; background-color: #004AAD; '
-                        'color: #FFFFFF; text-decoration: none">',
-                    '</a></p>\n',
-                  ),
-                ),
-                (
-                  Icons.image_outlined,
-                  l10n.image,
-                  () => html(
-                    '<img src="https://" alt="',
-                    '" style="max-width: 100%">\n',
-                    l10n.descriptionImage,
-                  ),
-                ),
-              ])
-                Flexible(
-                  child: IconButton(
-                    tooltip: nom,
-                    onPressed: action,
-                    icon: Icon(icone),
-                  ),
-                ),
-              Flexible(
-                child: _MenuVariables(
-                  onChoisir: (v) => _inserer(_html, _focusHtml, '{{$v}}'),
-                ),
+            )
+          : EditeurBlocs(
+              controleur: blocs,
+              enTete: champs,
+              signaler: _invalide,
+              pied: TextButton(
+                onPressed: () => _passerEnHtml(blocs),
+                child: Text(l10n.passerEnHtml),
               ),
-            ],
-          ),
-          const SizedBox(height: Espace.xs),
-          TextFormField(
-            controller: _html,
-            focusNode: _focusHtml,
-            onChanged: changer,
-            validator: _validerVariables,
-            minLines: 12,
-            maxLines: null,
-            keyboardType: TextInputType.multiline,
-            autocorrect: false,
-            style: text.bodySmall!.copyWith(color: BrandColors.encre),
-            decoration: InputDecoration(
-              labelText: l10n.contenuHtml,
-              alignLabelWithHint: true,
-              helperText: l10n.variablesAide('{{prenom|à vous}}'),
-              helperMaxLines: 3,
-              errorMaxLines: 2,
             ),
-          ),
-        ],
-      ),
     );
   }
-}
-
-class _MenuVariables extends StatelessWidget {
-  const _MenuVariables({required this.onChoisir});
-
-  /// Reçoit le nom de la variable, sans accolades.
-  final ValueChanged<String> onChoisir;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return MenuAnchor(
-      consumeOutsideTap: true,
-      menuChildren: [
-        for (final variable in Variable.values)
-          MenuItemButton(
-            onPressed: () => onChoisir(variable.name),
-            child: Text(variable._libelle(l10n)),
-          ),
-      ],
-      builder: (context, menu, _) => IconButton(
-        tooltip: l10n.insererVariable,
-        onPressed: () => menu.isOpen ? menu.close() : menu.open(),
-        icon: const Icon(Icons.data_object),
-      ),
-    );
-  }
-}
-
-extension on Variable {
-  String _libelle(AppLocalizations l10n) => switch (this) {
-    Variable.prenom => l10n.prenom,
-    Variable.nom => l10n.nom,
-    Variable.entreprise => l10n.entreprise,
-    Variable.poste => l10n.poste,
-    Variable.secteur => l10n.secteur,
-    Variable.ville => l10n.ville,
-    Variable.province => l10n.province,
-    Variable.pays => l10n.pays,
-    Variable.email => l10n.email,
-  };
 }

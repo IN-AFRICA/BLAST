@@ -56,25 +56,29 @@ class _ApercuModeleState extends State<ApercuModele> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Wrap(
-          spacing: Espace.xs,
-          children: [
-            ChoiceChip(
-              label: Text(l10n.contactComplet),
-              selected: _contact == _complet,
-              onSelected: (_) => setState(() => _contact = _complet),
-            ),
-            ChoiceChip(
-              label: Text(l10n.contactIncomplet),
-              selected: _contact == _incomplet,
-              onSelected: (_) => setState(() => _contact = _incomplet),
-            ),
-            FilterChip(
-              label: Text(l10n.versionTexte),
-              selected: _texte,
-              onSelected: (oui) => setState(() => _texte = oui),
-            ),
-          ],
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
+            spacing: Espace.xs,
+            children: [
+              ChoiceChip(
+                label: Text(l10n.contactComplet),
+                selected: _contact == _complet,
+                onSelected: (_) => setState(() => _contact = _complet),
+              ),
+              ChoiceChip(
+                label: Text(l10n.contactIncomplet),
+                selected: _contact == _incomplet,
+                onSelected: (_) => setState(() => _contact = _incomplet),
+              ),
+              FilterChip(
+                label: Text(l10n.versionTexte),
+                selected: _texte,
+                onSelected: (oui) => setState(() => _texte = oui),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: Espace.m),
         DecoratedBox(

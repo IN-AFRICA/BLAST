@@ -1,12 +1,14 @@
 from datetime import datetime, timedelta
+from enum import StrEnum
 
-from django.db.models import Count, Min, Q, QuerySet
+from django.db.models import Count, F, Min, Q, QuerySet, Value
+from django.db.models.functions import Coalesce
 from django.utils import timezone
 
 from apps.segments import selectors as segments
 from apps.segments.regles import TOUS
 
-from .models import Campagne, Destinataire, Etat, EtatEnvoi
+from .models import Campagne, Destinataire, Etat, EtatEnvoi, Evenement
 
 _PARTIS = Q(etat__in=[EtatEnvoi.ENVOYE, EtatEnvoi.REBOND])
 _BILAN = {
@@ -72,10 +74,41 @@ def destinataires(campagne: Campagne, etat: str = "") -> QuerySet[Destinataire]:
     return requete.filter(etat=etat) if etat else requete
 
 
+def _lancees(jours: int) -> QuerySet[Campagne]:
+    return campagnes().filter(lancee_le__gte=timezone.now() - timedelta(days=jours))
+
+
 def statistiques(jours: int) -> dict:
-    lancees = list(
-        campagnes().filter(lancee_le__gte=timezone.now() - timedelta(days=jours)).order_by("-lancee_le")
-    )
+    lancees = list(_lancees(jours).order_by("-lancee_le"))
     par_campagne = bilans(lancees)
     total = {cle: sum(b[cle] for b in par_campagne.values()) for cle in BILAN_VIDE}
     return {"total": total, "campagnes": lancees, "bilans": par_campagne}
+
+
+class Axe(StrEnum):
+    PROVINCE = "province"
+    PAYS = "pays"
+    SECTEUR = "secteur"
+    CATEGORIE = "categorie"
+    SEGMENT = "segment"
+
+
+def comparaison(jours: int, axe: Axe) -> list[dict]:
+    champ = "campagne__segment_nom" if axe == Axe.SEGMENT else f"contact__{axe}"
+    lignes = (
+        Destinataire.objects.filter(campagne__in=_lancees(jours).values("pk"))
+        .order_by()
+        .values(valeur=Coalesce(F(champ), Value("")))
+        .annotate(**_BILAN)
+        .order_by("-envoyes", "valeur")
+    )
+    return [{"valeur": ligne.pop("valeur"), "bilan": ligne} for ligne in lignes]
+
+
+def historique(contact_pk: int) -> QuerySet[Evenement]:
+    evenements = Evenement.objects.filter(destinataire__contact=contact_pk)
+    return evenements.select_related("destinataire__campagne", "lien").order_by("-date", "-id")
+
+
+def bilan_contact(contact_pk: int) -> dict[str, int]:
+    return Destinataire.objects.filter(contact=contact_pk).aggregate(**_BILAN)

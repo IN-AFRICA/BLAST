@@ -31,6 +31,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get developpement => 'Development';
 
   @override
+  String get confidentialite => 'Privacy';
+
+  @override
   String get designSystem => 'Design system';
 
   @override
@@ -1320,18 +1323,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tauxClicTitre => 'Click rate by campaign';
 
   @override
-  String clicsSurRemis(int nombre, int total) {
-    final intl.NumberFormat nombreNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String nombreString = nombreNumberFormat.format(nombre);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    return '$nombreString of $totalString delivered messages';
-  }
-
-  @override
   String get detailCampagnes => 'Details by campaign';
 
   @override
@@ -1539,4 +1530,293 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lienEnvoye => 'Link sent';
+
+  @override
+  String get comparaison => 'Comparison';
+
+  @override
+  String get comparerPar => 'Compare by';
+
+  @override
+  String get mesure => 'Measure';
+
+  @override
+  String get segment => 'Segment';
+
+  @override
+  String nombreSur(int nombre, int total) {
+    final intl.NumberFormat nombreNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String nombreString = nombreNumberFormat.format(nombre);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$nombreString of $totalString';
+  }
+
+  @override
+  String get historique => 'History';
+
+  @override
+  String get aucunMessageRecu => 'No message received';
+
+  @override
+  String get statRecus => 'Received';
+
+  @override
+  String get evenementEnvoye => 'Message sent';
+
+  @override
+  String get evenementOuvert => 'Message opened';
+
+  @override
+  String get evenementClique => 'Link opened';
+
+  @override
+  String get evenementConsulte => 'Document viewed';
+
+  @override
+  String get evenementRebond => 'Message bounced';
+
+  @override
+  String get evenementPlainte => 'Marked as spam';
+
+  @override
+  String get evenementDesabonne => 'Unsubscribed';
+
+  @override
+  String get messageVide => 'Blank message';
+
+  @override
+  String get messageHtml => 'HTML';
+
+  @override
+  String get copierModele => 'Copy a template';
+
+  @override
+  String get ajouterBloc => 'Add a block';
+
+  @override
+  String get ajouterApres => 'Add after';
+
+  @override
+  String get blocSupprime => 'Block deleted.';
+
+  @override
+  String get retablir => 'Undo';
+
+  @override
+  String get monter => 'Move up';
+
+  @override
+  String get descendre => 'Move down';
+
+  @override
+  String get dupliquer => 'Duplicate';
+
+  @override
+  String get texte => 'Text';
+
+  @override
+  String get imageEtTexte => 'Image and text';
+
+  @override
+  String get separateur => 'Line';
+
+  @override
+  String get espace => 'Space';
+
+  @override
+  String get italique => 'Italic';
+
+  @override
+  String get adresseLien => 'Link address';
+
+  @override
+  String get lienInvalide =>
+      'Enter a full address, for example https://inafrica.tech.';
+
+  @override
+  String get texteBouton => 'Button text';
+
+  @override
+  String get texteBoutonManquant => 'Enter the button text.';
+
+  @override
+  String get variableIncorrecte => 'A variable is misspelled.';
+
+  @override
+  String get documentAChoisir => 'Choose a document.';
+
+  @override
+  String get ouvrirDocument => 'Open the document';
+
+  @override
+  String get aGauche => 'Left';
+
+  @override
+  String get auCentre => 'Center';
+
+  @override
+  String get aDroite => 'Right';
+
+  @override
+  String get imageAGauche => 'Image on the left';
+
+  @override
+  String get imageADroite => 'Image on the right';
+
+  @override
+  String get petit => 'Small';
+
+  @override
+  String get moyen => 'Medium';
+
+  @override
+  String get grand => 'Large';
+
+  @override
+  String get choisirImage => 'Choose an image';
+
+  @override
+  String get changerImage => 'Change the image';
+
+  @override
+  String get imageRefusee =>
+      'This image could not be added. Choose a PNG or JPEG file.';
+
+  @override
+  String get fichierTropLourd => 'This file is over 10 MB.';
+
+  @override
+  String get passerEnHtml => 'Switch to HTML';
+
+  @override
+  String get passerEnHtmlTitre => 'Switch to HTML?';
+
+  @override
+  String get passerEnHtmlMessage =>
+      'You will no longer be able to edit this message with blocks.';
+
+  @override
+  String get documents => 'Documents';
+
+  @override
+  String get document => 'Document';
+
+  @override
+  String get documentsVideTitre => 'No documents';
+
+  @override
+  String get documentsVideMessage =>
+      'A confidential document is never e-mailed: its recipients open it with a code.';
+
+  @override
+  String get ajouterDocument => 'Add a document';
+
+  @override
+  String get modifierDocument => 'Edit the document';
+
+  @override
+  String get nomDocument => 'Document name';
+
+  @override
+  String get disponibleJusquau => 'Available until';
+
+  @override
+  String get retirerDate => 'Remove the date';
+
+  @override
+  String get sansLimite => 'No limit';
+
+  @override
+  String get fichierAChoisir => 'Choose a file.';
+
+  @override
+  String get documentRefuse =>
+      'This file is not accepted. Choose a PDF, an image or a recent Office document.';
+
+  @override
+  String get envoiFichier => 'Uploading the file';
+
+  @override
+  String ajouteLe(String date) {
+    return 'Added on $date';
+  }
+
+  @override
+  String lecteursSur(int lecteurs, int total) {
+    final intl.NumberFormat lecteursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String lecteursString = lecteursNumberFormat.format(lecteurs);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      lecteurs,
+      locale: localeName,
+      other: '$lecteursString people',
+      one: '$lecteursString person',
+    );
+    return 'Opened by $_temp0 of $totalString';
+  }
+
+  @override
+  String get expire => 'Expired';
+
+  @override
+  String get documentExpire =>
+      'This document has expired: its recipients can no longer open it.';
+
+  @override
+  String get fichier => 'File';
+
+  @override
+  String get taille => 'Size';
+
+  @override
+  String get ajoute => 'Added on';
+
+  @override
+  String kilooctets(String nombre) {
+    return '$nombre KB';
+  }
+
+  @override
+  String megaoctets(String nombre) {
+    return '$nombre MB';
+  }
+
+  @override
+  String get copierLien => 'Copy the link';
+
+  @override
+  String get consultations => 'Views';
+
+  @override
+  String get supprimerDocumentTitre => 'Delete this document?';
+
+  @override
+  String get supprimerDocumentMessage =>
+      'The file will be erased and links already sent will stop working.';
+
+  @override
+  String get documentSupprime => 'Document deleted.';
+
+  @override
+  String get documentIntrouvable => 'Document not found';
+
+  @override
+  String get auditDocumentAjoute => 'Document added';
+
+  @override
+  String get auditDocumentModifie => 'Document edited';
+
+  @override
+  String get auditDocumentSupprime => 'Document deleted';
+
+  @override
+  String get auditDocumentConsulte => 'Document viewed';
 }

@@ -1,0 +1,34 @@
+Blast is the tool IN AFRICA uses to write to its contacts by e-mail and follow the results of each campaign.
+
+Access is limited to the team: an administrator creates your account. You cannot sign up from the app.
+
+Contacts
+• Detailed records, search and filters
+• CSV and Excel import, with address checks
+• Proof of consent and history for each person
+
+Messages
+• Block editor: headings, text, images, buttons
+• Ready-made templates
+• Personalisation with name, company or city
+• Preview before sending
+
+Campaigns
+• Segments by location, industry or interests
+• Test sending, immediate or scheduled sending
+• Pause and resume at any time
+
+Results
+• Clicks, opens, bounces and unsubscriptions
+• Comparison by province, country, industry, category or segment
+
+Confidential documents
+• Shared through a personal link, protected by a code
+• List of the people who viewed the document
+
+Security
+• Two-factor authentication
+• Permissions based on each person’s role
+• Unsubscribe link in every message
+
+Blast is available in French and English.

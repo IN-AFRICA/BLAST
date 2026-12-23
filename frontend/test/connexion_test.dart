@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:blast/core/confidentialite.dart';
 import 'package:blast/features/connexion/connexion_page.dart';
 
 import 'lancer.dart';
@@ -159,5 +160,43 @@ void main() {
     await tester.tap(find.text('Activer'));
     await attendre(tester);
     expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+  });
+
+  testWidgets('La page de confidentialité s’ouvre avec ou sans session', (
+    tester,
+  ) async {
+    final pages = <Uri>[];
+    for (final (connecte, ecran) in const [
+      (false, Size(360, 640)),
+      (false, Size(1280, 800)),
+      (true, Size(360, 640)),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await lancer(
+        tester,
+        enregistre: _fr,
+        connecte: connecte,
+        ecran: ecran,
+        remplacements: [
+          ouvrirPageProvider.overrideWithValue((page) async {
+            pages.add(page);
+            return true;
+          }),
+        ],
+      );
+      if (connecte) {
+        await tester.tap(find.text('Paramètres'));
+        await attendre(tester);
+      }
+      final lien = find.text('Confidentialité');
+      await tester.ensureVisible(lien);
+      await tester.pumpAndSettle();
+      await tester.tap(lien);
+      await tester.pumpAndSettle();
+    }
+    expect(pages, hasLength(3));
+    for (final page in pages) {
+      expect((page.path, page.fragment), ('/confidentialite', 'fr'));
+    }
   });
 }

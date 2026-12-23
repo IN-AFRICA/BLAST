@@ -1,8 +1,10 @@
 import 'dart:typed_data';
 
 import '../../core/api/api.dart';
+import '../campagnes/campagnes_api.dart';
 import 'contact.dart';
 import 'contacts_repository.dart';
+import 'historique.dart';
 import 'import/import_contacts.dart';
 import 'import/lecture_fichier.dart';
 
@@ -57,6 +59,25 @@ class ContactsApi implements ContactsRepository {
 
   @override
   Future<void> supprimer(String id) => _api.delete('contacts/$id');
+
+  @override
+  Future<Historique> historique(String id, int page) async {
+    final json = await _api.get('contacts/$id/history', {'page': page}) as Json;
+    return (
+      total: json['total'] as int,
+      bilan: lireBilan(json['bilan'] as Json),
+      evenements: [
+        for (final Json e in json['resultats'])
+          (
+            type: TypeEvenement.values.byName(e['type'] as String),
+            date: lireDate(e['date'])!,
+            campagneId: e['campagne_id'] as String,
+            campagne: e['campagne'] as String,
+            detail: e['detail'] as String,
+          ),
+      ],
+    );
+  }
 
   @override
   Future<void> desabonner(String id) => _api.post('contacts/$id/unsubscribe');

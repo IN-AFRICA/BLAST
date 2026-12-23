@@ -140,6 +140,12 @@ abstract class AppLocalizations {
   /// **'Développement'**
   String get developpement;
 
+  /// No description provided for @confidentialite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confidentialité'**
+  String get confidentialite;
+
   /// No description provided for @designSystem.
   ///
   /// In fr, this message translates to:
@@ -2216,12 +2222,6 @@ abstract class AppLocalizations {
   /// **'Taux de clic par campagne'**
   String get tauxClicTitre;
 
-  /// No description provided for @clicsSurRemis.
-  ///
-  /// In fr, this message translates to:
-  /// **'{nombre} sur {total} messages remis'**
-  String clicsSurRemis(int nombre, int total);
-
   /// No description provided for @detailCampagnes.
   ///
   /// In fr, this message translates to:
@@ -2617,6 +2617,510 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Lien envoyé'**
   String get lienEnvoye;
+
+  /// No description provided for @comparaison.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comparaison'**
+  String get comparaison;
+
+  /// No description provided for @comparerPar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comparer par'**
+  String get comparerPar;
+
+  /// No description provided for @mesure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mesure'**
+  String get mesure;
+
+  /// No description provided for @segment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Segment'**
+  String get segment;
+
+  /// No description provided for @nombreSur.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nombre} sur {total}'**
+  String nombreSur(int nombre, int total);
+
+  /// No description provided for @historique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get historique;
+
+  /// No description provided for @aucunMessageRecu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun message reçu'**
+  String get aucunMessageRecu;
+
+  /// No description provided for @statRecus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reçus'**
+  String get statRecus;
+
+  /// No description provided for @evenementEnvoye.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message envoyé'**
+  String get evenementEnvoye;
+
+  /// No description provided for @evenementOuvert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message ouvert'**
+  String get evenementOuvert;
+
+  /// No description provided for @evenementClique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien ouvert'**
+  String get evenementClique;
+
+  /// No description provided for @evenementConsulte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document consulté'**
+  String get evenementConsulte;
+
+  /// No description provided for @evenementRebond.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message revenu'**
+  String get evenementRebond;
+
+  /// No description provided for @evenementPlainte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signalé comme indésirable'**
+  String get evenementPlainte;
+
+  /// No description provided for @evenementDesabonne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désabonnement'**
+  String get evenementDesabonne;
+
+  /// No description provided for @messageVide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message vide'**
+  String get messageVide;
+
+  /// No description provided for @messageHtml.
+  ///
+  /// In fr, this message translates to:
+  /// **'HTML'**
+  String get messageHtml;
+
+  /// No description provided for @copierModele.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier un modèle'**
+  String get copierModele;
+
+  /// No description provided for @ajouterBloc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un bloc'**
+  String get ajouterBloc;
+
+  /// No description provided for @ajouterApres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter après'**
+  String get ajouterApres;
+
+  /// No description provided for @blocSupprime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloc supprimé.'**
+  String get blocSupprime;
+
+  /// No description provided for @retablir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rétablir'**
+  String get retablir;
+
+  /// No description provided for @monter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Monter'**
+  String get monter;
+
+  /// No description provided for @descendre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Descendre'**
+  String get descendre;
+
+  /// No description provided for @dupliquer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dupliquer'**
+  String get dupliquer;
+
+  /// No description provided for @texte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte'**
+  String get texte;
+
+  /// No description provided for @imageEtTexte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Image et texte'**
+  String get imageEtTexte;
+
+  /// No description provided for @separateur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trait'**
+  String get separateur;
+
+  /// No description provided for @espace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace'**
+  String get espace;
+
+  /// No description provided for @italique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Italique'**
+  String get italique;
+
+  /// No description provided for @adresseLien.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse du lien'**
+  String get adresseLien;
+
+  /// No description provided for @lienInvalide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez une adresse complète, par exemple https://inafrica.tech.'**
+  String get lienInvalide;
+
+  /// No description provided for @texteBouton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte du bouton'**
+  String get texteBouton;
+
+  /// No description provided for @texteBoutonManquant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez le texte du bouton.'**
+  String get texteBoutonManquant;
+
+  /// No description provided for @variableIncorrecte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une variable est mal écrite.'**
+  String get variableIncorrecte;
+
+  /// No description provided for @documentAChoisir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un document.'**
+  String get documentAChoisir;
+
+  /// No description provided for @ouvrirDocument.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le document'**
+  String get ouvrirDocument;
+
+  /// No description provided for @aGauche.
+  ///
+  /// In fr, this message translates to:
+  /// **'À gauche'**
+  String get aGauche;
+
+  /// No description provided for @auCentre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au centre'**
+  String get auCentre;
+
+  /// No description provided for @aDroite.
+  ///
+  /// In fr, this message translates to:
+  /// **'À droite'**
+  String get aDroite;
+
+  /// No description provided for @imageAGauche.
+  ///
+  /// In fr, this message translates to:
+  /// **'Image à gauche'**
+  String get imageAGauche;
+
+  /// No description provided for @imageADroite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Image à droite'**
+  String get imageADroite;
+
+  /// No description provided for @petit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Petit'**
+  String get petit;
+
+  /// No description provided for @moyen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyen'**
+  String get moyen;
+
+  /// No description provided for @grand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grand'**
+  String get grand;
+
+  /// No description provided for @choisirImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une image'**
+  String get choisirImage;
+
+  /// No description provided for @changerImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer l’image'**
+  String get changerImage;
+
+  /// No description provided for @imageRefusee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette image n’a pas pu être ajoutée. Choisissez un fichier PNG ou JPEG.'**
+  String get imageRefusee;
+
+  /// No description provided for @fichierTropLourd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier dépasse 10 Mo.'**
+  String get fichierTropLourd;
+
+  /// No description provided for @passerEnHtml.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer en HTML'**
+  String get passerEnHtml;
+
+  /// No description provided for @passerEnHtmlTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer en HTML ?'**
+  String get passerEnHtmlTitre;
+
+  /// No description provided for @passerEnHtmlMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce message ne pourra plus être modifié par blocs.'**
+  String get passerEnHtmlMessage;
+
+  /// No description provided for @documents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Documents'**
+  String get documents;
+
+  /// No description provided for @document.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document'**
+  String get document;
+
+  /// No description provided for @documentsVideTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun document'**
+  String get documentsVideTitre;
+
+  /// No description provided for @documentsVideMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un document confidentiel ne part pas par e-mail : ses destinataires l’ouvrent avec un code.'**
+  String get documentsVideMessage;
+
+  /// No description provided for @ajouterDocument.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un document'**
+  String get ajouterDocument;
+
+  /// No description provided for @modifierDocument.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le document'**
+  String get modifierDocument;
+
+  /// No description provided for @nomDocument.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du document'**
+  String get nomDocument;
+
+  /// No description provided for @disponibleJusquau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible jusqu’au'**
+  String get disponibleJusquau;
+
+  /// No description provided for @retirerDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la date'**
+  String get retirerDate;
+
+  /// No description provided for @sansLimite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans limite'**
+  String get sansLimite;
+
+  /// No description provided for @fichierAChoisir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un fichier.'**
+  String get fichierAChoisir;
+
+  /// No description provided for @documentRefuse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier n’est pas accepté. Choisissez un PDF, une image ou un document Office récent.'**
+  String get documentRefuse;
+
+  /// No description provided for @envoiFichier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi du fichier'**
+  String get envoiFichier;
+
+  /// No description provided for @ajouteLe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté le {date}'**
+  String ajouteLe(String date);
+
+  /// No description provided for @lecteursSur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvert par {lecteurs, plural, one{{lecteurs} personne} other{{lecteurs} personnes}} sur {total}'**
+  String lecteursSur(int lecteurs, int total);
+
+  /// No description provided for @expire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expiré'**
+  String get expire;
+
+  /// No description provided for @documentExpire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce document a expiré : ses destinataires ne peuvent plus l’ouvrir.'**
+  String get documentExpire;
+
+  /// No description provided for @fichier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier'**
+  String get fichier;
+
+  /// No description provided for @taille.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille'**
+  String get taille;
+
+  /// No description provided for @ajoute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté le'**
+  String get ajoute;
+
+  /// No description provided for @kilooctets.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nombre} Ko'**
+  String kilooctets(String nombre);
+
+  /// No description provided for @megaoctets.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nombre} Mo'**
+  String megaoctets(String nombre);
+
+  /// No description provided for @copierLien.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le lien'**
+  String get copierLien;
+
+  /// No description provided for @consultations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consultations'**
+  String get consultations;
+
+  /// No description provided for @supprimerDocumentTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce document ?'**
+  String get supprimerDocumentTitre;
+
+  /// No description provided for @supprimerDocumentMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le fichier sera effacé et les liens déjà envoyés ne s’ouvriront plus.'**
+  String get supprimerDocumentMessage;
+
+  /// No description provided for @documentSupprime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document supprimé.'**
+  String get documentSupprime;
+
+  /// No description provided for @documentIntrouvable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document introuvable'**
+  String get documentIntrouvable;
+
+  /// No description provided for @auditDocumentAjoute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document ajouté'**
+  String get auditDocumentAjoute;
+
+  /// No description provided for @auditDocumentModifie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document modifié'**
+  String get auditDocumentModifie;
+
+  /// No description provided for @auditDocumentSupprime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document supprimé'**
+  String get auditDocumentSupprime;
+
+  /// No description provided for @auditDocumentConsulte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document consulté'**
+  String get auditDocumentConsulte;
 }
 
 class _AppLocalizationsDelegate

@@ -9,6 +9,8 @@ from apps.contacts.models import Contact
 from apps.contacts.selectors import joignable
 from apps.delivery import expedition
 from apps.delivery.services import expediteur_autorise, noter_rebond
+from apps.portal.liens import references_dans
+from apps.portal.models import Document
 from apps.segments import selectors as segments
 from common.erreurs import ErreurMetier
 
@@ -101,6 +103,7 @@ def _demarrer(campagne: Campagne) -> None:
     Lien.objects.bulk_create(
         [Lien(campagne=campagne, url=url) for url in expedition.liens_a_suivre(campagne.message["html"])]
     )
+    campagne.documents.set(Document.objects.filter(reference__in=references_dans(campagne.message["html"])))
     campagne.etat = Etat.EN_COURS
     campagne.lancee_le = campagne.prochain_lot_le = timezone.now()
     campagne.programmee_pour = None

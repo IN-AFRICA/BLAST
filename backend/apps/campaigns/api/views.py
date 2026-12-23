@@ -4,6 +4,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.accounts.droits import Droit
+from apps.contacts.models import Contact
+from common.erreurs import ErreurMetier
 from common.pagination import paginer
 from common.validation import valider
 
@@ -12,7 +14,9 @@ from ..models import Campagne
 from .serializers import (
     CampagneEntreeSerializer,
     CampagneSerializer,
+    ComparaisonSerializer,
     DestinataireSerializer,
+    EvenementSerializer,
     LancementSerializer,
     StatistiquesSerializer,
     TestSerializer,
@@ -111,14 +115,42 @@ class DestinatairesView(APIView):
         return Response(paginer(destinataires, request, DestinataireSerializer))
 
 
+class HistoriqueView(APIView):
+    droit = Droit.GERER_CONTACTS
+
+    @extend_schema(responses=EvenementSerializer(many=True))
+    def get(self, request, pk):
+        get_object_or_404(Contact, pk=pk)
+        page = paginer(selectors.historique(pk), request, EvenementSerializer)
+        return Response({**page, "bilan": selectors.bilan_contact(pk)})
+
+
+def _jours(request) -> int:
+    try:
+        return min(3650, max(1, int(request.query_params.get("jours", 30))))
+    except ValueError:
+        return 30
+
+
 class StatistiquesView(APIView):
     droit = Droit.VOIR_STATISTIQUES
 
     @extend_schema(parameters=[OpenApiParameter("jours", int)], responses=StatistiquesSerializer)
     def get(self, request):
-        try:
-            jours = min(3650, max(1, int(request.query_params.get("jours", 30))))
-        except ValueError:
-            jours = 30
-        statistiques = selectors.statistiques(jours)
+        statistiques = selectors.statistiques(_jours(request))
         return Response(StatistiquesSerializer(statistiques, context={"bilans": statistiques["bilans"]}).data)
+
+
+class ComparaisonView(APIView):
+    droit = Droit.VOIR_STATISTIQUES
+
+    @extend_schema(
+        parameters=[OpenApiParameter("jours", int), OpenApiParameter("axe", enum=list(selectors.Axe))],
+        responses=ComparaisonSerializer(many=True),
+    )
+    def get(self, request):
+        try:
+            axe = selectors.Axe(request.query_params.get("axe", selectors.Axe.PROVINCE))
+        except ValueError:
+            raise ErreurMetier("axeInconnu", 400) from None
+        return Response(ComparaisonSerializer(selectors.comparaison(_jours(request), axe), many=True).data)

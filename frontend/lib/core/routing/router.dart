@@ -13,8 +13,12 @@ import '../../features/contacts/adresses_bloquees_page.dart';
 import '../../features/contacts/contact_form_page.dart';
 import '../../features/contacts/contact_page.dart';
 import '../../features/contacts/contacts_page.dart';
+import '../../features/contacts/historique_contact.dart';
 import '../../features/contacts/import/import_page.dart';
 import '../../features/design_system/design_system_page.dart';
+import '../../features/documents/document_page.dart';
+import '../../features/documents/documents_page.dart';
+import '../../features/modeles/bibliotheque_page.dart';
 import '../../features/modeles/modele_form_page.dart';
 import '../../features/modeles/modeles_page.dart';
 import '../../features/parametres/parametres_page.dart';
@@ -119,6 +123,7 @@ Widget _page(Section section) => switch (section) {
   Section.segments => const SegmentsPage(),
   Section.campagnes => const CampagnesPage(),
   Section.modeles => const ModelesPage(),
+  Section.documents => const DocumentsPage(),
   Section.statistiques => const StatistiquesPage(),
   Section.administration => const AdministrationPage(),
   Section.parametres => const ParametresPage(),
@@ -139,6 +144,11 @@ List<RouteBase> _sousPages(Section section) => switch (section) {
           path: 'modifier',
           builder: (_, state) =>
               ContactFormPage(id: state.pathParameters['id']),
+        ),
+        GoRoute(
+          path: 'historique',
+          builder: (_, state) =>
+              HistoriquePage(id: state.pathParameters['id']!),
         ),
       ],
     ),
@@ -165,10 +175,26 @@ List<RouteBase> _sousPages(Section section) => switch (section) {
     ),
   ],
   Section.modeles => [
-    GoRoute(path: 'nouveau', builder: (_, _) => const ModeleFormPage()),
+    GoRoute(
+      path: 'nouveau',
+      builder: (_, _) => const BibliothequePage(),
+      routes: [
+        GoRoute(
+          path: ':depart',
+          builder: (_, state) =>
+              ModeleFormPage(depart: state.pathParameters['depart']),
+        ),
+      ],
+    ),
     GoRoute(
       path: ':id',
       builder: (_, state) => ModeleFormPage(id: state.pathParameters['id']),
+    ),
+  ],
+  Section.documents => [
+    GoRoute(
+      path: ':id',
+      builder: (_, state) => DocumentPage(id: state.pathParameters['id']!),
     ),
   ],
   _ => const [],

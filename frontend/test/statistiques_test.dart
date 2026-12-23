@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:blast/core/auth/role.dart';
 import 'package:blast/features/campagnes/campagne.dart';
+import 'package:blast/features/statistiques/barres_taux.dart';
 import 'package:blast/features/statistiques/statistiques_page.dart';
 import 'package:blast/features/statistiques/statistiques_repository.dart';
 
@@ -29,6 +30,7 @@ void main() {
     final contacts = ContactsFictifs();
     final depot = StatistiquesFictives(
       CampagnesFictives(contacts, SegmentsFictifs(contacts), ModelesFictifs()),
+      contacts,
     );
     for (final (periode, nombre) in [
       (Periode.mois, 1),
@@ -99,5 +101,30 @@ void main() {
     expect(find.text('Envoyés'), findsOneWidget);
     expect(find.text('Créer une campagne'), findsNothing);
     expect(find.text('Campagnes récentes'), findsNothing);
+  });
+
+  testWidgets('Comparer selon le secteur, puis selon les ouvertures', (
+    tester,
+  ) async {
+    await lancer(tester, enregistre: _fr, ecran: const Size(360, 1800));
+    await tester.tap(find.text('Statistiques'));
+    await attendre(tester);
+    expect(find.text('Haut-Katanga'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Comparer par'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(MenuItemButton, 'Secteur'));
+    await attendre(tester);
+    expect(find.text('Haut-Katanga'), findsNothing);
+    expect(find.text('Agriculture'), findsOneWidget);
+
+    BarresTaux barres() =>
+        tester.widgetList<BarresTaux>(find.byType(BarresTaux)).first;
+    expect(barres().mesure, Mesure.clics);
+    await tester.tap(find.byTooltip('Mesure'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(MenuItemButton, 'Ouvertures'));
+    await tester.pumpAndSettle();
+    expect(barres().mesure, Mesure.ouvertures);
   });
 }

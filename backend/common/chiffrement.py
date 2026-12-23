@@ -10,9 +10,17 @@ def _fernet() -> Fernet:
     return Fernet(base64.urlsafe_b64encode(cle))
 
 
+def chiffrer_octets(octets: bytes) -> bytes:
+    return _fernet().encrypt(octets)
+
+
+def dechiffrer_octets(octets: bytes) -> bytes:
+    return _fernet().decrypt(octets)
+
+
 def chiffrer(texte: str) -> str:
-    return _fernet().encrypt(texte.encode()).decode()
+    return chiffrer_octets(texte.encode()).decode()
 
 
 def dechiffrer(texte: str) -> str:
-    return _fernet().decrypt(texte.encode()).decode()
+    return dechiffrer_octets(texte.encode()).decode()

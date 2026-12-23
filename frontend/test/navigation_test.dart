@@ -23,6 +23,7 @@ void main() {
       ('Segments', 'Entreprises minières du Katanga'),
       ('Campagnes', 'Formation pour les mines'),
       ('Modèles', 'Nouvelles du mois'),
+      ('Documents', 'Rapport annuel'),
       ('Statistiques', 'Taux de clic par campagne'),
       ('Administration', 'gestion@blast.example'),
       ('Paramètres', 'Double authentification'),
@@ -66,6 +67,7 @@ void main() {
     for (final (section, contenu) in [
       ('Segments', 'Entreprises minières du Katanga'),
       ('Modèles', 'Nouvelles du mois'),
+      ('Documents', 'Rapport annuel'),
       ('Administration', 'gestion@blast.example'),
     ]) {
       await tester.tap(find.byTooltip('Plus'));
@@ -96,6 +98,7 @@ void main() {
         ('/contacts/nouveau', '/contacts'),
         ('/contacts/import', '/contacts'),
         ('/contacts/bloquees', '/contacts'),
+        ('/contacts/1/historique', '/contacts/1'),
         ('/campagnes/1', '/campagnes'),
         ('/campagnes/nouvelle', '/campagnes'),
       ]) {
@@ -106,7 +109,11 @@ void main() {
         await tester.tap(find.byType(BackButton));
         await attendre(tester);
         expect(router.state.uri.path, section);
-        expect(find.byType(NavigationBar), findsOneWidget, reason: section);
+        expect(
+          find.byType(NavigationBar),
+          section == '/contacts/1' ? findsNothing : findsOneWidget,
+          reason: section,
+        );
       }
 
       // Un écran plus profond garde la place entière en revenant d’un cran.

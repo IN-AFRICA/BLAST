@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titre %}Confidentialité{% endblock %}
+{% block robots %}{% endblock %}
+{% block contenu %}
+<p class="doux"><a href="#fr">Français</a> <a href="#en">English</a></p>
+<section id="fr">
+<h1>Confidentialité de Blast</h1>
+<p>Blast est l’outil interne d’{{ emetteur }} pour envoyer des e-mails à ses contacts. Seules les personnes invitées par un administrateur peuvent s’y connecter.</p>
+<h2>Données des utilisateurs</h2>
+<p>Nom, adresse e-mail, rôle, mot de passe chiffré et journal des actions faites dans Blast. Elles servent à ouvrir la session et à protéger les données.</p>
+<h2>Données des contacts</h2>
+<p>Adresse e-mail et, selon les cas, nom, entreprise, poste, secteur, lieu, centres d’intérêt et preuve de consentement. Pour chaque campagne : envoi, ouverture, clic, document consulté, échec, signalement et désabonnement.</p>
+<h2>Sur le téléphone</h2>
+<p>L’application garde seulement la session, dans le stockage protégé de l’appareil, et la langue choisie. Elle n’utilise ni la position, ni le carnet d’adresses, ni la publicité, ni aucun outil de mesure extérieur. Elle ne lit que les fichiers que vous choisissez.</p>
+<h2>Partage</h2>
+<p>Les données ne sont ni vendues ni louées. Elles sont confiées à l’hébergeur et au service d’envoi des e-mails, pour faire fonctionner Blast. Les échanges sont chiffrés.</p>
+<h2 id="suppression">Vos droits</h2>
+<p>Chaque message contient un lien pour se désabonner. Pour consulter, corriger ou supprimer vos données ou votre compte{% if contact %}, écrivez à <a href="mailto:{{ contact }}">{{ contact }}</a>{% else %}, répondez à un message reçu ou adressez-vous à un administrateur{% endif %}. Après une suppression, une adresse désabonnée reste dans une liste de blocage, pour ne plus jamais être contactée.</p>
+</section>
+<hr>
+<section id="en" lang="en">
+<h1>Blast privacy policy</h1>
+<p>Blast is the internal tool {{ emetteur }} uses to send e-mails to its contacts. Only people invited by an administrator can sign in.</p>
+<h2>User data</h2>
+<p>Name, e-mail address, role, hashed password and a log of actions made in Blast. They are used to sign you in and to protect the data.</p>
+<h2>Contact data</h2>
+<p>E-mail address and, where known, name, company, position, industry, location, interests and proof of consent. For each campaign: sending, opening, click, document viewed, failure, complaint and unsubscription.</p>
+<h2>On the phone</h2>
+<p>The app only keeps the session, in the device’s protected storage, and the chosen language. It does not use location, the address book, advertising or any third-party analytics. It only reads the files you choose.</p>
+<h2>Sharing</h2>
+<p>Data is never sold or rented. It is entrusted to the hosting provider and the e-mail delivery service, to run Blast. All exchanges are encrypted.</p>
+<h2>Your rights</h2>
+<p>Every message contains an unsubscribe link. To see, correct or delete your data or your account{% if contact %}, write to <a href="mailto:{{ contact }}">{{ contact }}</a>{% else %}, reply to a message you received or contact an administrator{% endif %}. After a deletion, an unsubscribed address stays on a block list, so that it is never contacted again.</p>
+</section>
+{% if emetteur_adresse %}<p class="doux">{{ emetteur }}, {{ emetteur_adresse }}</p>{% endif %}
+{% endblock %}

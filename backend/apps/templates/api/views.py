@@ -1,14 +1,17 @@
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
+from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.accounts.droits import Droit
 from common.validation import valider
 
-from .. import services
+from .. import images, services
+from ..bibliotheque import bibliotheque
+from ..blocs import rendre
 from ..models import Modele
-from .serializers import ModeleSerializer
+from .serializers import DepartSerializer, ImageSerializer, ModeleSerializer, RenduSerializer
 
 
 class ModelesView(APIView):
@@ -41,3 +44,30 @@ class ModeleView(APIView):
     def delete(self, request, pk):
         services.supprimer(request.user, get_object_or_404(Modele, pk=pk))
         return Response(status=204)
+
+
+class BibliothequeView(APIView):
+    droit = Droit.GERER_CAMPAGNES
+
+    @extend_schema(responses=DepartSerializer(many=True))
+    def get(self, request):
+        return Response(bibliotheque())
+
+
+class RenduView(APIView):
+    droit = Droit.GERER_CAMPAGNES
+
+    @extend_schema(request=RenduSerializer, responses=RenduSerializer)
+    def post(self, request):
+        donnees = RenduSerializer(data=request.data, context={"apercu": True})
+        donnees.is_valid(raise_exception=True)
+        return Response({"html": rendre(donnees.validated_data["blocs"])})
+
+
+class ImagesView(APIView):
+    droit = Droit.GERER_CAMPAGNES
+    parser_classes = [MultiPartParser]
+
+    @extend_schema(request=ImageSerializer, responses={201: ImageSerializer})
+    def post(self, request):
+        return Response({"url": images.ajouter(valider(ImageSerializer, request)["fichier"])}, status=201)

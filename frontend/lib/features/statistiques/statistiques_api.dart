@@ -15,4 +15,13 @@ class StatistiquesApi implements StatistiquesRepository {
       campagnes: [for (final Json c in json['campagnes']) lireCampagne(c)],
     );
   }
+
+  @override
+  Future<List<LigneComparaison>> comparer(Periode periode, Axe axe) async => [
+    for (final Json l in await _api.get('stats/breakdown', {
+      'jours': periode.jours,
+      'axe': axe.name,
+    }))
+      (valeur: l['valeur'] as String, bilan: lireBilan(l['bilan'] as Json)),
+  ];
 }

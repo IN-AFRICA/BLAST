@@ -2,10 +2,13 @@ import 'dart:typed_data';
 
 import 'package:blast/core/texte.dart';
 import 'package:blast/features/administration/journal.dart';
+import 'package:blast/features/campagnes/campagne.dart';
 import 'package:blast/features/contacts/contact.dart';
 import 'package:blast/features/contacts/contacts_repository.dart';
+import 'package:blast/features/contacts/historique.dart';
 import 'package:blast/features/contacts/import/import_contacts.dart';
 
+import 'campagnes_fictives.dart';
 import 'export_csv.dart';
 import 'journal_fictif.dart';
 
@@ -25,6 +28,9 @@ class ContactsFictifs implements ContactsRepository {
   final Map<String, StatutContact> _suppressions = {};
 
   int _dernierId = 64;
+
+  /// Donné par les campagnes fictives.
+  List<(Campagne, Envoi)> Function(String id) envoisDe = (_) => const [];
 
   static const _delai = Duration(milliseconds: 300);
 
@@ -117,6 +123,41 @@ class ContactsFictifs implements ContactsRepository {
       _journal?.noter(ActionAudit.contactSupprime, contact.email);
     }
     _contacts.removeWhere((c) => c.id == id);
+  }
+
+  @override
+  Future<Historique> historique(String id, int page) async {
+    await Future<void>.delayed(_delai);
+    final envois = envoisDe(id);
+    final evenements = <Evenement>[
+      for (final (campagne, envoi) in envois)
+        for (final (type, vrai, minutes, detail) in [
+          (TypeEvenement.desabonne, envoi.desabonne, 55, ''),
+          (
+            TypeEvenement.clique,
+            envoi.clique,
+            49,
+            'https://www.example.com/actualites',
+          ),
+          (TypeEvenement.ouvert, envoi.ouvert, 47, ''),
+          (TypeEvenement.rebond, envoi.etat == EtatEnvoi.rebond, 1, '550'),
+          (TypeEvenement.envoye, envoi.etat == EtatEnvoi.envoye, 0, ''),
+        ])
+          if (vrai)
+            (
+              type: type,
+              date: campagne.lanceeLe!.add(Duration(minutes: minutes)),
+              campagneId: campagne.id,
+              campagne: campagne.nom,
+              detail: detail,
+            ),
+    ];
+    const parPage = ContactsRepository.parPage;
+    return (
+      evenements: evenements.skip(page * parPage).take(parPage).toList(),
+      total: evenements.length,
+      bilan: CampagnesFictives.bilan(envois.map((e) => e.$2)),
+    );
   }
 
   @override

@@ -38,6 +38,12 @@ enum Section {
     Icons.article,
     droit: Droit.gererCampagnes,
   ),
+  documents(
+    Routes.documents,
+    Icons.lock_outline,
+    Icons.lock,
+    droit: Droit.gererCampagnes,
+  ),
   statistiques(
     Routes.statistiques,
     Icons.bar_chart_outlined,
@@ -91,6 +97,7 @@ enum Section {
     segments => l10n.segments,
     campagnes => l10n.campagnes,
     modeles => l10n.modeles,
+    documents => l10n.documents,
     statistiques => l10n.statistiques,
     administration => l10n.administration,
     parametres => l10n.parametres,

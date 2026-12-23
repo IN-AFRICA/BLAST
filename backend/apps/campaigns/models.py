@@ -1,6 +1,7 @@
 from django.db import models
 
 from apps.contacts.models import Contact
+from apps.portal.models import Document
 from apps.segments.models import Segment
 from apps.templates.models import Modele
 
@@ -26,6 +27,7 @@ class Campagne(models.Model):
     message = models.JSONField(null=True)
     regles = models.JSONField(null=True)
     segment_nom = models.CharField(max_length=150, blank=True)
+    documents = models.ManyToManyField(Document, db_table="campaign_documents", related_name="campagnes")
 
     testee_le = models.DateTimeField(null=True)
     programmee_pour = models.DateTimeField(null=True)
@@ -87,12 +89,14 @@ class TypeEvenement(models.TextChoices):
     REBOND = "rebond"
     PLAINTE = "plainte"
     DESABONNE = "desabonne"
+    CONSULTE = "consulte"
 
 
 class Evenement(models.Model):
     destinataire = models.ForeignKey(Destinataire, models.CASCADE, related_name="evenements")
     type = models.CharField(max_length=10, choices=TypeEvenement.choices)
     lien = models.ForeignKey(Lien, models.SET_NULL, null=True)
+    document = models.ForeignKey(Document, models.SET_NULL, null=True, related_name="consultations")
     detail = models.CharField(max_length=500, blank=True)
     date = models.DateTimeField(auto_now_add=True)
 

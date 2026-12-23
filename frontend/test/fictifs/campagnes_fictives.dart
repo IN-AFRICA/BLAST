@@ -35,6 +35,11 @@ class CampagnesFictives implements CampagnesRepository {
     this._journal,
   ]) {
     _exemples();
+    _contacts.envoisDe = (id) => [
+      for (final (campagne, envois) in resultats)
+        for (final e in envois)
+          if (e.contactId == id) (campagne, e),
+    ];
   }
 
   final ContactsFictifs _contacts;
@@ -57,6 +62,27 @@ class CampagnesFictives implements CampagnesRepository {
     for (final f in _fiches)
       if (f.campagne.etat.lancee) _voir(f),
   ];
+
+  List<(Campagne, List<Envoi>)> get resultats => [
+    for (final f in _fiches)
+      if (f.campagne.etat.lancee) (f.campagne, f.envois),
+  ];
+
+  static Bilan bilan(Iterable<Envoi> envois) {
+    int compter(bool Function(Envoi) test) => envois.where(test).length;
+    return Bilan(
+      destinataires: envois.length,
+      envoyes: compter(
+        (e) => e.etat == EtatEnvoi.envoye || e.etat == EtatEnvoi.rebond,
+      ),
+      ignores: compter((e) => e.etat == EtatEnvoi.ignore),
+      rebonds: compter((e) => e.etat == EtatEnvoi.rebond),
+      ouverts: compter((e) => e.ouvert),
+      cliques: compter((e) => e.clique),
+      desabonnes: compter((e) => e.desabonne),
+      plaintes: compter((e) => e.plainte),
+    );
+  }
 
   void _exemples() {
     final maintenant = DateTime.now();
@@ -167,7 +193,6 @@ class CampagnesFictives implements CampagnesRepository {
   Campagne _voir(_Fiche fiche) {
     final c = fiche.campagne;
     final regles = fiche.regles ?? _regles(c.segmentId);
-    int compter(bool Function(Envoi) test) => fiche.envois.where(test).length;
     return Campagne(
       id: c.id,
       nom: c.nom,
@@ -187,18 +212,7 @@ class CampagnesFictives implements CampagnesRepository {
       programmeePour: c.programmeePour,
       lanceeLe: c.lanceeLe,
       termineeLe: c.termineeLe,
-      bilan: Bilan(
-        destinataires: fiche.envois.length,
-        envoyes: compter(
-          (e) => e.etat == EtatEnvoi.envoye || e.etat == EtatEnvoi.rebond,
-        ),
-        ignores: compter((e) => e.etat == EtatEnvoi.ignore),
-        rebonds: compter((e) => e.etat == EtatEnvoi.rebond),
-        ouverts: compter((e) => e.ouvert),
-        cliques: compter((e) => e.clique),
-        desabonnes: compter((e) => e.desabonne),
-        plaintes: compter((e) => e.plainte),
-      ),
+      bilan: bilan(fiche.envois),
     );
   }
 

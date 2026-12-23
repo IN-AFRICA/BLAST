@@ -34,6 +34,14 @@ Le moteur fait partir les campagnes. En développement, aucun e-mail ne part : l
 
 La documentation de l’API est sur http://localhost:8000/api/docs.
 
+## Documents confidentiels et images
+
+Les documents sont chiffrés avec `CLE_CHIFFREMENT` avant d’être écrits dans `FICHIERS_ROOT` : sans cette clé, ils sont perdus. Il faut donc sauvegarder ensemble la base, ce dossier et la clé.
+
+Un document ne se lit que sur le portail (`/portail`), après un code à 6 chiffres envoyé à une adresse qui a vraiment reçu le message. L’équipe peut aussi l’ouvrir avec l’adresse de son compte, pour vérifier.
+
+Les images des messages sont réduites à 1280 pixels et publiques (`/i/…`) : les messageries doivent pouvoir les afficher.
+
 ## Tests
 
 ```

@@ -101,6 +101,7 @@ void main() {
   testWidgets('Créer un modèle sur téléphone, avec aperçu', (tester) async {
     await _ouvrir(tester, const Size(360, 640));
     await _appuyer(tester, find.text('Créer'));
+    await _appuyer(tester, find.text('HTML').first);
     await tester.enterText(_champ('Nom du modèle'), 'Essai');
     await tester.enterText(_champ('Objet du message'), 'Bonjour {{prnom}}');
     await _appuyer(tester, find.byTooltip('Paragraphe'));

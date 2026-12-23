@@ -1,11 +1,8 @@
-import 'dart:typed_data';
-
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/fichiers.dart';
 import 'lecture_fichier.dart';
-
-typedef FichierChoisi = ({String nom, Uint8List octets});
 
 /// Ouvre le sélecteur de fichiers du système. Renvoie null si la personne
 /// annule. Remplacé dans les tests.

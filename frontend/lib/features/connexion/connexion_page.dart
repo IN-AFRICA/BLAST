@@ -9,6 +9,7 @@ import '../../core/auth/session.dart';
 import '../../core/brand/blast_logo.dart';
 import '../../core/brand/brand_mark.dart';
 import '../../core/brand/ondes.dart';
+import '../../core/confidentialite.dart';
 import '../../core/texte.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
@@ -114,7 +115,13 @@ class _Feuille extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: 400),
           child: const _Formulaire(),
         ),
-        const BrandMark(size: 28, semanticLabel: 'IN AFRICA'),
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            BrandMark(size: 28, semanticLabel: 'IN AFRICA'),
+            _Confidentialite(),
+          ],
+        ),
       ],
     ),
   );
@@ -139,10 +146,23 @@ class _Bureau extends StatelessWidget {
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 400),
-          child: const _Formulaire(),
+          child: const Column(
+            spacing: Espace.m,
+            children: [_Formulaire(), _Confidentialite()],
+          ),
         ),
       ),
     ),
+  );
+}
+
+class _Confidentialite extends ConsumerWidget {
+  const _Confidentialite();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => TextButton(
+    onPressed: () => ouvrirConfidentialite(context, ref),
+    child: Text(AppLocalizations.of(context).confidentialite),
   );
 }
 

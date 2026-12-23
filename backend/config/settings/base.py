@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "apps.audit",
     "apps.contacts",
     "apps.segments",
+    "apps.portal",
     "apps.templates",
     "apps.campaigns",
     "apps.delivery",
@@ -67,6 +68,8 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+FICHIERS_ROOT = env("FICHIERS_ROOT", default=str(BASE_DIR / "fichiers"))
+
 AUTH_USER_MODEL = "accounts.Utilisateur"
 PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.Argon2PasswordHasher",
@@ -97,7 +100,7 @@ REST_FRAMEWORK = {
 }
 SPECTACULAR_SETTINGS = {
     "TITLE": "Blast",
-    "VERSION": "1.0.0",
+    "VERSION": "2.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SERVE_AUTHENTICATION": [],
     "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],
@@ -123,6 +126,7 @@ URL_PUBLIQUE = env("URL_PUBLIQUE", default="http://localhost:8000").rstrip("/")
 EXPEDITEUR_NOM = env("EXPEDITEUR_NOM", default="IN AFRICA")
 EXPEDITEUR_EMAIL = env("EXPEDITEUR_EMAIL", default="nouvelles@news.blast.example")
 EXPEDITEUR_ADRESSE = env("EXPEDITEUR_ADRESSE", default="")
+CONTACT_DONNEES = env("CONTACT_DONNEES", default="")
 EXIGER_DOMAINE_VERIFIE = env.bool("EXIGER_DOMAINE_VERIFIE", default=True)
 DEFAULT_FROM_EMAIL = EXPEDITEUR_EMAIL
 DOMAINE_RETOURS = env("DOMAINE_RETOURS", default="")

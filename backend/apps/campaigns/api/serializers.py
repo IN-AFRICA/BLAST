@@ -5,7 +5,7 @@ from apps.segments.models import Segment
 from apps.templates.models import Modele
 
 from .. import selectors
-from ..models import Campagne, Destinataire, EtatEnvoi
+from ..models import Campagne, Destinataire, EtatEnvoi, Evenement
 
 
 class CampagneEntreeSerializer(serializers.Serializer):
@@ -117,3 +117,21 @@ class LancementSerializer(serializers.Serializer):
 class StatistiquesSerializer(serializers.Serializer):
     total = BilanSerializer()
     campagnes = CampagneResumeSerializer(many=True)
+
+
+class ComparaisonSerializer(serializers.Serializer):
+    valeur = serializers.CharField()
+    bilan = BilanSerializer()
+
+
+class EvenementSerializer(serializers.ModelSerializer):
+    campagne_id = serializers.CharField(source="destinataire.campagne_id")
+    campagne = serializers.CharField(source="destinataire.campagne.nom")
+    detail = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Evenement
+        fields = ["type", "date", "campagne_id", "campagne", "detail"]
+
+    def get_detail(self, evenement) -> str:
+        return evenement.lien.url if evenement.lien else evenement.detail

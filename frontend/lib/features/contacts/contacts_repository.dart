@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api/api.dart';
 import 'contact.dart';
 import 'contacts_api.dart';
+import 'historique.dart';
 import 'import/import_contacts.dart';
 
 /// Accès aux contacts. La recherche et la pagination se font côté serveur :
@@ -28,6 +29,9 @@ abstract interface class ContactsRepository {
 
   /// Supprime la fiche. Une adresse bloquée reste dans la liste de suppression.
   Future<void> supprimer(String id);
+
+  /// Ce que ce contact a reçu et ce qu’il en a fait, le plus récent en tête.
+  Future<Historique> historique(String id, int page);
 
   /// Enregistre une demande reçue par téléphone ou par courrier. Définitif.
   Future<void> desabonner(String id);
@@ -96,6 +100,14 @@ final choixFiltresProvider = FutureProvider.autoDispose<ChoixFiltres>((ref) {
 final contactProvider = FutureProvider.autoDispose.family<Contact?, String>(
   (ref, id) => ref.watch(contactsRepositoryProvider).trouver(id),
 );
+
+final historiqueProvider = FutureProvider.autoDispose
+    .family<Historique, ({String id, int page})>((ref, demande) {
+      ref.watch(revisionContactsProvider);
+      return ref
+          .watch(contactsRepositoryProvider)
+          .historique(demande.id, demande.page);
+    });
 
 final adressesBloqueesProvider = FutureProvider.autoDispose
     .family<({List<AdresseBloquee> adresses, int total}), int>((ref, page) {

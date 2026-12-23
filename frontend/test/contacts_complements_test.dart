@@ -3,9 +3,11 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:blast/core/auth/role.dart';
 import 'package:blast/core/fichiers.dart';
+import 'package:blast/core/navigation/coquille.dart';
 import 'package:blast/features/contacts/contact.dart';
 
 import 'fictifs/contacts_fictifs.dart';
@@ -118,6 +120,8 @@ void main() {
     await attendre(tester);
     await tester.tap(find.text(joignable.nomAffiche));
     await attendre(tester);
+    await tester.ensureVisible(find.text('Enregistrer un désabonnement'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Enregistrer un désabonnement'));
     await attendre(tester);
     await tester.tap(find.text('Désabonner'));
@@ -127,5 +131,21 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Enregistrer un désabonnement'), findsNothing);
+  });
+
+  testWidgets('L’historique d’un contact, de la fiche à la liste complète', (
+    tester,
+  ) async {
+    await lancer(tester, enregistre: _fr, ecran: const Size(360, 720));
+    final router = GoRouter.of(tester.element(find.byType(Coquille)));
+    router.go('/contacts/1');
+    await attendre(tester);
+    final toutVoir = find.text('Tout voir');
+    await tester.ensureVisible(toutVoir);
+    await tester.pumpAndSettle();
+    await tester.tap(toutVoir);
+    await attendre(tester);
+    expect(router.state.uri.path, '/contacts/1/historique');
+    expect(find.byType(NavigationBar), findsNothing);
   });
 }

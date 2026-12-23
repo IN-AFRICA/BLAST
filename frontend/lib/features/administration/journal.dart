@@ -26,6 +26,10 @@ enum ActionAudit {
   campagneAnnulee,
   utilisateurInvite,
   utilisateurModifie,
+  documentAjoute,
+  documentModifie,
+  documentSupprime,
+  documentConsulte,
   domaineAjoute,
   domaineSupprime,
 }

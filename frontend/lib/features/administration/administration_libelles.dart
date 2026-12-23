@@ -41,6 +41,10 @@ extension ActionAuditLibelle on ActionAudit {
     ActionAudit.campagneAnnulee => l10n.auditCampagneAnnulee,
     ActionAudit.utilisateurInvite => l10n.auditUtilisateurInvite,
     ActionAudit.utilisateurModifie => l10n.auditUtilisateurModifie,
+    ActionAudit.documentAjoute => l10n.auditDocumentAjoute,
+    ActionAudit.documentModifie => l10n.auditDocumentModifie,
+    ActionAudit.documentSupprime => l10n.auditDocumentSupprime,
+    ActionAudit.documentConsulte => l10n.auditDocumentConsulte,
     ActionAudit.domaineAjoute => l10n.auditDomaineAjoute,
     ActionAudit.domaineSupprime => l10n.auditDomaineSupprime,
   };

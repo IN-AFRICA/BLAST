@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../fichiers.dart';
 import 'adresse_api.dart';
 import 'coffre.dart';
 
@@ -73,6 +74,20 @@ class Api {
         octets: true,
       ) as Uint8List;
 
+  Future<Json> televerser(
+    String chemin,
+    FichierChoisi fichier, [
+    Json champs = const {},
+  ]) async => await _appeler(
+    'POST',
+    chemin,
+    corps: FormData.fromMap({
+      for (final MapEntry(:key, :value) in champs.entries) key: ?value,
+      'fichier': MultipartFile.fromBytes(fichier.octets, filename: fichier.nom),
+    }),
+    delai: const Duration(minutes: 2),
+  ) as Json;
+
   /// Null si l’élément n’existe pas.
   Future<Json?> trouver(String ressource, String id) async {
     // L’id vient de l’adresse de la page : il peut être n’importe quoi.
@@ -143,7 +158,8 @@ class Api {
       methode,
       chemin,
       filtres: filtres,
-      corps: corps,
+      // Un formulaire ne s’envoie qu’une fois.
+      corps: corps is FormData ? corps.clone() : corps,
       delai: delai,
       octets: octets,
     );

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/auth/auth_service.dart';
 import '../../core/auth/session.dart';
 import '../../core/brand/ondes.dart';
+import '../../core/confidentialite.dart';
 import '../../core/navigation/menu_plus.dart';
 import '../../core/routing/routes.dart';
 import '../../core/settings/langue.dart';
@@ -88,6 +89,12 @@ class ParametresPage extends ConsumerWidget {
                   onTap: () => _choisirLangue(context, ref),
                 ),
                 if (session != null) const DoubleAuth(),
+                ListTile(
+                  leading: const Icon(Icons.privacy_tip_outlined),
+                  title: Text(l10n.confidentialite),
+                  trailing: const Icon(Icons.open_in_new, size: 20),
+                  onTap: () => ouvrirConfidentialite(context, ref),
+                ),
               ]),
               if (kDebugMode) ...[
                 const SizedBox(height: Espace.m),

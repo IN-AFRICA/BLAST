@@ -7,6 +7,7 @@ import 'package:blast/features/administration/journal.dart';
 import 'package:blast/features/administration/utilisateurs.dart';
 import 'package:blast/features/campagnes/campagnes_repository.dart';
 import 'package:blast/features/contacts/contacts_repository.dart';
+import 'package:blast/features/documents/documents_repository.dart';
 import 'package:blast/features/modeles/modeles_repository.dart';
 import 'package:blast/features/segments/segments_repository.dart';
 import 'package:blast/features/statistiques/statistiques_repository.dart';
@@ -14,6 +15,7 @@ import 'package:blast/features/statistiques/statistiques_repository.dart';
 import 'auth_fictif.dart';
 import 'campagnes_fictives.dart';
 import 'contacts_fictifs.dart';
+import 'documents_fictifs.dart';
 import 'domaines_fictifs.dart';
 import 'journal_fictif.dart';
 import 'modeles_fictifs.dart';
@@ -56,8 +58,13 @@ final depotsFictifs = [
   domainesRepositoryProvider.overrideWith(
     (ref) => DomainesFictifs(ref.watch(_journal)),
   ),
-  contactsRepositoryProvider.overrideWith(
-    (ref) => ref.watch(contactsFictifsProvider),
+  contactsRepositoryProvider.overrideWith((ref) {
+    // Elles donnent l’historique des contacts.
+    ref.watch(_campagnes);
+    return ref.watch(contactsFictifsProvider);
+  }),
+  documentsRepositoryProvider.overrideWith(
+    (ref) => DocumentsFictifs(ref.watch(_journal)),
   ),
   segmentsRepositoryProvider.overrideWith(
     (ref) => ref.watch(segmentsFictifsProvider),
@@ -65,6 +72,9 @@ final depotsFictifs = [
   modelesRepositoryProvider.overrideWith((ref) => ref.watch(_modeles)),
   campagnesRepositoryProvider.overrideWith((ref) => ref.watch(_campagnes)),
   statistiquesRepositoryProvider.overrideWith(
-    (ref) => StatistiquesFictives(ref.watch(_campagnes)),
+    (ref) => StatistiquesFictives(
+      ref.watch(_campagnes),
+      ref.watch(contactsFictifsProvider),
+    ),
   ),
 ];

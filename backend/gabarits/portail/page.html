@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titre %}Document sécurisé{% endblock %}
+{% block contenu %}
+{% if etat == "adresse" %}
+<h1>Document sécurisé</h1>
+<form method="post">
+{% csrf_token %}
+{% if masque %}
+<p>Un code sera envoyé à {{ masque }}.</p>
+<input type="hidden" name="jeton" value="{{ jeton }}">
+{% else %}
+<label for="email">Votre adresse e-mail</label>
+<input id="email" name="email" type="email" autocomplete="email" required autofocus>
+{% if erreur %}<div class="erreur">Cette adresse n’est pas valide.</div>{% endif %}
+{% endif %}
+<button>Recevoir un code</button>
+</form>
+{% elif etat == "code" %}
+<h1>Entrez le code</h1>
+<p>Si cette adresse a accès au document, un code vient d’y être envoyé.</p>
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="demande" value="{{ demande }}">
+<label for="code">Code à 6 chiffres</label>
+<input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required autofocus>
+{% if erreur %}<div class="erreur">Ce code n’est pas valable.</div>{% endif %}
+<button>Continuer</button>
+</form>
+<p><a href="{{ request.get_full_path }}">Recevoir un autre code</a></p>
+{% elif etat == "document" %}
+<h1>{{ document.nom }}</h1>
+<p class="doux">{{ document.fichier }}, {{ document.taille|filesizeformat|cut:"i" }}{% if document.expire_le %}<br>Disponible jusqu’au {{ document.expire_le|date:"j F Y" }}{% endif %}</p>
+<p class="actions">
+{% if affichable %}<a class="bouton" href="{% url 'portail-fichier' document.reference %}" target="_blank" rel="noopener">Ouvrir</a>{% endif %}
+<a class="bouton{% if affichable %} clair{% endif %}" href="{% url 'portail-fichier' document.reference %}?telecharger">Télécharger</a>
+</p>
+{% elif etat == "liste" %}
+<h1>Vos documents</h1>
+{% for document in documents %}
+<p><a href="{% url 'portail-document' document.reference %}">{{ document.nom }}</a></p>
+{% empty %}
+<p>Aucun document disponible.</p>
+{% endfor %}
+{% else %}
+<h1>Document indisponible</h1>
+<p>Il a expiré, ou il n’a pas été envoyé à cette adresse.</p>
+{% endif %}
+{% if email %}
+<form class="sortie" method="post" action="{% url 'portail-sortir' %}">
+{% csrf_token %}
+{% if reference %}<input type="hidden" name="reference" value="{{ reference }}">{% endif %}
+<span class="doux">{{ email }}</span>
+<button class="lien">{% if reference %}Changer d’adresse{% else %}Quitter{% endif %}</button>
+</form>
+{% endif %}
+{% endblock %}

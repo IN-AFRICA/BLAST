@@ -16,6 +16,7 @@ import '../../l10n/app_localizations.dart';
 import 'contact.dart';
 import 'contact_libelles.dart';
 import 'contacts_repository.dart';
+import 'historique_contact.dart';
 
 /// Fiche d’un contact.
 class ContactPage extends ConsumerWidget {
@@ -190,6 +191,7 @@ class _Fiche extends ConsumerWidget {
                     (l10n.dateRetrait, dates.formatShortDate(retrait)),
                 ],
               ]),
+              CarteHistorique(contact.id),
               if (contact.statut == StatutContact.actif)
                 GroupeLignes([
                   ListTile(

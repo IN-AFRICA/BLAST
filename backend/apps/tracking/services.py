@@ -4,6 +4,7 @@ from django.utils import timezone
 from apps.campaigns.models import Destinataire, Evenement, Lien, TypeEvenement
 from apps.contacts.models import Statut
 from apps.contacts.services import bloquer_adresse
+from apps.portal.liens import personnaliser
 
 
 def _marquer(destinataire_pk: int, *champs: str) -> None:
@@ -25,7 +26,7 @@ def noter_clic(destinataire_pk: int, lien_pk: int) -> str | None:
         return None
     Evenement.objects.create(destinataire_id=destinataire_pk, type=TypeEvenement.CLIQUE, lien=lien)
     _marquer(destinataire_pk, "ouvert_le", "clique_le")
-    return lien.url
+    return personnaliser(lien.url, destinataire_pk)
 
 
 @transaction.atomic

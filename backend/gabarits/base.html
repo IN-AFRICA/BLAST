@@ -3,17 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
 <title>{% block titre %}Blast{% endblock %}</title>
 <style>
 body { margin: 0; font: 16px/1.5 Inter, system-ui, sans-serif; color: #041428; background: #EEF6FC; }
-main { max-width: 440px; margin: 10vh auto; padding: 32px; background: #fff; border-radius: 24px; box-sizing: border-box; }
+header { margin: 8vh 16px 0; text-align: center; font-weight: 700; letter-spacing: 0.04em; }
+main { width: calc(100% - 32px); max-width: 440px; margin: 8vh auto; padding: 32px; background: #fff; border-radius: 24px; box-sizing: border-box; }
+header + main { margin-top: 24px; }
 h1 { font-size: 24px; line-height: 1.25; margin: 0 0 16px; }
+h2 { font-size: 18px; margin: 24px 0 8px; }
+hr { border: 0; border-top: 1px solid #D9DEE3; margin: 32px 0; }
 label { display: block; margin: 16px 0 4px; font-weight: 600; }
 input { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; border: 1px solid #8A95A1; border-radius: 12px; }
 button { margin-top: 24px; padding: 12px 24px; font: inherit; font-weight: 600; color: #fff; background: #004AAD; border: 0; border-radius: 999px; cursor: pointer; }
+a { color: #004AAD; }
 .erreur { color: #B4571F; }
+.doux { color: #5A6573; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+.bouton { padding: 12px 24px; font-weight: 600; color: #fff; background: #004AAD; border-radius: 999px; text-decoration: none; }
+.bouton.clair { color: #004AAD; background: #EEF6FC; }
+.sortie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 32px; padding-top: 16px; border-top: 1px solid #D9DEE3; font-size: 14px; }
+.lien { margin: 0; padding: 0; color: #004AAD; background: none; font-size: 14px; }
 </style>
 </head>
-<body><main>{% block contenu %}{% endblock %}</main></body>
+<body>
+{% if emetteur %}<header>{{ emetteur }}</header>{% endif %}
+<main>{% block contenu %}{% endblock %}</main></body>
 </html>

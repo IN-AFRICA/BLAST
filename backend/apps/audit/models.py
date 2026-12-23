@@ -24,6 +24,10 @@ class Action(models.TextChoices):
     CAMPAGNE_ANNULEE = "campagneAnnulee"
     UTILISATEUR_INVITE = "utilisateurInvite"
     UTILISATEUR_MODIFIE = "utilisateurModifie"
+    DOCUMENT_AJOUTE = "documentAjoute"
+    DOCUMENT_MODIFIE = "documentModifie"
+    DOCUMENT_SUPPRIME = "documentSupprime"
+    DOCUMENT_CONSULTE = "documentConsulte"
     DOMAINE_AJOUTE = "domaineAjoute"
     DOMAINE_SUPPRIME = "domaineSupprime"
 

@@ -1,0 +1,34 @@
+Blast est l’outil d’IN AFRICA pour écrire à ses contacts par e-mail et suivre les résultats de chaque envoi.
+
+L’accès est réservé à l’équipe : un administrateur crée votre compte. L’application ne permet pas de s’inscrire.
+
+Contacts
+• Fiches complètes, recherche et filtres
+• Import de fichiers CSV et Excel, avec contrôle des adresses
+• Preuve de consentement et historique de chaque personne
+
+Messages
+• Composition par blocs : titres, textes, images, boutons
+• Modèles prêts à remplir
+• Personnalisation avec le nom, l’entreprise ou la ville
+• Aperçu avant l’envoi
+
+Campagnes
+• Segments selon le lieu, le secteur ou les centres d’intérêt
+• Envoi de test, envoi immédiat ou programmé
+• Pause et reprise à tout moment
+
+Résultats
+• Clics, ouvertures, rebonds et désabonnements
+• Comparaison par province, pays, secteur, catégorie ou segment
+
+Documents confidentiels
+• Partage par lien personnel, protégé par un code
+• Liste des personnes qui ont consulté le document
+
+Sécurité
+• Double authentification
+• Droits selon le rôle de chacun
+• Lien de désabonnement dans chaque message
+
+Blast est disponible en français et en anglais.

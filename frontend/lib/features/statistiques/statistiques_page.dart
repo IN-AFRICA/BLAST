@@ -9,8 +9,10 @@ import '../../core/ui/etat_vide.dart';
 import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import '../campagnes/campagne.dart';
+import 'barres_taux.dart';
+import 'comparaison.dart';
 import 'statistiques_repository.dart';
-import 'taux_clic.dart';
+
 import 'tuiles_bilan.dart';
 
 /// Résultats des campagnes lancées pendant une période.
@@ -92,9 +94,15 @@ class _StatistiquesPageState extends ConsumerState<StatistiquesPage> {
                             children: [
                               AlertePlaintes(stats.total),
                               TuilesBilan(stats.total),
+                              carte(l10n.comparaison, Comparaison(_periode)),
                               carte(
                                 l10n.tauxClicTitre,
-                                TauxClic(stats.campagnes),
+                                BarresTaux(
+                                  lignes: [
+                                    for (final c in stats.campagnes)
+                                      (nom: c.nom, bilan: c.bilan),
+                                  ],
+                                ),
                               ),
                               carte(
                                 l10n.detailCampagnes,

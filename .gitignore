@@ -23,6 +23,7 @@ __pycache__/
 *.sqlite3
 *.sqlite3-*
 backend/courriels/
+backend/fichiers/
 *.log
 media/
 staticfiles/

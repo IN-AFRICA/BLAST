@@ -27,17 +27,21 @@ class _Serveur implements HttpClientAdapter {
   bool expire = false;
   bool ferme = false;
   bool coupe = false;
+  String envoye = '';
   final appels = <String>[];
 
   @override
   Future<ResponseBody> fetch(
     RequestOptions demande,
-    Stream<Uint8List>? _,
+    Stream<Uint8List>? corps,
     Future<void>? _,
   ) async {
     await Future<void>.delayed(const Duration(milliseconds: 5));
     final chemin = demande.uri.path.replaceFirst('/api/v1/', '');
     appels.add(chemin);
+    if (demande.data is FormData) {
+      envoye = latin1.decode([await for (final m in corps!) ...m]);
+    }
     if (coupe) {
       throw DioException.connectionError(
         requestOptions: demande,
@@ -100,6 +104,18 @@ void main() {
       expect(pertes, 0);
     },
   );
+
+  test('Un fichier repart en entier après un renouvellement', () async {
+    serveur.expire = true;
+    await api.televerser(
+      'documents',
+      (nom: 'a.pdf', octets: Uint8List.fromList(latin1.encode('CONTENU'))),
+      {'nom': 'Contrat'},
+    );
+    expect(serveur.appels, ['documents', 'auth/refresh', 'documents']);
+    expect(serveur.envoye, contains('CONTENU'));
+    expect(serveur.envoye, contains('Contrat'));
+  });
 
   test('Une session refusée par le serveur se ferme', () async {
     serveur

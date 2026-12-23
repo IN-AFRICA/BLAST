@@ -1,4 +1,6 @@
+import 'package:blast/core/fichiers.dart';
 import 'package:blast/features/administration/journal.dart';
+import 'package:blast/features/modeles/blocs/bloc_message.dart';
 import 'package:blast/features/modeles/modele.dart';
 import 'package:blast/features/modeles/modeles_repository.dart';
 
@@ -67,7 +69,8 @@ class ModelesFictifs implements ModelesRepository {
       id: index < 0 ? '${++_dernierId}' : modele.id,
       nom: modele.nom,
       objet: modele.objet,
-      html: modele.html,
+      html: modele.blocs == null ? modele.html : _html(modele.blocs!),
+      blocs: modele.blocs,
       modifieLe: DateTime.now(),
     );
     if (index >= 0) _modeles.removeAt(index);
@@ -84,5 +87,65 @@ class ModelesFictifs implements ModelesRepository {
       _journal?.noter(ActionAudit.modeleSupprime, m.nom);
     }
     _modeles.removeWhere((m) => m.id == id);
+  }
+
+  static final _bibliotheque = <Depart>[
+    (
+      cle: 'nouvelles',
+      nom: 'Lettre d’information',
+      objet: 'Les nouvelles d’IN AFRICA',
+      blocs: [
+        BlocMessage(TypeBloc.image),
+        BlocMessage(TypeBloc.titre, const {'texte': 'Les nouvelles du mois'}),
+        BlocMessage(TypeBloc.texte, const {
+          'texte':
+              'Bonjour {{prenom|à vous}},\n\nVoici **le mois** :\n'
+              '- Une formation\n- Un salon',
+        }),
+        BlocMessage(TypeBloc.duo, const {
+          'titre': 'Première nouvelle',
+          'texte': 'Deux ou trois phrases.',
+        }),
+        BlocMessage(TypeBloc.bouton, const {'texte': 'Tout lire'}),
+      ],
+    ),
+    (
+      cle: 'confidentiel',
+      nom: 'Document confidentiel',
+      objet: 'Un document vous attend',
+      blocs: [
+        BlocMessage(TypeBloc.titre, const {'texte': 'Un document vous attend'}),
+        BlocMessage(TypeBloc.document, const {'texte': 'Ouvrir le document'}),
+      ],
+    ),
+  ];
+
+  @override
+  Future<List<Depart>> bibliotheque() async {
+    await Future<void>.delayed(_delai);
+    return _bibliotheque;
+  }
+
+  @override
+  Future<String> rendre(List<BlocMessage> blocs) async {
+    await Future<void>.delayed(_delai);
+    return _html(blocs);
+  }
+
+  /// Le vrai rendu est celui du serveur.
+  static String _html(List<BlocMessage> blocs) => [
+    for (final b in blocs)
+      switch (b.type) {
+        TypeBloc.titre => '<h1>${b.texte}</h1>',
+        TypeBloc.bouton => '<p><a href="${b.lien}">${b.texte}</a></p>',
+        _ => '<p>${b.texte}</p>',
+      },
+  ].join('\n');
+
+  @override
+  Future<String> ajouterImage(FichierChoisi fichier) async {
+    await Future<void>.delayed(_delai);
+    if (!fichier.nom.endsWith('.png')) throw Exception('Image refusée');
+    return 'https://blast.example/i/${fichier.nom}';
   }
 }
