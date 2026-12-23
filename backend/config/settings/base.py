@@ -1,3 +1,4 @@
+import os
 from datetime import timedelta
 from pathlib import Path
 
@@ -50,6 +51,9 @@ TEMPLATES = [
 ]
 
 DATABASES = {"default": env.db("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")}
+# Lus sans env() : un mot de passe peut contenir n’importe quel signe.
+if mot_de_passe := os.environ.get("DATABASE_MOT_DE_PASSE"):
+    DATABASES["default"]["PASSWORD"] = mot_de_passe
 if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3":
     DATABASES["default"]["OPTIONS"] = {
         "timeout": 20,
@@ -57,7 +61,8 @@ if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3":
         "init_command": "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;",
     }
 elif DATABASES["default"]["ENGINE"] == "django.db.backends.mysql":
-    DATABASES["default"]["OPTIONS"] = {"charset": "utf8mb4"}
+    # En octets : PyMySQL refuserait un mot de passe accentué.
+    DATABASES["default"]["OPTIONS"] = {"charset": "utf8mb4", "password": DATABASES["default"]["PASSWORD"].encode()}
     DATABASES["default"]["TEST"] = {"CHARSET": "utf8mb4", "COLLATION": "utf8mb4_bin"}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
@@ -68,7 +73,7 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-FICHIERS_ROOT = env("FICHIERS_ROOT", default=str(BASE_DIR / "fichiers"))
+FICHIERS_ROOT = env("FICHIERS_ROOT", default="") or str(BASE_DIR / "fichiers")
 
 AUTH_USER_MODEL = "accounts.Utilisateur"
 PASSWORD_HASHERS = [
@@ -120,6 +125,8 @@ COOKIE_SECURISE = True
 
 EMAIL_CONFIG = env.email("EMAIL_URL", default="consolemail://")
 vars().update(EMAIL_CONFIG)
+if mot_de_passe := os.environ.get("EMAIL_MOT_DE_PASSE"):
+    EMAIL_HOST_PASSWORD = mot_de_passe
 EMAIL_TIMEOUT = 20
 
 URL_PUBLIQUE = env("URL_PUBLIQUE", default="http://localhost:8000").rstrip("/")

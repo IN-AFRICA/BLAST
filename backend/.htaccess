@@ -1,0 +1,8 @@
+# Si ce dossier se retrouve dans public_html, rien ne doit s’y télécharger : ni le .env, ni le code.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [F,L]
+</IfModule>
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>

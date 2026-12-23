@@ -27,3 +27,4 @@ dnspython==2.9.2
 PyMySQL==1.2.4
 nh3==0.3.8
 pillow==13.0.0
+whitenoise==6.12.0

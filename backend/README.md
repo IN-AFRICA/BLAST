@@ -50,36 +50,23 @@ python manage.py test apps --settings=config.settings.test
 
 ## Production
 
-Réglages `config.settings.prod`, variables décrites dans `.env.example`. Il faut MariaDB 10.5 ou plus, ou PostgreSQL.
-
-Avec MariaDB, une seule fois, avant de créer les tables :
+Le guide pas à pas est dans [DEPLOIEMENT.md](DEPLOIEMENT.md). Pour fabriquer le zip à poser sur le serveur :
 
 ```
-ALTER DATABASE `nom_de_la_base` CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
+cd frontend
+flutter build web --release --no-web-resources-cdn
+cd ../backend
+python paquet.py
 ```
 
-Puis :
+Il faut MariaDB 10.5 ou plus. `deploy.sh` installe, met à jour, sauvegarde et programme les tâches :
 
-```
-python manage.py migrate
-python manage.py createcachetable
-```
-
-Les envois sont lancés par cron toutes les 5 minutes. La commande enchaîne les lots pendant 4 minutes au plus, et s’arrête aussitôt s’il n’y a rien à envoyer :
-
-```
-*/5 * * * * cd /chemin/backend && /chemin/python manage.py moteur --duree 240
-```
-
-Une campagne lancée ou programmée part donc avec 5 minutes de retard au plus.
+- toutes les 5 minutes, `moteur --duree 240` envoie les campagnes et s’arrête aussitôt s’il n’y a rien à faire. Une campagne part donc avec 5 minutes de retard au plus ;
+- chaque nuit, `sauvegarder` copie la base et garde les 14 dernières copies.
 
 ## Envoi des e-mails
 
-`notify@inkappi.com` envoie, `contact@inkappi.com` reçoit les réponses. Tout passe par cPanel :
-
-1. Écrire le mot de passe de la boîte `notify@inkappi.com` dans `EMAIL_URL`, dans le `.env` du serveur. Les caractères spéciaux s’écrivent encodés : `%40` pour `@`.
-2. Vérifier que l’envoi marche : `python manage.py sendtestemail contact@inkappi.com`.
-3. Dans Blast, Administration puis Domaines d’envoi, ajouter `inkappi.com` et appuyer sur « Vérifier ». Aucune campagne ne part avant.
+`notify@inkappi.com` envoie, `contact@inkappi.com` reçoit les réponses. `python manage.py verifier_envoi` contrôle la boîte et le domaine, et `--envoyer adresse` ajoute un message d’essai. Aucune campagne ne part tant que le domaine n’est pas vérifié.
 
 Namecheap coupe un script qui dépasse la limite de son offre, comptée pour tout le domaine : 50 messages par heure en Stellar, 200 en Stellar Plus. `ENVOIS_PAR_HEURE` garde Blast en dessous.
 

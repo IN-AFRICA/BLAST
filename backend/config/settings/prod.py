@@ -1,5 +1,7 @@
+from common.web import entetes
+
 from .base import *  # noqa: F403
-from .base import env
+from .base import BASE_DIR, MIDDLEWARE, env
 
 SECRET_KEY = env("SECRET_KEY")
 CLE_CHIFFREMENT = env("CLE_CHIFFREMENT")
@@ -11,4 +13,20 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
 CSRF_COOKIE_SECURE = True
 
+# L’application web, posée ici par paquet.py.
+MIDDLEWARE = [MIDDLEWARE[0], "whitenoise.middleware.WhiteNoiseMiddleware", *MIDDLEWARE[1:]]
+STATIC_ROOT = None
+WHITENOISE_ROOT = BASE_DIR / "web"
+WHITENOISE_INDEX_FILE = True
+WHITENOISE_ADD_HEADERS_FUNCTION = entetes
+
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "cache"}}
+
+# Sans ceci, Django n’écrit aucune erreur quand DEBUG est à False.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"date": {"format": "{asctime} {levelname} {message}", "style": "{"}},
+    "handlers": {"erreurs": {"class": "logging.StreamHandler", "formatter": "date"}},
+    "root": {"handlers": ["erreurs"], "level": "ERROR"},
+}

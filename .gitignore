@@ -40,3 +40,6 @@ celerybeat.pid
 build/
 .flutter-plugins
 .flutter-plugins-dependencies
+
+# Paquets de déploiement
+*.zip
