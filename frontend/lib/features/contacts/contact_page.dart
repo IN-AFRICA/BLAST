@@ -3,13 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/routing/routes.dart';
-import '../../core/theme/bouton_styles.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/bloc_infos.dart';
 import '../../core/ui/confirmer.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../core/ui/etiquette.dart';
+import '../../core/ui/groupe_lignes.dart';
+import '../../core/ui/message_alerte.dart';
 import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import 'contact.dart';
@@ -132,7 +133,6 @@ class _Fiche extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
     final dates = MaterialLocalizations.of(context);
     final blocage = _blocage(l10n);
     final consentement = contact.consentement;
@@ -145,46 +145,12 @@ class _Fiche extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                children: [
-                  Initiales(contact.nomAffiche, rayon: 28),
-                  const SizedBox(width: Espace.m),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(contact.nomAffiche, style: text.headlineSmall),
-                        const SizedBox(height: Espace.xxs),
-                        SelectableText(contact.email, style: text.bodySmall),
-                        const SizedBox(height: Espace.xs),
-                        Etiquette(
-                          contact.statut.libelle(l10n),
-                          ton: contact.statut.ton,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              if (blocage != null) ...[
-                const SizedBox(height: Espace.m),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.block, color: BrandColors.cuivre),
-                    const SizedBox(width: Espace.s),
-                    Expanded(
-                      child: Text(
-                        blocage,
-                        style: text.bodyMedium!.copyWith(
-                          color: BrandColors.cuivre,
-                        ),
-                      ),
-                    ),
-                  ],
+              _EnTete(contact),
+              if (blocage != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: Espace.m),
+                  child: MessageAlerte(blocage, icone: Icons.block),
                 ),
-              ],
-              const SizedBox(height: Espace.m),
               BlocInfos(l10n.activite, [
                 (l10n.entreprise, contact.entreprise),
                 (l10n.poste, contact.poste),
@@ -197,9 +163,18 @@ class _Fiche extends ConsumerWidget {
                 (l10n.province, contact.province),
                 (l10n.pays, contact.pays),
               ]),
-              BlocInfos(l10n.centresInteret, [
-                (l10n.centresInteret, contact.tags.join(', ')),
-              ]),
+              if (contact.tags.isNotEmpty)
+                CarteTitree(
+                  titre: l10n.centresInteret,
+                  child: Wrap(
+                    spacing: Espace.xs,
+                    runSpacing: Espace.xs,
+                    children: [
+                      for (final tag in contact.tags)
+                        Etiquette(tag, ton: TonEtiquette.actif),
+                    ],
+                  ),
+                ),
               BlocInfos(l10n.consentement, [
                 (l10n.etat, contact.etatConsentement.libelle(l10n)),
                 if (consentement != null) ...[
@@ -216,17 +191,58 @@ class _Fiche extends ConsumerWidget {
                 ],
               ]),
               if (contact.statut == StatutContact.actif)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton(
-                    style: BoutonStyles.lienDanger,
-                    onPressed: () => _desabonner(context, ref),
-                    child: Text(l10n.enregistrerDesabonnement),
+                GroupeLignes([
+                  ListTile(
+                    leading: const Icon(Icons.unsubscribe_outlined),
+                    title: Text(l10n.enregistrerDesabonnement),
+                    iconColor: BrandColors.cuivre,
+                    textColor: BrandColors.cuivre,
+                    onTap: () => _desabonner(context, ref),
                   ),
-                ),
+                ]),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Qui est ce contact : tout tient au centre, l’adresse sur une seule ligne.
+class _EnTete extends StatelessWidget {
+  const _EnTete(this.contact);
+
+  final Contact contact;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(0, Espace.xs, 0, Espace.l),
+      child: Column(
+        children: [
+          Initiales(contact.nomAffiche, rayon: 36),
+          const SizedBox(height: Espace.s),
+          Text(
+            contact.nomAffiche,
+            textAlign: TextAlign.center,
+            style: text.headlineSmall,
+          ),
+          const SizedBox(height: Espace.xxs),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SelectableText(
+              contact.email,
+              maxLines: 1,
+              style: text.bodyMedium!.copyWith(color: BrandColors.encreDouce),
+            ),
+          ),
+          const SizedBox(height: Espace.s),
+          Etiquette(
+            contact.statut.libelle(AppLocalizations.of(context)),
+            ton: contact.statut.ton,
+          ),
+        ],
       ),
     );
   }

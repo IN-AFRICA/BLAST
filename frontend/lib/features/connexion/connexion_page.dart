@@ -13,6 +13,7 @@ import '../../core/texte.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/bouton_attente.dart';
+import '../../core/ui/message_alerte.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Connexion. Une fois la session ouverte, le routeur quitte cet écran seul.
@@ -347,33 +348,11 @@ class _Erreur extends StatelessWidget {
           : AnimatedOpacity(
               opacity: attenuee ? 0.4 : 1,
               duration: Mouvement.rapide,
-              child: Container(
-                margin: const EdgeInsets.only(top: Espace.m),
-                padding: const EdgeInsets.all(Espace.s),
-                decoration: BoxDecoration(
-                  color: BrandColors.cuivre.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(Rayon.champ),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Espace.xs,
-                  children: [
-                    const Icon(
-                      Icons.error_outline,
-                      size: 20,
-                      color: BrandColors.cuivre,
-                    ),
-                    Expanded(
-                      child: Semantics(
-                        liveRegion: true,
-                        child: Text(
-                          message,
-                          style: Theme.of(context).textTheme.bodyMedium!
-                              .copyWith(color: BrandColors.cuivre),
-                        ),
-                      ),
-                    ),
-                  ],
+              child: Padding(
+                padding: const EdgeInsets.only(top: Espace.m),
+                child: Semantics(
+                  liveRegion: true,
+                  child: MessageAlerte(message),
                 ),
               ),
             ),

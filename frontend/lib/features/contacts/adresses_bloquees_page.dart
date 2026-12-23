@@ -94,6 +94,8 @@ class _AdressesBloqueesPageState extends ConsumerState<AdressesBloqueesPage> {
                                   Expanded(
                                     child: Text(
                                       adresse.email,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodySmall!

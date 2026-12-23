@@ -11,7 +11,7 @@ class CarteListe extends StatelessWidget {
     required this.detail,
     required this.pied,
     this.etiquette,
-    required this.onTap,
+    this.onTap,
   });
 
   final String titre;
@@ -20,7 +20,9 @@ class CarteListe extends StatelessWidget {
 
   /// État affiché à droite du titre.
   final Widget? etiquette;
-  final VoidCallback onTap;
+
+  /// Null : rien à ouvrir, donc pas de flèche.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +65,8 @@ class CarteListe extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (etiquette == null) const Icon(Icons.chevron_right),
+                  if (etiquette == null && onTap != null)
+                    const Icon(Icons.chevron_right),
                 ],
               ),
             ),

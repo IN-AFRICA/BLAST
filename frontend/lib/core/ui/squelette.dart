@@ -324,14 +324,9 @@ class SqueletteInfos extends StatelessWidget {
           const Bloc(largeur: 128, hauteur: 18),
           for (var i = 0; i < lignes; i++)
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const SizedBox(
-                  width: 128,
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Bloc(largeur: 72, hauteur: 12),
-                  ),
-                ),
+                const Bloc(largeur: 72, hauteur: 12),
                 Bloc(largeur: i.isEven ? 120 : 88, hauteur: 12),
               ],
             ),
@@ -347,29 +342,17 @@ class SqueletteFiche extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const _Cadre(
-    marge: EdgeInsets.all(Espace.m),
+    marge: EdgeInsets.fromLTRB(Espace.m, Espace.l, Espace.m, Espace.m),
     largeur: Largeur.texte,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Espace.s,
       children: [
-        Row(
-          spacing: Espace.m,
-          children: [
-            Bloc.rond(56),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: Espace.xs,
-                children: [
-                  Bloc(largeur: 160, hauteur: 20),
-                  Bloc(largeur: 120),
-                  Bloc(largeur: 56, hauteur: 22, rayon: 11),
-                ],
-              ),
-            ),
-          ],
-        ),
+        Center(child: Bloc.rond(72)),
+        Center(child: Bloc(largeur: 160, hauteur: 22)),
+        Center(child: Bloc(largeur: 220)),
+        Center(child: Bloc(largeur: 56, hauteur: 24, rayon: 12)),
+        SizedBox(height: Espace.xxs),
         SqueletteInfos(lignes: 5),
         SqueletteInfos(lignes: 3),
         SqueletteInfos(lignes: 2),

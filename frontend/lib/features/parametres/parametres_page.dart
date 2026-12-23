@@ -13,6 +13,7 @@ import '../../core/theme/bouton_styles.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/bouton_attente.dart';
+import '../../core/ui/groupe_lignes.dart';
 import '../../l10n/app_localizations.dart';
 import '../administration/administration_libelles.dart';
 import '../contacts/contact_libelles.dart';
@@ -65,8 +66,11 @@ class ParametresPage extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.all(Espace.m),
             children: [
-              if (session != null) _Profil(session),
-              _Groupe([
+              if (session != null) ...[
+                _Profil(session),
+                const SizedBox(height: Espace.m),
+              ],
+              GroupeLignes([
                 ListTile(
                   leading: const Icon(Icons.language),
                   title: Text(l10n.langue),
@@ -85,8 +89,9 @@ class ParametresPage extends ConsumerWidget {
                 ),
                 if (session != null) const DoubleAuth(),
               ]),
-              if (kDebugMode)
-                _Groupe([
+              if (kDebugMode) ...[
+                const SizedBox(height: Espace.m),
+                GroupeLignes([
                   ListTile(
                     leading: const Icon(Icons.palette_outlined),
                     title: Text(l10n.designSystem),
@@ -94,8 +99,10 @@ class ParametresPage extends ConsumerWidget {
                     onTap: () => context.push(Routes.designSystem),
                   ),
                 ]),
-              if (session != null)
-                _Groupe([
+              ],
+              if (session != null) ...[
+                const SizedBox(height: Espace.m),
+                GroupeLignes([
                   ListTile(
                     leading: const Icon(Icons.logout),
                     title: Text(l10n.seDeconnecter),
@@ -107,6 +114,7 @@ class ParametresPage extends ConsumerWidget {
                     ),
                   ),
                 ]),
+              ],
             ],
           ),
         ),
@@ -161,34 +169,6 @@ class _Profil extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Lignes d’une même carte, séparées par un trait.
-class _Groupe extends StatelessWidget {
-  const _Groupe(this.lignes);
-
-  final List<Widget> lignes;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: Espace.m),
-    child: Card(
-      clipBehavior: Clip.antiAlias,
-      child: ListTileTheme.merge(
-        minTileHeight: 60,
-        horizontalTitleGap: Espace.s,
-        shape: const RoundedRectangleBorder(),
-        child: Column(
-          children: [
-            for (final (i, ligne) in lignes.indexed) ...[
-              if (i > 0) const Divider(indent: Espace.m, endIndent: Espace.m),
-              ligne,
-            ],
-          ],
-        ),
-      ),
-    ),
-  );
 }
 
 class _DialogueLangue extends StatelessWidget {

@@ -82,6 +82,43 @@ void main() {
     }
   });
 
+  testWidgets(
+    'Sur téléphone, un écran avec un retour n’a pas la barre du bas',
+    (tester) async {
+      await lancer(
+        tester,
+        ecran: const Size(360, 640),
+        enregistre: {'langue': 'fr'},
+      );
+      final router = GoRouter.of(tester.element(find.byType(Coquille)));
+      for (final (adresse, section) in [
+        ('/contacts/1', '/contacts'),
+        ('/contacts/nouveau', '/contacts'),
+        ('/contacts/import', '/contacts'),
+        ('/contacts/bloquees', '/contacts'),
+        ('/campagnes/1', '/campagnes'),
+        ('/campagnes/nouvelle', '/campagnes'),
+      ]) {
+        router.go(adresse);
+        await attendre(tester);
+        expect(find.byType(NavigationBar), findsNothing, reason: adresse);
+
+        await tester.tap(find.byType(BackButton));
+        await attendre(tester);
+        expect(router.state.uri.path, section);
+        expect(find.byType(NavigationBar), findsOneWidget, reason: section);
+      }
+
+      // Un écran plus profond garde la place entière en revenant d’un cran.
+      router.go('/contacts/1/modifier');
+      await attendre(tester);
+      await tester.tap(find.byType(BackButton));
+      await attendre(tester);
+      expect(router.state.uri.path, '/contacts/1');
+      expect(find.byType(NavigationBar), findsNothing);
+    },
+  );
+
   testWidgets('Le retour du téléphone remonte sans empiler les sections', (
     tester,
   ) async {

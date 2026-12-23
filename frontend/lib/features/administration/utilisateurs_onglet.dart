@@ -7,6 +7,7 @@ import '../../core/texte.dart';
 import '../../core/theme/bouton_styles.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/ui/carte_liste.dart';
 import '../../core/ui/etiquette.dart';
 import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
@@ -58,30 +59,22 @@ class UtilisateursOnglet extends ConsumerWidget {
             spacing: Espace.s,
             children: [
               for (final u in utilisateurs)
-                Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: Espace.m,
-                      vertical: Espace.xs,
-                    ),
-                    title: Text(u.nom),
-                    subtitle: Text(
-                      [
-                        u.email,
-                        if (u.doubleAuth) l10n.doubleAuth,
-                        if (u.email == moi) l10n.votreCompte,
-                      ].join('\n'),
-                    ),
-                    trailing: Etiquette(
-                      u.actif ? u.role.libelle(l10n) : l10n.compteDesactive,
-                      ton: u.actif ? TonEtiquette.actif : TonEtiquette.discret,
-                    ),
-                    // On ne se retire pas ses propres droits.
-                    onTap: u.email == moi
-                        ? null
-                        : () => _ouvrir(context, ref, u),
-                  ),
+                CarteListe(
+                  titre: u.nom,
+                  detail: u.email,
+                  pied: [
+                    u.role.libelle(l10n),
+                    if (u.doubleAuth) l10n.doubleAuth,
+                    if (u.email == moi) l10n.votreCompte,
+                  ].join(' · '),
+                  etiquette: u.actif
+                      ? null
+                      : Etiquette(
+                          l10n.compteDesactive,
+                          ton: TonEtiquette.discret,
+                        ),
+                  // On ne se retire pas ses propres droits.
+                  onTap: u.email == moi ? null : () => _ouvrir(context, ref, u),
                 ),
             ],
           ),

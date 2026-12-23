@@ -12,8 +12,8 @@ import 'section.dart';
 
 /// Cadre commun à toutes les sections.
 ///
-/// * Téléphone : barre du bas. Les sections qui n’y sont pas s’ouvrent en
-///   plein écran depuis le menu du haut, avec un bouton retour.
+/// * Téléphone : barre du bas, sur le premier écran de ses sections seulement.
+///   Tout écran qui a un bouton retour prend la place entière.
 /// * Tablette : barre latérale réduite aux icônes.
 /// * Bureau : barre latérale avec les libellés.
 ///
@@ -30,7 +30,7 @@ class Coquille extends ConsumerStatefulWidget {
 }
 
 class _CoquilleState extends ConsumerState<Coquille>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final _arrivee = AnimationController(
     vsync: this,
     duration: Mouvement.normal,
@@ -40,29 +40,49 @@ class _CoquilleState extends ConsumerState<Coquille>
   /// Dernière section de la barre du bas à avoir été ouverte.
   Section _origine = Section.accueil;
 
+  /// De 0, la barre du bas est sortie de l’écran, à 1, elle est en place.
+  late final AnimationController _barre;
+
   Section get _active => Section.values[widget.shell.currentIndex];
+
+  bool get _avecBarre => _active.enBas && widget.adresse == _active.route;
 
   @override
   void initState() {
     super.initState();
     if (_active.enBas) _origine = _active;
+    _barre =
+        AnimationController(
+          vsync: this,
+          duration: Mouvement.normal,
+          value: _avecBarre ? 1 : 0,
+        )..addStatusListener((etat) {
+          if (etat.isDismissed) setState(() {});
+        });
   }
 
   @override
   void didUpdateWidget(Coquille ancienne) {
     super.didUpdateWidget(ancienne);
-    if (_active.enBas) {
-      _origine = _active;
+    if (_active.enBas) _origine = _active;
+    final anime = !MediaQuery.disableAnimationsOf(context);
+    if (ancienne.shell.currentIndex != widget.shell.currentIndex) {
       _arrivee.value = 1;
-    } else if (ancienne.shell.currentIndex != widget.shell.currentIndex &&
-        !MediaQuery.disableAnimationsOf(context)) {
-      _arrivee.forward(from: 0);
+      if (!_avecBarre && anime) _arrivee.forward(from: 0);
+    }
+    if (!anime) {
+      _barre.value = _avecBarre ? 1 : 0;
+    } else if (_avecBarre) {
+      _barre.animateTo(1, curve: Mouvement.courbe);
+    } else {
+      _barre.animateBack(0, curve: Mouvement.courbe);
     }
   }
 
   @override
   void dispose() {
     _arrivee.dispose();
+    _barre.dispose();
     super.dispose();
   }
 
@@ -80,6 +100,7 @@ class _CoquilleState extends ConsumerState<Coquille>
     final session = ref.watch(sessionAfficheeProvider);
     final sections = Section.values.where((s) => s.ouverteA(session)).toList();
     final largeur = MediaQuery.sizeOf(context).width;
+    final barrePresente = _avecBarre || !_barre.isDismissed;
 
     return PopScope(
       // N’est consulté qu’au premier écran d’une section.
@@ -91,7 +112,7 @@ class _CoquilleState extends ConsumerState<Coquille>
           ? Scaffold(
               body: SafeArea(
                 top: false,
-                bottom: !_active.enBas,
+                bottom: !barrePresente,
                 child: FadeTransition(
                   opacity: _arrivee,
                   child: SlideTransition(
@@ -104,12 +125,15 @@ class _CoquilleState extends ConsumerState<Coquille>
                   ),
                 ),
               ),
-              bottomNavigationBar: _active.enBas
-                  ? _BarreDuBas(
-                      sections: sections,
-                      active: _active,
-                      adresse: widget.adresse,
-                      onOuvrir: _ouvrir,
+              bottomNavigationBar: barrePresente
+                  ? _Escamotable(
+                      place: _barre,
+                      child: _BarreDuBas(
+                        sections: sections,
+                        active: _origine,
+                        adresse: widget.adresse,
+                        onOuvrir: _ouvrir,
+                      ),
                     )
                   : null,
             )
@@ -126,6 +150,31 @@ class _CoquilleState extends ConsumerState<Coquille>
                 ],
               ),
             ),
+    );
+  }
+}
+
+/// Fait descendre la barre du bas hors de l’écran, sauf la marge du système.
+class _Escamotable extends StatelessWidget {
+  const _Escamotable({required this.place, required this.child});
+
+  final Animation<double> place;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final marge = MediaQuery.paddingOf(context).bottom;
+    final hauteur = NavigationBarTheme.of(context).height! + marge;
+    return AnimatedBuilder(
+      animation: place,
+      builder: (_, barre) => ClipRect(
+        child: Align(
+          alignment: Alignment.topCenter,
+          heightFactor: (marge + (hauteur - marge) * place.value) / hauteur,
+          child: barre,
+        ),
+      ),
+      child: FadeTransition(opacity: place, child: child),
     );
   }
 }
