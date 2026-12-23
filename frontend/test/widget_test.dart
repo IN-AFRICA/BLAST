@@ -24,6 +24,8 @@ void main() {
 
     await tester.tap(find.byTooltip('Paramètres'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Langue'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
 
@@ -31,6 +33,8 @@ void main() {
     expect(find.text('Language saved.'), findsOneWidget);
     expect(preferences.getString('langue'), 'en');
 
+    await tester.tap(find.text('Language'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Device language'));
     await tester.pumpAndSettle();
     expect(find.text('Paramètres'), findsOneWidget);

@@ -7,8 +7,8 @@ import '../../core/theme/bouton_styles.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/confirmer.dart';
-import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etiquette.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import 'administration_page.dart';
 import 'domaines.dart';
@@ -34,17 +34,17 @@ class DomainesOnglet extends ConsumerWidget {
         child: Text(l10n.ajouter),
       ),
       contenu: [
-        switch (ref.watch(domainesProvider)) {
-          AsyncValue(value: []) => Text(l10n.aucunDomaine),
-          AsyncValue(value: final domaines?) => Column(
-            spacing: Espace.m,
-            children: [for (final d in domaines) _Carte(d)],
-          ),
-          AsyncValue(isLoading: true) => const Center(
-            child: CircularProgressIndicator(),
-          ),
-          _ => EtatErreur(onReessayer: () => ref.invalidate(domainesProvider)),
-        },
+        Chargement(
+          ref.watch(domainesProvider),
+          squelette: const SqueletteCartes(nombre: 2, ecart: Espace.m),
+          onReessayer: () => ref.invalidate(domainesProvider),
+          contenu: (domaines) => domaines.isEmpty
+              ? Text(l10n.aucunDomaine)
+              : Column(
+                  spacing: Espace.m,
+                  children: [for (final d in domaines) _Carte(d)],
+                ),
+        ),
       ],
     );
   }

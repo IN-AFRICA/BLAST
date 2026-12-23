@@ -38,12 +38,12 @@ abstract final class BrandColors {
   /// Texte indicatif d’un champ (placeholder, encre 65 %).
   static final encreIndice = encre.withValues(alpha: 0.65);
 
-  /// Bordure d’un champ (encre 45 %).
-  static final encreBordure = encre.withValues(alpha: 0.45);
+  /// Bordure d’un champ (encre 35 %).
+  static final encreBordure = encre.withValues(alpha: 0.35);
 
-  /// Séparateurs de listes (divide-encre/15).
-  static final encreTrait = encre.withValues(alpha: 0.15);
+  /// Séparateurs de listes (encre 12 %).
+  static final encreTrait = encre.withValues(alpha: 0.12);
 
-  /// Bord des barres du bas : plus visible qu’un séparateur (encre 25 %).
-  static final encreBarre = encre.withValues(alpha: 0.25);
+  /// Bord des barres du bas : plus visible qu’un séparateur (encre 18 %).
+  static final encreBarre = encre.withValues(alpha: 0.18);
 }

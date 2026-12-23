@@ -51,6 +51,6 @@ void main() {
     expect(find.byTooltip('Plus'), findsNothing);
     await tester.tap(find.text('Paramètres'));
     await tester.pumpAndSettle();
-    expect(find.text('test@example.com, Analyste'), findsOneWidget);
+    expect(find.text('Analyste'), findsOneWidget);
   });
 }

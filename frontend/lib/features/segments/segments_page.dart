@@ -8,8 +8,8 @@ import '../../core/theme/bouton_styles.dart';
 import '../../core/navigation/coquille.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/carte_liste.dart';
-import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import 'segment_libelles.dart';
 import 'segments_repository.dart';
@@ -26,6 +26,7 @@ class SegmentsPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: retourSection(context),
+        titleSpacing: retourSection(context) == null ? null : 0,
         title: Text(l10n.segments),
         actions: [
           FilledButton.icon(
@@ -37,34 +38,34 @@ class SegmentsPage extends ConsumerWidget {
           const SizedBox(width: Espace.m),
         ],
       ),
-      body: switch (ref.watch(segmentsProvider)) {
-        AsyncValue(value: []) => EtatVide(
-          icone: Section.segments.icone,
-          titre: l10n.segmentsVideTitre,
-          action: FilledButton(
-            onPressed: creer,
-            child: Text(l10n.creerSegment),
-          ),
-        ),
-        AsyncValue(value: final segments?) => ListView.separated(
-          padding: const EdgeInsets.all(Espace.m),
-          itemCount: segments.length,
-          separatorBuilder: (_, _) => const SizedBox(height: Espace.s),
-          itemBuilder: (_, i) => CarteListe(
-            titre: segments[i].nom,
-            detail: resumer(segments[i].regles, l10n),
-            pied: l10n.audience(
-              segments[i].audience.joignables,
-              segments[i].audience.total,
-            ),
-            onTap: () => context.go(Routes.segment(segments[i].id)),
-          ),
-        ),
-        AsyncValue(isLoading: true) => const Center(
-          child: CircularProgressIndicator(),
-        ),
-        _ => EtatErreur(onReessayer: () => ref.invalidate(segmentsProvider)),
-      },
+      body: Chargement(
+        ref.watch(segmentsProvider),
+        squelette: const SqueletteCartes(marge: EdgeInsets.all(Espace.m)),
+        onReessayer: () => ref.invalidate(segmentsProvider),
+        contenu: (segments) => segments.isEmpty
+            ? EtatVide(
+                icone: Section.segments.icone,
+                titre: l10n.segmentsVideTitre,
+                action: FilledButton(
+                  onPressed: creer,
+                  child: Text(l10n.creerSegment),
+                ),
+              )
+            : ListView.separated(
+                padding: const EdgeInsets.all(Espace.m),
+                itemCount: segments.length,
+                separatorBuilder: (_, _) => const SizedBox(height: Espace.s),
+                itemBuilder: (_, i) => CarteListe(
+                  titre: segments[i].nom,
+                  detail: resumer(segments[i].regles, l10n),
+                  pied: l10n.audience(
+                    segments[i].audience.joignables,
+                    segments[i].audience.total,
+                  ),
+                  onTap: () => context.go(Routes.segment(segments[i].id)),
+                ),
+              ),
+      ),
     );
   }
 }

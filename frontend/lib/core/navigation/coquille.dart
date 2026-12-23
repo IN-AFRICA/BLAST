@@ -77,7 +77,7 @@ class _CoquilleState extends ConsumerState<Coquille>
 
   @override
   Widget build(BuildContext context) {
-    final session = ref.watch(sessionProvider);
+    final session = ref.watch(sessionAfficheeProvider);
     final sections = Section.values.where((s) => s.ouverteA(session)).toList();
     final largeur = MediaQuery.sizeOf(context).width;
 
@@ -179,6 +179,7 @@ class _BarreDuBas extends ConsumerWidget {
         border: Border(
           top: BorderSide(
             color: relayee ? Colors.transparent : BrandColors.encreBarre,
+            width: traitFin,
           ),
         ),
       ),

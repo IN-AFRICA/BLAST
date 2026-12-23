@@ -25,7 +25,7 @@ void main() {
       ('Modèles', 'Nouvelles du mois'),
       ('Statistiques', 'Taux de clic par campagne'),
       ('Administration', 'gestion@blast.example'),
-      ('Paramètres', 'Langue de l’appareil'),
+      ('Paramètres', 'Double authentification'),
     ]) {
       await tester.tap(
         find.descendant(of: barre, matching: find.text(section)),
@@ -97,7 +97,7 @@ void main() {
     await tester.tap(find.text('Statistiques'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 2; i++) {
-      await tester.tap(find.text('Contacts'));
+      await tester.tap(find.text('Contacts').last);
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Plus'));
       await tester.pumpAndSettle();

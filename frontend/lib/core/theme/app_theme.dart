@@ -98,7 +98,9 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
         titleTextStyle: text.titleLarge,
-        shape: Border(bottom: BorderSide(color: BrandColors.encreTrait)),
+        shape: Border(
+          bottom: BorderSide(color: BrandColors.encreTrait, width: traitFin),
+        ),
       ),
       // Barre latérale sombre, comme l’espace interne du site (web et bureau).
       navigationRailTheme: NavigationRailThemeData(
@@ -147,6 +149,7 @@ abstract final class AppTheme {
         indicatorColor: BrandColors.cobalt,
         indicatorSize: TabBarIndicatorSize.label,
         dividerColor: BrandColors.encreTrait,
+        dividerHeight: traitFin,
         overlayColor: const WidgetStatePropertyAll(BrandColors.brume),
       ),
 
@@ -313,8 +316,8 @@ abstract final class AppTheme {
       ),
       dividerTheme: DividerThemeData(
         color: BrandColors.encreTrait,
-        thickness: 1,
-        space: 1,
+        thickness: traitFin,
+        space: traitFin,
       ),
       listTileTheme: ListTileThemeData(
         iconColor: BrandColors.encreDouce,

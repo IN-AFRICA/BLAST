@@ -19,6 +19,7 @@ import '../../core/ui/etat_vide.dart';
 import '../../core/ui/etiquette.dart';
 import '../../core/ui/filtre_menu.dart';
 import '../../core/ui/pagination.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import 'contact.dart';
 import 'contact_libelles.dart';
@@ -64,7 +65,7 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
     final hauteur = _pagination.currentContext?.size?.height;
     ref
         .read(paginationVisibleProvider.notifier)
-        .noter(hauteur != null && liste.extentAfter < hauteur + 1);
+        .noter(hauteur != null && liste.extentAfter < hauteur + traitFin);
     return false;
   }
 
@@ -150,9 +151,20 @@ class _ContactsPageState extends ConsumerState<ContactsPage> {
               // Les anciens résultats restent affichés pendant le chargement.
               SizedBox(
                 height: 2,
-                child: page.isLoading ? const LinearProgressIndicator() : null,
+                child: page.isLoading && page.hasValue
+                    ? const LinearProgressIndicator()
+                    : null,
               ),
-              Expanded(child: _resultats(l10n, page, filtre, large, marge)),
+              Expanded(
+                child: FonduSquelette(
+                  enAttente: page.isLoading && !page.hasValue,
+                  squelette: SqueletteLignes(
+                    avatar: true,
+                    marge: EdgeInsets.fromLTRB(marge, Espace.l, marge, 0),
+                  ),
+                  child: _resultats(l10n, page, filtre, large, marge),
+                ),
+              ),
             ],
           );
         },
@@ -263,19 +275,22 @@ class _Menu extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final enregistrer = ref.watch(enregistrerFichierProvider);
     final peut =
-        ref.watch(sessionProvider)?.peut(Droit.exporterContacts) ?? false;
+        ref.watch(sessionAfficheeProvider)?.peut(Droit.exporterContacts) ??
+        false;
     return MenuPlus(
       actions: [
-        MenuItemButton(
-          onPressed: () => context.go(Routes.adressesBloquees),
-          child: Text(l10n.adressesBloquees),
+        (
+          icone: Icons.block,
+          libelle: l10n.adressesBloquees,
+          onTap: () => context.go(Routes.adressesBloquees),
         ),
         if (peut && enregistrer != null)
-          MenuItemButton(
-            onPressed: () => _exporter(context, ref, enregistrer),
-            child: Text(
-              filtre.estVide ? l10n.exporterTout : l10n.exporterResultats,
-            ),
+          (
+            icone: Icons.download,
+            libelle: filtre.estVide
+                ? l10n.exporterTout
+                : l10n.exporterResultats,
+            onTap: () => _exporter(context, ref, enregistrer),
           ),
       ],
     );

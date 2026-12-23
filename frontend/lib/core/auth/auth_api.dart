@@ -72,7 +72,7 @@ class AuthApi implements AuthService {
   @override
   Future<void> deconnecter() async {
     try {
-      await _api.post('auth/logout');
+      await _api.post('auth/logout').timeout(const Duration(seconds: 4));
     } finally {
       await _api.oublier();
     }

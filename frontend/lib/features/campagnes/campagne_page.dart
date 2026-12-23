@@ -10,14 +10,15 @@ import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/bloc_infos.dart';
 import '../../core/ui/confirmer.dart';
-import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../core/ui/etiquette.dart';
 import '../../core/ui/filtre_menu.dart';
 import '../../core/ui/pagination.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import '../contacts/contacts_repository.dart';
 import '../modeles/apercu_modele.dart';
+import '../statistiques/statistiques_page.dart';
 import '../statistiques/tuiles_bilan.dart';
 import 'campagne.dart';
 import 'campagne_libelles.dart';
@@ -78,20 +79,17 @@ class CampagnePage extends ConsumerWidget {
           ],
         ],
       ),
-      body: switch (charge) {
-        AsyncValue(value: final campagne?) => _Contenu(campagne),
-        AsyncValue(isLoading: true) => const Center(
-          child: CircularProgressIndicator(),
-        ),
-        AsyncValue(hasError: true) => EtatErreur(
-          onReessayer: () => ref.invalidate(campagneProvider(id)),
-        ),
-        _ => EtatVide(
+      body: Chargement(
+        charge,
+        squelette: const SqueletteBilan(),
+        onReessayer: () => ref.invalidate(campagneProvider(id)),
+        contenu: _Contenu.new,
+        absent: EtatVide(
           icone: Icons.campaign_outlined,
           titre: l10n.campagneIntrouvable,
           message: l10n.campagneIntrouvableMessage,
         ),
-      },
+      ),
     );
   }
 }
@@ -428,64 +426,66 @@ class _DestinatairesState extends ConsumerState<_Destinataires> {
               ],
             ),
             const SizedBox(height: Espace.s),
-            switch (ref.watch(destinatairesProvider(demande))) {
-              AsyncValue(value: (envois: _, total: 0)) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: Espace.m),
-                child: Text(l10n.aucunDestinataire, style: text.bodyMedium),
-              ),
-              AsyncValue(value: final liste?) => Column(
-                children: [
-                  for (final envoi in liste.envois) ...[
-                    const Divider(),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: Espace.xs),
-                      child: Row(
-                        spacing: Espace.s,
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+            Chargement(
+              ref.watch(destinatairesProvider(demande)),
+              squelette: const SqueletteLignes(nombre: 4),
+              onReessayer: () => ref.invalidate(destinatairesProvider(demande)),
+              contenu: (liste) => liste.total == 0
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Espace.m),
+                      child: Text(
+                        l10n.aucunDestinataire,
+                        style: text.bodyMedium,
+                      ),
+                    )
+                  : Column(
+                      children: [
+                        for (final envoi in liste.envois) ...[
+                          const Divider(),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: Espace.xs,
+                            ),
+                            child: Row(
+                              spacing: Espace.s,
                               children: [
-                                Text(envoi.nom, style: text.titleSmall),
-                                if (envoi.nom != envoi.email)
-                                  Text(
-                                    envoi.email,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: text.bodySmall,
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(envoi.nom, style: text.titleSmall),
+                                      if (envoi.nom != envoi.email)
+                                        Text(
+                                          envoi.email,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: text.bodySmall,
+                                        ),
+                                      if (_reactions(envoi, l10n) case final r
+                                          when r.isNotEmpty)
+                                        Text(r, style: text.bodySmall),
+                                    ],
                                   ),
-                                if (_reactions(envoi, l10n) case final r
-                                    when r.isNotEmpty)
-                                  Text(r, style: text.bodySmall),
+                                ),
+                                Etiquette(
+                                  envoi.etat.libelle(l10n),
+                                  ton: envoi.etat.ton,
+                                ),
                               ],
                             ),
                           ),
-                          Etiquette(
-                            envoi.etat.libelle(l10n),
-                            ton: envoi.etat.ton,
-                          ),
                         ],
-                      ),
+                        const Divider(),
+                        Pagination(
+                          page: _page,
+                          parPage: CampagnesRepository.parPage,
+                          total: liste.total,
+                          onPage: (page) => setState(() => _page = page),
+                        ),
+                      ],
                     ),
-                  ],
-                  const Divider(),
-                  Pagination(
-                    page: _page,
-                    parPage: CampagnesRepository.parPage,
-                    total: liste.total,
-                    onPage: (page) => setState(() => _page = page),
-                  ),
-                ],
-              ),
-              AsyncValue(isLoading: true) => const Padding(
-                padding: EdgeInsets.all(Espace.m),
-                child: Center(child: CircularProgressIndicator()),
-              ),
-              _ => EtatErreur(
-                onReessayer: () =>
-                    ref.invalidate(destinatairesProvider(demande)),
-              ),
-            },
+            ),
           ],
         ),
       ),

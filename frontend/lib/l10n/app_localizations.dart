@@ -296,17 +296,23 @@ abstract class AppLocalizations {
   /// **'Mot de passe oublié ? Contactez un administrateur.'**
   String get motDePasseOublie;
 
-  /// No description provided for @compte.
-  ///
-  /// In fr, this message translates to:
-  /// **'Compte'**
-  String get compte;
-
   /// No description provided for @seDeconnecter.
   ///
   /// In fr, this message translates to:
   /// **'Se déconnecter'**
   String get seDeconnecter;
+
+  /// No description provided for @deconnexionTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter ?'**
+  String get deconnexionTitre;
+
+  /// No description provided for @deconnexionEnCours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déconnexion en cours'**
+  String get deconnexionEnCours;
 
   /// No description provided for @rechercherContact.
   ///
@@ -355,6 +361,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucun résultat'**
   String get aucunResultat;
+
+  /// No description provided for @chargement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement en cours'**
+  String get chargement;
 
   /// No description provided for @chargementImpossible.
   ///
@@ -1429,12 +1441,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Les campagnes déjà envoyées ne changent pas.'**
   String get supprimerModeleMessage;
-
-  /// No description provided for @compteConnecteRole.
-  ///
-  /// In fr, this message translates to:
-  /// **'{email}, {role}'**
-  String compteConnecteRole(String email, String role);
 
   /// No description provided for @roleAdministrateur.
   ///

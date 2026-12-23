@@ -121,6 +121,22 @@ void main() {
     expect(coffre.valeur, 'r1');
   });
 
+  test(
+    'Un renouvellement en retard ne rouvre pas une session fermée',
+    () async {
+      serveur.expire = true;
+      final appel = expectLater(api.get('users'), throwsA(isA<ApiException>()));
+      // Le jeton est refusé, le renouvellement part, puis on se déconnecte.
+      while (serveur.appels.isEmpty) {
+        await Future<void>.delayed(const Duration(milliseconds: 1));
+      }
+      await api.oublier();
+      await appel;
+      expect(coffre.valeur, isNull);
+      expect(pertes, 0);
+    },
+  );
+
   test('Les filtres vides ne partent pas', () async {
     final reponse = await api.get('users', {'a': null, 'b': '', 'page': 0});
     expect((reponse as Json)['recherche'], 'page=0');

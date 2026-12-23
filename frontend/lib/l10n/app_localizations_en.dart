@@ -111,10 +111,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Forgot your password? Contact an administrator.';
 
   @override
-  String get compte => 'Account';
+  String get seDeconnecter => 'Sign out';
 
   @override
-  String get seDeconnecter => 'Sign out';
+  String get deconnexionTitre => 'Sign out?';
+
+  @override
+  String get deconnexionEnCours => 'Signing out';
 
   @override
   String get rechercherContact => 'Search contacts';
@@ -165,6 +168,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aucunResultat => 'No results';
+
+  @override
+  String get chargement => 'Loading';
 
   @override
   String get chargementImpossible => 'Could not load';
@@ -857,11 +863,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supprimerModeleMessage => 'Campaigns already sent do not change.';
-
-  @override
-  String compteConnecteRole(String email, String role) {
-    return '$email, $role';
-  }
 
   @override
   String get roleAdministrateur => 'Administrator';

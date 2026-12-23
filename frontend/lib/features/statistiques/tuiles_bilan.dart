@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import '../campagnes/campagne.dart';
 
@@ -54,30 +55,75 @@ class TuilesBilan extends StatelessWidget {
       ],
     ];
 
-    return LayoutBuilder(
-      builder: (context, contraintes) {
-        final colonnes = contraintes.maxWidth < Largeur.tablette
-            ? 2
-            : essentiel
-            ? 4
-            : 3;
-        final largeur =
-            (contraintes.maxWidth - Espace.s * (colonnes - 1)) / colonnes;
-        return Wrap(
-          spacing: Espace.s,
-          runSpacing: Espace.s,
-          children: [
-            for (final (libelle, valeur, detail) in tuiles)
-              SizedBox(
-                // Arrondi vers le bas, pour rester sur la ligne.
-                width: largeur.floorToDouble(),
-                child: _Tuile(libelle, nombre(context, valeur), detail),
-              ),
-          ],
-        );
-      },
+    return _Grille(
+      essentiel: essentiel,
+      children: [
+        for (final (libelle, valeur, detail) in tuiles)
+          _Tuile(libelle, nombre(context, valeur), detail),
+      ],
     );
   }
+}
+
+/// À la place de TuilesBilan pendant le chargement.
+class SqueletteTuiles extends StatelessWidget {
+  const SqueletteTuiles({super.key, this.essentiel = false});
+
+  final bool essentiel;
+
+  @override
+  Widget build(BuildContext context) => _Grille(
+    essentiel: essentiel,
+    children: [
+      for (var i = 0; i < (essentiel ? 4 : 6); i++)
+        const Card(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: Espace.m,
+              vertical: Espace.m,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: Espace.xs,
+              children: [
+                Bloc(largeur: 64, hauteur: 12),
+                Bloc(largeur: 88, hauteur: 24),
+                Bloc(largeur: 104, hauteur: 12),
+              ],
+            ),
+          ),
+        ),
+    ],
+  );
+}
+
+class _Grille extends StatelessWidget {
+  const _Grille({required this.essentiel, required this.children});
+
+  final bool essentiel;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, contraintes) {
+      final colonnes = contraintes.maxWidth < Largeur.tablette
+          ? 2
+          : essentiel
+          ? 4
+          : 3;
+      final largeur =
+          (contraintes.maxWidth - Espace.s * (colonnes - 1)) / colonnes;
+      return Wrap(
+        spacing: Espace.s,
+        runSpacing: Espace.s,
+        children: [
+          for (final tuile in children)
+            // Arrondi vers le bas, pour rester sur la ligne.
+            SizedBox(width: largeur.floorToDouble(), child: tuile),
+        ],
+      );
+    },
+  );
 }
 
 class _Tuile extends StatelessWidget {

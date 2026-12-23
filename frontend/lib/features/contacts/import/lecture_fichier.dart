@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
+import 'package:flutter/foundation.dart';
 import 'package:xml/xml.dart';
 
 import '../../../core/texte.dart';
@@ -41,6 +41,12 @@ const lignesMaxFichier = 20000;
 /// piégé peut en contenir un énorme.
 const _tailleMaxPartie = 60 * 1024 * 1024;
 const _colonnesMax = 200;
+
+/// Lit un gros fichier à part, sans figer l’écran.
+Future<Tableau> lireFichierEnFond(Uint8List octets) async =>
+    octets.length < 100 * 1024
+    ? lireFichier(octets)
+    : await compute(lireFichier, octets);
 
 /// Lit un CSV ou la première feuille d’un classeur .xlsx. Le format se
 /// reconnaît au contenu, pas à l’extension. Lève [FichierRefuse].

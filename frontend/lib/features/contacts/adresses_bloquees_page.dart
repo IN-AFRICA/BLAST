@@ -5,10 +5,10 @@ import '../../core/texte.dart';
 import '../../core/theme/bouton_styles.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
-import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../core/ui/etiquette.dart';
 import '../../core/ui/pagination.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import 'contact_libelles.dart';
 import 'contacts_repository.dart';
@@ -48,7 +48,6 @@ class _AdressesBloqueesPageState extends ConsumerState<AdressesBloqueesPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final bloquees = ref.watch(adressesBloqueesProvider(_page));
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
@@ -62,62 +61,67 @@ class _AdressesBloqueesPageState extends ConsumerState<AdressesBloqueesPage> {
           const SizedBox(width: Espace.m),
         ],
       ),
-      body: switch (bloquees) {
-        AsyncValue(value: (adresses: _, total: 0)) => EtatVide(
-          icone: Icons.block,
-          titre: l10n.aucuneAdresseBloquee,
+      body: Chargement(
+        ref.watch(adressesBloqueesProvider(_page)),
+        squelette: const SqueletteLignes(
+          marge: EdgeInsets.symmetric(horizontal: Espace.m),
+          largeur: Largeur.texte,
         ),
-        AsyncValue(value: final liste?) => ListView(
-          padding: const EdgeInsets.symmetric(horizontal: Espace.m),
-          children: [
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: Largeur.texte),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final adresse in liste.adresses) ...[
-                      if (adresse != liste.adresses.first) const Divider(),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: Espace.s),
-                        child: Row(
-                          spacing: Espace.s,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                adresse.email,
-                                style: Theme.of(context).textTheme.bodySmall!
-                                    .copyWith(color: BrandColors.encre),
+        onReessayer: () => ref.invalidate(adressesBloqueesProvider),
+        contenu: (liste) => liste.total == 0
+            ? EtatVide(icone: Icons.block, titre: l10n.aucuneAdresseBloquee)
+            : ListView(
+                padding: const EdgeInsets.symmetric(horizontal: Espace.m),
+                children: [
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: Largeur.texte,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (final adresse in liste.adresses) ...[
+                            if (adresse != liste.adresses.first)
+                              const Divider(),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: Espace.s,
+                              ),
+                              child: Row(
+                                spacing: Espace.s,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      adresse.email,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall!
+                                          .copyWith(color: BrandColors.encre),
+                                    ),
+                                  ),
+                                  Etiquette(
+                                    adresse.raison.libelle(l10n),
+                                    ton: adresse.raison.ton,
+                                  ),
+                                ],
                               ),
                             ),
-                            Etiquette(
-                              adresse.raison.libelle(l10n),
-                              ton: adresse.raison.ton,
-                            ),
                           ],
-                        ),
+                          const Divider(),
+                          Pagination(
+                            page: _page,
+                            parPage: ContactsRepository.parPage,
+                            total: liste.total,
+                            onPage: (page) => setState(() => _page = page),
+                          ),
+                        ],
                       ),
-                    ],
-                    const Divider(),
-                    Pagination(
-                      page: _page,
-                      parPage: ContactsRepository.parPage,
-                      total: liste.total,
-                      onPage: (page) => setState(() => _page = page),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ),
-          ],
-        ),
-        AsyncValue(isLoading: true) => const Center(
-          child: CircularProgressIndicator(),
-        ),
-        _ => EtatErreur(
-          onReessayer: () => ref.invalidate(adressesBloqueesProvider),
-        ),
-      },
+      ),
     );
   }
 }

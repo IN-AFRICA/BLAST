@@ -24,6 +24,7 @@ import '../../features/statistiques/statistiques_page.dart';
 import '../auth/session.dart';
 import '../navigation/coquille.dart';
 import '../navigation/section.dart';
+import '../theme/tokens.dart';
 import 'routes.dart';
 
 /// Adresse demandée avant la connexion, pour y revenir ensuite.
@@ -63,11 +64,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
-      GoRoute(path: Routes.connexion, builder: (_, _) => const ConnexionPage()),
+      GoRoute(
+        path: Routes.connexion,
+        pageBuilder: (_, state) => _enFondu(state, const ConnexionPage()),
+      ),
       // Une branche par section : chacune garde son état quand on en change.
       StatefulShellRoute.indexedStack(
-        builder: (_, state, shell) =>
-            Coquille(shell: shell, adresse: state.uri.path),
+        pageBuilder: (_, state, shell) =>
+            _enFondu(state, Coquille(shell: shell, adresse: state.uri.path)),
         branches: [
           for (final section in Section.values)
             StatefulShellBranch(
@@ -94,6 +98,20 @@ final routerProvider = Provider<GoRouter>((ref) {
   });
   return router;
 });
+
+/// Passage de la connexion à l’application, et retour.
+Page<void> _enFondu(GoRouterState state, Widget child) => CustomTransitionPage(
+  key: state.pageKey,
+  transitionDuration: Mouvement.lent,
+  transitionsBuilder: (context, arrivee, _, page) =>
+      MediaQuery.disableAnimationsOf(context)
+      ? page
+      : FadeTransition(
+          opacity: arrivee.drive(CurveTween(curve: Curves.easeOutCubic)),
+          child: page,
+        ),
+  child: child,
+);
 
 Widget _page(Section section) => switch (section) {
   Section.accueil => const AccueilPage(),

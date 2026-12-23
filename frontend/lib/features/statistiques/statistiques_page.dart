@@ -5,8 +5,8 @@ import '../../core/navigation/section.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/navigation/menu_plus.dart';
 import '../../core/theme/tokens.dart';
-import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import '../campagnes/campagne.dart';
 import 'statistiques_repository.dart';
@@ -28,7 +28,6 @@ class _StatistiquesPageState extends ConsumerState<StatistiquesPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    final statistiques = ref.watch(statistiquesProvider(_periode));
 
     Widget carte(String titre, Widget contenu) => Padding(
       padding: const EdgeInsets.only(top: Espace.s),
@@ -74,36 +73,39 @@ class _StatistiquesPageState extends ConsumerState<StatistiquesPage> {
             ),
           ),
           Expanded(
-            child: switch (statistiques) {
-              AsyncValue(value: (total: _, campagnes: [])) => EtatVide(
-                icone: Section.statistiques.icone,
-                titre: l10n.statistiquesVideTitre,
-              ),
-              AsyncValue(value: final stats?) => SingleChildScrollView(
-                padding: const EdgeInsets.all(Espace.m),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 880),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        AlertePlaintes(stats.total),
-                        TuilesBilan(stats.total),
-                        carte(l10n.tauxClicTitre, TauxClic(stats.campagnes)),
-                        carte(l10n.detailCampagnes, _Detail(stats.campagnes)),
-                      ],
+            child: Chargement(
+              ref.watch(statistiquesProvider(_periode)),
+              squelette: const SqueletteBilan(),
+              onReessayer: () => ref.invalidate(statistiquesProvider(_periode)),
+              contenu: (stats) => stats.campagnes.isEmpty
+                  ? EtatVide(
+                      icone: Section.statistiques.icone,
+                      titre: l10n.statistiquesVideTitre,
+                    )
+                  : SingleChildScrollView(
+                      padding: const EdgeInsets.all(Espace.m),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 880),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              AlertePlaintes(stats.total),
+                              TuilesBilan(stats.total),
+                              carte(
+                                l10n.tauxClicTitre,
+                                TauxClic(stats.campagnes),
+                              ),
+                              carte(
+                                l10n.detailCampagnes,
+                                _Detail(stats.campagnes),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
-              AsyncValue(isLoading: true) => const Center(
-                child: CircularProgressIndicator(),
-              ),
-              _ => EtatErreur(
-                onReessayer: () =>
-                    ref.invalidate(statistiquesProvider(_periode)),
-              ),
-            },
+            ),
           ),
         ],
       ),
@@ -311,4 +313,23 @@ class _Tableau extends StatelessWidget {
       ),
     );
   }
+}
+
+/// À la place des chiffres et des cartes d’un bilan.
+class SqueletteBilan extends StatelessWidget {
+  const SqueletteBilan({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.all(Espace.m),
+    child: Center(
+      child: SizedBox(
+        width: 880,
+        child: Column(
+          spacing: Espace.s,
+          children: [SqueletteTuiles(), SqueletteInfos(), SqueletteInfos()],
+        ),
+      ),
+    ),
+  );
 }

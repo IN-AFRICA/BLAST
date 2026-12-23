@@ -8,8 +8,8 @@ import '../../core/theme/bouton_styles.dart';
 import '../../core/navigation/coquille.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/carte_liste.dart';
-import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import 'modele.dart';
 import 'modeles_repository.dart';
@@ -33,6 +33,7 @@ class ModelesPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: retourSection(context),
+        titleSpacing: retourSection(context) == null ? null : 0,
         title: Text(l10n.modeles),
         actions: [
           FilledButton.icon(
@@ -44,28 +45,31 @@ class ModelesPage extends ConsumerWidget {
           const SizedBox(width: Espace.m),
         ],
       ),
-      body: switch (ref.watch(modelesProvider)) {
-        AsyncValue(value: []) => EtatVide(
-          icone: Section.modeles.icone,
-          titre: l10n.modelesVideTitre,
-          action: FilledButton(onPressed: creer, child: Text(l10n.creerModele)),
-        ),
-        AsyncValue(value: final modeles?) => ListView.separated(
-          padding: const EdgeInsets.all(Espace.m),
-          itemCount: modeles.length,
-          separatorBuilder: (_, _) => const SizedBox(height: Espace.s),
-          itemBuilder: (_, i) => CarteListe(
-            titre: modeles[i].nom,
-            detail: l10n.objetDuMessage(modeles[i].objet),
-            pied: pied(modeles[i]),
-            onTap: () => context.go(Routes.modele(modeles[i].id)),
-          ),
-        ),
-        AsyncValue(isLoading: true) => const Center(
-          child: CircularProgressIndicator(),
-        ),
-        _ => EtatErreur(onReessayer: () => ref.invalidate(modelesProvider)),
-      },
+      body: Chargement(
+        ref.watch(modelesProvider),
+        squelette: const SqueletteCartes(marge: EdgeInsets.all(Espace.m)),
+        onReessayer: () => ref.invalidate(modelesProvider),
+        contenu: (modeles) => modeles.isEmpty
+            ? EtatVide(
+                icone: Section.modeles.icone,
+                titre: l10n.modelesVideTitre,
+                action: FilledButton(
+                  onPressed: creer,
+                  child: Text(l10n.creerModele),
+                ),
+              )
+            : ListView.separated(
+                padding: const EdgeInsets.all(Espace.m),
+                itemCount: modeles.length,
+                separatorBuilder: (_, _) => const SizedBox(height: Espace.s),
+                itemBuilder: (_, i) => CarteListe(
+                  titre: modeles[i].nom,
+                  detail: l10n.objetDuMessage(modeles[i].objet),
+                  pied: pied(modeles[i]),
+                  onTap: () => context.go(Routes.modele(modeles[i].id)),
+                ),
+              ),
+      ),
     );
   }
 }

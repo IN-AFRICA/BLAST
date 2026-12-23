@@ -8,7 +8,7 @@ import '../../core/theme/tokens.dart';
 import '../../core/ui/confirmer.dart';
 import '../../l10n/app_localizations.dart';
 
-/// État de la double authentification du compte, pour l’activer ou la retirer.
+/// Ligne des paramètres pour activer ou retirer la double authentification.
 class DoubleAuth extends ConsumerWidget {
   const DoubleAuth({super.key});
 
@@ -40,18 +40,12 @@ class DoubleAuth extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final active = ref.watch(sessionProvider)?.doubleAuth ?? false;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: SwitchListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: Espace.m,
-          vertical: Espace.xs,
-        ),
-        value: active,
-        onChanged: (oui) => _changer(context, ref, oui),
-        title: Text(l10n.doubleAuth),
-      ),
+    final active = ref.watch(sessionAfficheeProvider)?.doubleAuth ?? false;
+    return SwitchListTile(
+      secondary: const Icon(Icons.verified_user_outlined),
+      value: active,
+      onChanged: (oui) => _changer(context, ref, oui),
+      title: Text(l10n.doubleAuth),
     );
   }
 }

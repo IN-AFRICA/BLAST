@@ -41,6 +41,9 @@ abstract final class Rayon {
   /// Boutons, étiquettes, puces : en pilule (rounded-full), via StadiumBorder.
 }
 
+/// Épaisseur des séparateurs et du bord des barres.
+const traitFin = 0.5;
+
 /// Hauteur des boutons (h-10, h-12, h-13).
 enum TailleBouton {
   petit(40, 16, 14),

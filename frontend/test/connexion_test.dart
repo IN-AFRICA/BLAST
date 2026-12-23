@@ -36,6 +36,33 @@ void main() {
     expect(find.text('Accueil'), findsOneWidget);
   });
 
+  testWidgets('Un refus ne déplace pas les champs et garde le clavier', (
+    tester,
+  ) async {
+    for (final ecran in const [Size(360, 640), Size(1280, 800)]) {
+      await lancer(tester, enregistre: _fr, connecte: false, ecran: ecran);
+      final champs = find.byType(TextFormField);
+      final avant = tester.getTopLeft(champs.first);
+      await tester.enterText(champs.first, 'test@example.com');
+      await tester.enterText(champs.last, 'court');
+
+      for (var essai = 0; essai < 2; essai++) {
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(
+          find.text('Adresse ou mot de passe incorrect.'),
+          essai == 0 ? findsNothing : findsOneWidget,
+        );
+        expect(tester.getTopLeft(champs.first), avant);
+        await tester.pumpAndSettle();
+        expect(find.text('Adresse ou mot de passe incorrect.'), findsOneWidget);
+        expect(tester.getTopLeft(champs.first), avant);
+        expect(tester.testTextInput.isVisible, isTrue);
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('Après la connexion, on revient à l’adresse demandée', (
     tester,
   ) async {
@@ -54,12 +81,28 @@ void main() {
     await lancer(tester, enregistre: _fr);
     await tester.tap(find.byTooltip('Paramètres'));
     await tester.pumpAndSettle();
-    expect(find.text('test@example.com, Administrateur'), findsOneWidget);
+    expect(find.text('test@example.com'), findsOneWidget);
+    expect(find.text('Administrateur'), findsOneWidget);
     await tester.ensureVisible(find.text('Se déconnecter'));
     await tester.pumpAndSettle();
+
     await tester.tap(find.text('Se déconnecter'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Annuler'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ConnexionPage), findsNothing);
+
+    await tester.tap(find.text('Se déconnecter'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Se déconnecter').last);
+    await tester.pump();
+    // Pendant le fondu, l’écran quitté garde son contenu.
+    await tester.pump(const Duration(milliseconds: 100));
     expect(find.byType(ConnexionPage), findsOneWidget);
+    expect(find.text('test@example.com'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('test@example.com'), findsNothing);
+    expect(find.text('Se déconnecter'), findsNothing);
 
     await _remplir(tester, 'autre@example.com', 'mot-de-passe');
     expect(find.text('Accueil'), findsOneWidget);
@@ -68,7 +111,12 @@ void main() {
   testWidgets('Avec la double authentification, un code est demandé', (
     tester,
   ) async {
-    await lancer(tester, enregistre: _fr, connecte: false);
+    await lancer(
+      tester,
+      enregistre: _fr,
+      connecte: false,
+      ecran: const Size(360, 800),
+    );
     await _remplir(tester, 'admin@blast.example', 'mot-de-passe');
     expect(find.text('Code de vérification'), findsOneWidget);
 

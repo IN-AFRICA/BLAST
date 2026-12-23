@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,9 +8,11 @@ import '../../core/auth/auth_service.dart';
 import '../../core/auth/session.dart';
 import '../../core/brand/blast_logo.dart';
 import '../../core/brand/brand_mark.dart';
+import '../../core/brand/ondes.dart';
 import '../../core/texte.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/ui/bouton_attente.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Connexion. Une fois la session ouverte, le routeur quitte cet écran seul.
@@ -16,42 +20,129 @@ class ConnexionPage extends StatelessWidget {
   const ConnexionPage({super.key});
 
   @override
+  Widget build(BuildContext context) =>
+      MediaQuery.sizeOf(context).width >= Largeur.bureau
+      ? const Scaffold(
+          body: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: _Panneau()),
+              Expanded(child: _Bureau()),
+            ],
+          ),
+        )
+      : const _Telephone();
+}
+
+/// L’identité en haut, sur fond encre, et le formulaire dans une feuille
+/// blanche. Rien n’est centré en hauteur : un message d’erreur ou le clavier ne
+/// déplacent pas les champs.
+class _Telephone extends StatelessWidget {
+  const _Telephone();
+
+  @override
   Widget build(BuildContext context) {
-    final bureau = MediaQuery.sizeOf(context).width >= Largeur.bureau;
-    final formulaire = SafeArea(
-      child: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(Espace.l),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
+    final ecran = MediaQuery.sizeOf(context).height;
+    final haut = (ecran * 0.32).clamp(168.0, 320.0);
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+        systemNavigationBarColor: BrandColors.blanc,
+        systemNavigationBarIconBrightness: Brightness.dark,
+      ),
+      child: Scaffold(
+        backgroundColor: BrandColors.encre,
+        body: LayoutBuilder(
+          builder: (context, contraintes) => SingleChildScrollView(
+            physics: const ClampingScrollPhysics(),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (!bureau) ...[
-                  const Align(
-                    alignment: Alignment.centerLeft,
-                    child: BlastLogo(hauteur: 48),
-                  ),
-                  const SizedBox(height: Espace.xxl),
-                ],
-                const _Formulaire(),
+                SizedBox(height: haut, child: const _Identite()),
+                _Feuille(hauteurMin: max(0, contraintes.maxHeight - haut)),
               ],
             ),
           ),
         ),
       ),
     );
-    return Scaffold(
-      body: bureau
-          ? Row(
-              children: [
-                const Expanded(child: _Panneau()),
-                Expanded(child: formulaire),
-              ],
-            )
-          : formulaire,
-    );
   }
+}
+
+class _Identite extends StatelessWidget {
+  const _Identite();
+
+  @override
+  Widget build(BuildContext context) => const _OndesQuiArrivent(
+    coin: Alignment.topRight,
+    rayons: [90, 160, 230],
+    trait: 28,
+    child: SafeArea(
+      bottom: false,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: Espace.l),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: BlastLogo(hauteur: 60, surSombre: true),
+        ),
+      ),
+    ),
+  );
+}
+
+class _Feuille extends StatelessWidget {
+  const _Feuille({required this.hauteurMin});
+
+  final double hauteurMin;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    constraints: BoxConstraints(minHeight: hauteurMin),
+    padding:
+        const EdgeInsets.fromLTRB(Espace.l, Espace.xl, Espace.l, Espace.l) +
+        EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+    decoration: const BoxDecoration(
+      color: BrandColors.blanc,
+      borderRadius: BorderRadius.vertical(top: Radius.circular(Rayon.fenetre)),
+    ),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      spacing: Espace.l,
+      children: [
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 400),
+          child: const _Formulaire(),
+        ),
+        const BrandMark(size: 28, semanticLabel: 'IN AFRICA'),
+      ],
+    ),
+  );
+}
+
+class _Bureau extends StatelessWidget {
+  const _Bureau();
+
+  /// Hauteur du formulaire sans message : la place est fixée d’avance, il ne
+  /// remonte pas quand un message s’ajoute.
+  static const _hauteur = 400.0;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, contraintes) => SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(
+        Espace.l,
+        max(Espace.l, (contraintes.maxHeight - _hauteur) / 2),
+        Espace.l,
+        Espace.l,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 400),
+          child: const _Formulaire(),
+        ),
+      ),
+    ),
+  );
 }
 
 class _Formulaire extends ConsumerStatefulWidget {
@@ -65,6 +156,10 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
   final _cle = GlobalKey<FormState>();
   final _email = TextEditingController();
   final _motDePasse = TextEditingController();
+
+  /// Le bouton reste visible au-dessus du clavier.
+  static const _sousLeChamp = EdgeInsets.only(bottom: 120);
+
   bool _visible = false;
   bool _enCours = false;
   String? _erreur;
@@ -84,10 +179,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
   Future<void> _connecter() async {
     if (_enCours || !_cle.currentState!.validate()) return;
     final l10n = AppLocalizations.of(context);
-    setState(() {
-      _enCours = true;
-      _erreur = null;
-    });
+    setState(() => _enCours = true);
     String? erreur;
     final controller = ref.read(sessionProvider.notifier);
     final demande = _demande;
@@ -114,7 +206,8 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
     } on Exception {
       erreur = l10n.connexionImpossible;
     }
-    if (!mounted) return;
+    // Une fois la session ouverte, l’attente dure jusqu’au changement d’écran.
+    if (!mounted || ref.read(sessionProvider) != null) return;
     setState(() {
       _enCours = false;
       _erreur = erreur;
@@ -140,7 +233,10 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
             if (_demande == null) ...[
               TextFormField(
                 controller: _email,
-                decoration: InputDecoration(labelText: l10n.email),
+                decoration: InputDecoration(
+                  labelText: l10n.email,
+                  prefixIcon: const Icon(Icons.mail_outline),
+                ),
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.username],
@@ -154,6 +250,7 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                 controller: _motDePasse,
                 decoration: InputDecoration(
                   labelText: l10n.motDePasse,
+                  prefixIcon: const Icon(Icons.lock_outline),
                   suffixIcon: Padding(
                     padding: const EdgeInsets.only(right: Espace.xxs),
                     child: IconButton(
@@ -172,7 +269,9 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                 obscureText: !_visible,
                 textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.password],
-                onFieldSubmitted: (_) => _connecter(),
+                scrollPadding: _sousLeChamp,
+                // Le clavier reste ouvert : on corrige sans tout refaire.
+                onEditingComplete: _connecter,
                 validator: (valeur) =>
                     (valeur ?? '').isEmpty ? l10n.motDePasseObligatoire : null,
               ),
@@ -186,41 +285,30 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
                 autofillHints: const [AutofillHints.oneTimeCode],
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 maxLength: 6,
-                onFieldSubmitted: (_) => _connecter(),
+                scrollPadding: _sousLeChamp,
+                onEditingComplete: _connecter,
                 validator: (v) =>
                     (v ?? '').length == 6 ? null : l10n.codeSixChiffres,
                 decoration: InputDecoration(labelText: l10n.code),
               ),
             ],
-            if (_erreur != null) ...[
-              const SizedBox(height: Espace.m),
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  _erreur!,
-                  style: text.bodyMedium!.copyWith(color: BrandColors.cuivre),
-                ),
-              ),
-            ],
+            _Erreur(_erreur, attenuee: _enCours),
             const SizedBox(height: Espace.l),
-            FilledButton(
-              onPressed: _enCours ? null : _connecter,
-              child: _enCours
-                  ? SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        semanticsLabel: l10n.connexionEnCours,
-                      ),
-                    )
-                  : Text(l10n.seConnecter),
+            BoutonAttente(
+              enCours: _enCours,
+              onPressed: _connecter,
+              libelle: l10n.seConnecter,
+              libelleAttente: l10n.connexionEnCours,
             ),
             const SizedBox(height: Espace.l),
             if (_demande == null)
-              Text(l10n.motDePasseOublie, style: text.bodySmall)
+              Text(
+                l10n.motDePasseOublie,
+                textAlign: TextAlign.center,
+                style: text.bodySmall,
+              )
             else
-              Align(
-                alignment: Alignment.centerLeft,
+              Center(
                 child: TextButton(
                   onPressed: _enCours
                       ? null
@@ -239,53 +327,137 @@ class _FormulaireState extends ConsumerState<_Formulaire> {
   }
 }
 
+/// Message sous les champs. Il se déplie en douceur, et le précédent reste
+/// lisible pendant un nouvel essai.
+class _Erreur extends StatelessWidget {
+  const _Erreur(this.message, {required this.attenuee});
+
+  final String? message;
+  final bool attenuee;
+
+  @override
+  Widget build(BuildContext context) {
+    final message = this.message;
+    return AnimatedSize(
+      duration: Mouvement.normal,
+      curve: Mouvement.courbe,
+      alignment: Alignment.topCenter,
+      child: message == null
+          ? const SizedBox(width: double.infinity)
+          : AnimatedOpacity(
+              opacity: attenuee ? 0.4 : 1,
+              duration: Mouvement.rapide,
+              child: Container(
+                margin: const EdgeInsets.only(top: Espace.m),
+                padding: const EdgeInsets.all(Espace.s),
+                decoration: BoxDecoration(
+                  color: BrandColors.cuivre.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(Rayon.champ),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: Espace.xs,
+                  children: [
+                    const Icon(
+                      Icons.error_outline,
+                      size: 20,
+                      color: BrandColors.cuivre,
+                    ),
+                    Expanded(
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          message,
+                          style: Theme.of(context).textTheme.bodyMedium!
+                              .copyWith(color: BrandColors.cuivre),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
+}
+
 /// Moitié gauche sur grand écran : l’identité, sur fond encre.
 class _Panneau extends StatelessWidget {
   const _Panneau();
 
   @override
-  Widget build(BuildContext context) {
-    return ColoredBox(
-      color: BrandColors.encre,
-      child: CustomPaint(
-        painter: const _Ondes(),
-        child: Padding(
-          padding: const EdgeInsets.all(Espace.xxl),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Spacer(),
-              const BlastLogo(hauteur: 88, surSombre: true),
-              const Spacer(),
-              const BrandMark(
-                size: 40,
-                color: BrandColors.blanc,
-                semanticLabel: 'IN AFRICA',
-              ),
-            ],
-          ),
+  Widget build(BuildContext context) => const ColoredBox(
+    color: BrandColors.encre,
+    child: _OndesQuiArrivent(
+      coin: Alignment.bottomRight,
+      rayons: [120, 210, 300],
+      trait: 36,
+      child: Padding(
+        padding: EdgeInsets.all(Espace.xxl),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Spacer(),
+            BlastLogo(hauteur: 88, surSombre: true),
+            Spacer(),
+            BrandMark(
+              size: 40,
+              color: BrandColors.blanc,
+              semanticLabel: 'IN AFRICA',
+            ),
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
-/// Les ondes du logo, en grand, depuis le coin en bas à droite.
-class _Ondes extends CustomPainter {
-  const _Ondes();
+/// Fond d’ondes qui s’élargissent depuis leur coin à l’arrivée sur l’écran.
+class _OndesQuiArrivent extends StatefulWidget {
+  const _OndesQuiArrivent({
+    required this.coin,
+    required this.rayons,
+    required this.trait,
+    required this.child,
+  });
+
+  final Alignment coin;
+  final List<double> rayons;
+  final double trait;
+  final Widget child;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    canvas.clipRect(Offset.zero & size);
-    final trait = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 36
-      ..color = BrandColors.cobalt.withValues(alpha: 0.45);
-    for (final rayon in const [120.0, 210.0, 300.0]) {
-      canvas.drawCircle(size.bottomRight(Offset.zero), rayon, trait);
-    }
+  State<_OndesQuiArrivent> createState() => _OndesQuiArriventState();
+}
+
+class _OndesQuiArriventState extends State<_OndesQuiArrivent>
+    with SingleTickerProviderStateMixin {
+  late final _arrivee = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..forward();
+  late final _avance = CurvedAnimation(
+    parent: _arrivee,
+    curve: Mouvement.courbe,
+  );
+
+  @override
+  void dispose() {
+    _avance.dispose();
+    _arrivee.dispose();
+    super.dispose();
   }
 
   @override
-  bool shouldRepaint(_Ondes oldDelegate) => false;
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: CustomPaint(
+      painter: Ondes(
+        coin: widget.coin,
+        rayons: widget.rayons,
+        trait: widget.trait,
+        avance: _avance,
+      ),
+      child: widget.child,
+    ),
+  );
 }

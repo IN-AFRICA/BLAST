@@ -8,6 +8,23 @@ final sessionProvider = NotifierProvider<SessionController, Session?>(
   SessionController.new,
 );
 
+/// Relit la session gardée par l’appareil, une fois au démarrage.
+final restaurationProvider = FutureProvider<void>(
+  (ref) => ref.read(sessionProvider.notifier).restaurer(),
+);
+
+/// Session à montrer : la dernière ouverte, pour qu’un écran ne se vide pas
+/// pendant qu’il s’efface après la déconnexion.
+final sessionAfficheeProvider =
+    NotifierProvider.autoDispose<SessionAffichee, Session?>(
+      SessionAffichee.new,
+    );
+
+class SessionAffichee extends Notifier<Session?> {
+  @override
+  Session? build() => ref.watch(sessionProvider) ?? stateOrNull;
+}
+
 class SessionController extends Notifier<Session?> {
   @override
   Session? build() {
@@ -59,11 +76,11 @@ class SessionController extends Notifier<Session?> {
   }
 
   Future<void> deconnecter() async {
-    // L’écran se ferme même si le serveur ne répond pas.
     try {
       await _service.deconnecter();
-    } finally {
-      state = null;
+    } on Exception {
+      // L’appareil a oublié la session même si le serveur n’a pas répondu.
     }
+    state = null;
   }
 }

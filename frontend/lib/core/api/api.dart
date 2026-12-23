@@ -46,6 +46,10 @@ class Api {
   String? _acces;
   Future<Json>? _renouvellement;
 
+  /// Augmente quand les jetons sont oubliés : une réponse arrivée après la
+  /// déconnexion ne rouvre pas la session.
+  int _epoque = 0;
+
   Future<dynamic> get(String chemin, [Json filtres = const {}]) =>
       _appeler('GET', chemin, filtres: filtres);
 
@@ -83,8 +87,10 @@ class Api {
 
   /// Envoie des identifiants. Garde les jetons si la réponse en contient.
   Future<Json> identifier(String chemin, Json corps) async {
+    final epoque = _epoque;
     final reponse =
         await _envoyer('POST', 'auth/$chemin', corps: corps) as Json;
+    if (epoque != _epoque) throw const ApiException('sessionFermee');
     if (reponse['acces'] case final String acces) {
       _acces = acces;
       await _coffre.garder(reponse['renouvellement'] as String? ?? '');
@@ -97,6 +103,7 @@ class Api {
       await _coffre.lire() == null ? null : await _renouveler();
 
   Future<void> oublier() async {
+    _epoque++;
     _acces = null;
     await _coffre.vider();
   }

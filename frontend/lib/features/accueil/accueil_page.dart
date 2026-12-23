@@ -8,9 +8,9 @@ import '../../core/routing/routes.dart';
 import '../../core/navigation/menu_plus.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/carte_liste.dart';
-import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etiquette.dart';
 import '../../core/ui/groupe_boutons.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import '../campagnes/campagne_libelles.dart';
 import '../campagnes/campagnes_repository.dart';
@@ -27,14 +27,9 @@ class AccueilPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    final session = ref.watch(sessionProvider);
+    final session = ref.watch(sessionAfficheeProvider);
     final campagnes = session?.peut(Droit.gererCampagnes) ?? false;
     final contacts = session?.peut(Droit.gererContacts) ?? false;
-
-    const attente = Padding(
-      padding: EdgeInsets.all(Espace.l),
-      child: Center(child: CircularProgressIndicator()),
-    );
 
     Widget titre(String libelle, VoidCallback ouvrir) => Padding(
       padding: const EdgeInsets.only(top: Espace.l, bottom: Espace.xs),
@@ -81,47 +76,50 @@ class AccueilPage extends ConsumerWidget {
                   l10n.derniersTrenteJours,
                   () => context.go(Routes.statistiques),
                 ),
-                switch (ref.watch(statistiquesProvider(Periode.mois))) {
-                  AsyncValue(value: final stats?) => Column(
+                Chargement(
+                  ref.watch(statistiquesProvider(Periode.mois)),
+                  squelette: const SqueletteTuiles(essentiel: true),
+                  onReessayer: () =>
+                      ref.invalidate(statistiquesProvider(Periode.mois)),
+                  contenu: (stats) => Column(
                     children: [
                       AlertePlaintes(stats.total),
                       TuilesBilan(stats.total, essentiel: true),
                     ],
                   ),
-                  AsyncValue(isLoading: true) => attente,
-                  _ => EtatErreur(
-                    onReessayer: () =>
-                        ref.invalidate(statistiquesProvider(Periode.mois)),
-                  ),
-                },
+                ),
                 if (campagnes) ...[
                   titre(
                     l10n.campagnesRecentes,
                     () => context.go(Routes.campagnes),
                   ),
-                  switch (ref.watch(campagnesProvider)) {
-                    AsyncValue(value: []) => Text(l10n.campagnesVideTitre),
-                    AsyncValue(value: final liste?) => Column(
-                      spacing: Espace.xs,
-                      children: [
-                        for (final c in liste.take(3))
-                          CarteListe(
-                            titre: c.nom,
-                            etiquette: Etiquette(
-                              c.etat.libelle(l10n),
-                              ton: c.etat.ton,
-                            ),
-                            detail: cibleDe(c, l10n),
-                            pied: avancementDe(c, context),
-                            onTap: () => context.go(Routes.campagne(c.id)),
+                  Chargement(
+                    ref.watch(campagnesProvider),
+                    squelette: const SqueletteCartes(
+                      nombre: 3,
+                      ecart: Espace.xs,
+                    ),
+                    onReessayer: () => ref.invalidate(campagnesProvider),
+                    contenu: (liste) => liste.isEmpty
+                        ? Text(l10n.campagnesVideTitre)
+                        : Column(
+                            spacing: Espace.xs,
+                            children: [
+                              for (final c in liste.take(3))
+                                CarteListe(
+                                  titre: c.nom,
+                                  etiquette: Etiquette(
+                                    c.etat.libelle(l10n),
+                                    ton: c.etat.ton,
+                                  ),
+                                  detail: cibleDe(c, l10n),
+                                  pied: avancementDe(c, context),
+                                  onTap: () =>
+                                      context.go(Routes.campagne(c.id)),
+                                ),
+                            ],
                           ),
-                      ],
-                    ),
-                    AsyncValue(isLoading: true) => attente,
-                    _ => EtatErreur(
-                      onReessayer: () => ref.invalidate(campagnesProvider),
-                    ),
-                  },
+                  ),
                 ],
               ],
             ),

@@ -8,9 +8,9 @@ import '../../core/routing/routes.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/barre_enregistrer.dart';
 import '../../core/ui/confirmer.dart';
-import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../core/ui/garde_modifications.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import '../contacts/contacts_repository.dart';
 import 'editeur_regles.dart';
@@ -55,21 +55,19 @@ class SegmentFormPage extends ConsumerWidget {
           ],
         ],
       ),
-      body: switch (charge) {
-        null => const _Formulaire(null),
-        AsyncValue(value: final segment?) => _Formulaire(segment),
-        AsyncValue(isLoading: true) => const Center(
-          child: CircularProgressIndicator(),
-        ),
-        AsyncValue(hasError: true) => EtatErreur(
-          onReessayer: () => ref.invalidate(segmentProvider(id!)),
-        ),
-        _ => EtatVide(
-          icone: Icons.filter_alt_off_outlined,
-          titre: l10n.segmentIntrouvable,
-          message: l10n.segmentIntrouvableMessage,
-        ),
-      },
+      body: charge == null
+          ? const _Formulaire(null)
+          : Chargement(
+              charge,
+              squelette: const SqueletteFormulaire(),
+              onReessayer: () => ref.invalidate(segmentProvider(id!)),
+              contenu: _Formulaire.new,
+              absent: EtatVide(
+                icone: Icons.filter_alt_off_outlined,
+                titre: l10n.segmentIntrouvable,
+                message: l10n.segmentIntrouvableMessage,
+              ),
+            ),
     );
   }
 }

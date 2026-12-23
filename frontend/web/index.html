@@ -32,6 +32,11 @@
 
   <title>Blast</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    body { margin: 0; background: #004AAD; }
+    #ouverture { position: fixed; inset: 0; margin: auto; width: 112px; }
+  </style>
 </head>
 <body>
   <!--
@@ -42,6 +47,18 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <svg id="ouverture" viewBox="118 62 384 386" role="img" aria-label="Blast">
+    <path fill="#FFFFFF" d="M118 96H206V304H118Z"/>
+    <circle cx="262" cy="304" r="100" fill="none" stroke="#FFFFFF" stroke-width="88"/>
+    <circle cx="262" cy="304" r="26" fill="#CFE6F9"/>
+    <path d="M306.5 125.5A184 184 0 0 1 440.5 259.5M318.1 78.9A232 232 0 0 1 487.1 247.9" fill="none" stroke="#CFE6F9" stroke-width="30" stroke-linecap="round"/>
+  </svg>
+  <script>
+    addEventListener('flutter-first-frame', () => {
+      document.getElementById('ouverture').remove();
+      document.body.style.background = '';
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

@@ -69,7 +69,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
     try {
       final fichier = await ref.read(choisirFichierProvider)();
       if (fichier != null) {
-        final tableau = lireFichier(fichier.octets);
+        final tableau = await lireFichierEnFond(fichier.octets);
         _nomFichier = fichier.nom;
         _tableau = tableau;
         _colonnes = devinerCorrespondance(tableau);

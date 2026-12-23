@@ -46,7 +46,7 @@ Future<SharedPreferences> lancer(
         ...remplacements,
         if (connecte) sessionProvider.overrideWith(() => _SessionOuverte(role)),
       ],
-      child: const BlastApp(),
+      child: const BlastApp(ouverture: false),
     ),
   );
   await tester.pumpAndSettle();

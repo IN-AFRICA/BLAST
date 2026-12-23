@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:blast/core/theme/tokens.dart';
 import 'package:blast/core/ui/pagination.dart';
 import 'package:go_router/go_router.dart';
 
@@ -146,7 +147,7 @@ void main() {
       liste.position.jumpTo(fin - reste);
       await tester.pump();
       final pagination = find.byType(Pagination, skipOffstage: false);
-      final trait = tester.getTopLeft(pagination).dy - 1;
+      final trait = tester.getTopLeft(pagination).dy - traitFin;
       expect(bordureVisible(), trait >= haut, reason: 'reste $reste');
     }
 

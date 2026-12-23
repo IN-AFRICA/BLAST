@@ -19,6 +19,7 @@ class AdministrationPage extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           leading: retourSection(context),
+          titleSpacing: retourSection(context) == null ? null : 0,
           title: Text(l10n.administration),
           bottom: TabBar(
             isScrollable: true,

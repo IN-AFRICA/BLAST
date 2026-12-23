@@ -9,6 +9,7 @@ import '../../core/ui/barre_enregistrer.dart';
 import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../core/ui/garde_modifications.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import '../modeles/modele.dart';
 import '../modeles/modeles_repository.dart';
@@ -68,7 +69,7 @@ class CampagneFormPage extends ConsumerWidget {
             ref.invalidate(segmentsProvider);
           },
         ),
-        _ => const Center(child: CircularProgressIndicator()),
+        _ => const Squelette(child: SqueletteFormulaire()),
       },
     );
   }

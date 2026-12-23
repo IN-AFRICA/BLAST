@@ -8,9 +8,9 @@ import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/ui/bloc_infos.dart';
 import '../../core/ui/confirmer.dart';
-import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etat_vide.dart';
 import '../../core/ui/etiquette.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import 'contact.dart';
 import 'contact_libelles.dart';
@@ -72,20 +72,17 @@ class ChargementContact extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    return switch (ref.watch(contactProvider(id))) {
-      AsyncValue(value: final contact?) => builder(contact),
-      AsyncValue(isLoading: true) => const Center(
-        child: CircularProgressIndicator(),
-      ),
-      AsyncValue(hasError: true) => EtatErreur(
-        onReessayer: () => ref.invalidate(contactProvider(id)),
-      ),
-      _ => EtatVide(
+    return Chargement(
+      ref.watch(contactProvider(id)),
+      squelette: const SqueletteFiche(),
+      onReessayer: () => ref.invalidate(contactProvider(id)),
+      contenu: builder,
+      absent: EtatVide(
         icone: Icons.person_off_outlined,
         titre: l10n.contactIntrouvable,
         message: l10n.contactIntrouvableMessage,
       ),
-    };
+    );
   }
 }
 

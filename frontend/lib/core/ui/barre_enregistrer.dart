@@ -29,7 +29,9 @@ class BarreEnregistrer extends StatelessWidget {
     final telephone = MediaQuery.sizeOf(context).width < Largeur.tablette;
     return DecoratedBox(
       decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: BrandColors.encreBarre)),
+        border: Border(
+          top: BorderSide(color: BrandColors.encreBarre, width: traitFin),
+        ),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(

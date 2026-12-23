@@ -48,6 +48,7 @@ dependencies:
   xml: ^7.1.0
   flutter_widget_from_html_core: ^0.18.0
   html: ^0.15.8
+  path_parsing: ^1.1.0
 
 dev_dependencies:
   flutter_test:

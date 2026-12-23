@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/dates.dart';
 import '../../core/theme/tokens.dart';
-import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/filtre_menu.dart';
 import '../../core/ui/pagination.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import 'administration_libelles.dart';
 import 'administration_page.dart';
@@ -44,46 +44,51 @@ class _JournalOngletState extends ConsumerState<JournalOnglet> {
         icon: const Icon(Icons.refresh),
       ),
       contenu: [
-        switch (ref.watch(journalProvider((action: _action, page: _page)))) {
-          AsyncValue(value: (entrees: _, total: 0)) => Text(l10n.journalVide),
-          AsyncValue(value: final journal?) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final entree in journal.entrees) ...[
-                const Divider(),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: Espace.xs),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(entree.action.libelle(l10n), style: text.titleSmall),
-                      if (entree.objet.isNotEmpty)
-                        Text(entree.objet, style: text.bodyMedium),
-                      Text(
-                        l10n.auteurEtDate(
-                          entree.auteur,
-                          dateEtHeure(context, entree.date),
+        Chargement(
+          ref.watch(journalProvider((action: _action, page: _page))),
+          squelette: const SqueletteLignes(),
+          onReessayer: () => ref.invalidate(journalProvider),
+          contenu: (journal) => journal.total == 0
+              ? Text(l10n.journalVide)
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final entree in journal.entrees) ...[
+                      const Divider(),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: Espace.xs,
                         ),
-                        style: text.bodySmall,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              entree.action.libelle(l10n),
+                              style: text.titleSmall,
+                            ),
+                            if (entree.objet.isNotEmpty)
+                              Text(entree.objet, style: text.bodyMedium),
+                            Text(
+                              l10n.auteurEtDate(
+                                entree.auteur,
+                                dateEtHeure(context, entree.date),
+                              ),
+                              style: text.bodySmall,
+                            ),
+                          ],
+                        ),
                       ),
                     ],
-                  ),
+                    const Divider(),
+                    Pagination(
+                      page: _page,
+                      parPage: JournalRepository.parPage,
+                      total: journal.total,
+                      onPage: (page) => setState(() => _page = page),
+                    ),
+                  ],
                 ),
-              ],
-              const Divider(),
-              Pagination(
-                page: _page,
-                parPage: JournalRepository.parPage,
-                total: journal.total,
-                onPage: (page) => setState(() => _page = page),
-              ),
-            ],
-          ),
-          AsyncValue(isLoading: true) => const Center(
-            child: CircularProgressIndicator(),
-          ),
-          _ => EtatErreur(onReessayer: () => ref.invalidate(journalProvider)),
-        },
+        ),
       ],
     );
   }

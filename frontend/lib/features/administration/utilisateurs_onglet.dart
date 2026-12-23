@@ -7,8 +7,8 @@ import '../../core/texte.dart';
 import '../../core/theme/bouton_styles.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
-import '../../core/ui/etat_erreur.dart';
 import '../../core/ui/etiquette.dart';
+import '../../core/ui/squelette.dart';
 import '../../l10n/app_localizations.dart';
 import 'administration_libelles.dart';
 import 'administration_page.dart';
@@ -42,7 +42,7 @@ class UtilisateursOnglet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final moi = ref.watch(sessionProvider)?.email;
+    final moi = ref.watch(sessionAfficheeProvider)?.email;
     return CadreOnglet(
       action: FilledButton(
         style: BoutonStyles.taille(TailleBouton.petit),
@@ -50,8 +50,11 @@ class UtilisateursOnglet extends ConsumerWidget {
         child: Text(l10n.inviter),
       ),
       contenu: [
-        switch (ref.watch(utilisateursProvider)) {
-          AsyncValue(value: final utilisateurs?) => Column(
+        Chargement(
+          ref.watch(utilisateursProvider),
+          squelette: const SqueletteCartes(),
+          onReessayer: () => ref.invalidate(utilisateursProvider),
+          contenu: (utilisateurs) => Column(
             spacing: Espace.s,
             children: [
               for (final u in utilisateurs)
@@ -82,13 +85,7 @@ class UtilisateursOnglet extends ConsumerWidget {
                 ),
             ],
           ),
-          AsyncValue(isLoading: true) => const Center(
-            child: CircularProgressIndicator(),
-          ),
-          _ => EtatErreur(
-            onReessayer: () => ref.invalidate(utilisateursProvider),
-          ),
-        },
+        ),
       ],
     );
   }
