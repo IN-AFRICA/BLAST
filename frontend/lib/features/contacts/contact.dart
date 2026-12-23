@@ -6,7 +6,7 @@ enum StatutContact { actif, desabonne, rebond, plainte }
 enum EtatConsentement {
   recu,
 
-  /// Consentement noté, mais la personne n’a pas encore confirmé par e-mail.
+  /// Consentement ou exception notés, mais pas encore confirmés par e-mail.
   aConfirmer,
 
   /// Pas de consentement, mais une exception justifiée.
@@ -124,8 +124,8 @@ class Contact {
   EtatConsentement get etatConsentement => switch (consentement) {
     null => EtatConsentement.manquant,
     Consentement(retrait: _?) => EtatConsentement.retire,
-    Consentement(base: BaseLegale.consentement) =>
-      confirmeLe == null ? EtatConsentement.aConfirmer : EtatConsentement.recu,
+    _ when confirmeLe == null => EtatConsentement.aConfirmer,
+    Consentement(base: BaseLegale.consentement) => EtatConsentement.recu,
     _ => EtatConsentement.exception,
   };
 }

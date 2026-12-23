@@ -76,14 +76,25 @@ class ConfirmationsTest(ApiTest):
         self.client.post(self.liens(mail.outbox[1])[0])
         self.assertEqual(self.etat("recu"), 1)
 
-    def test_seul_un_consentement_se_confirme(self):
+    def test_une_exception_se_confirme_aussi(self):
+        for base in ("clientExistant", "adresseImpersonnelle"):
+            self.inscrire(f"{base}@test.example", consentement={**PREUVE, "base": base, "canal": ""})
+        self.assertFalse(Contact.objects.filter(joignable()).exists())
+        self.assertEqual((self.etat("aConfirmer"), self.etat("exception")), (2, 0))
+        envoyer_demandes()
+        self.assertEqual({m.subject for m in mail.outbox}, {"Recevoir les messages d’IN AFRICA ?"})
+        self.assertNotIn("accepté", mail.outbox[0].body)
+        self.client.post(self.liens(mail.outbox[0])[0])
+        self.assertEqual(Contact.objects.filter(joignable()).count(), 1)
+        self.assertEqual((self.etat("aConfirmer"), self.etat("exception"), self.etat("recu")), (1, 1, 0))
+
+    def test_sans_preuve_rien_n_est_demande(self):
         self.inscrire("a@test.example", consentement=None)
-        self.inscrire("b@test.example", consentement={**PREUVE, "base": "clientExistant", "canal": ""})
         Suppression.objects.create(email="c@test.example", raison="desabonne")
         self.inscrire("c@test.example")
         envoyer_demandes()
         self.assertEqual(mail.outbox, [])
-        self.assertEqual((self.etat("exception"), self.etat("manquant")), (1, 1))
+        self.assertEqual(self.etat("manquant"), 1)
 
     def test_refuser(self):
         contact = self.inscrire()

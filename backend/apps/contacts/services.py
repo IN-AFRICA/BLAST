@@ -12,7 +12,7 @@ from apps.audit.services import noter
 from common.erreurs import ErreurMetier
 from common.texte import email_valide, normaliser_email
 
-from .models import BaseLegale, Consentement, Contact, Statut, Suppression, Tag
+from .models import Consentement, Contact, Statut, Suppression, Tag
 from .selectors import a_confirmer
 
 CHAMPS = (
@@ -79,14 +79,10 @@ def _suivre_adresse(contact: Contact) -> None:
     contact.confirme_le = contact.confirmation_demandee_le = contact.confirmation_prevue_le = None
 
 
-def _a_demander(statut: str, consentement: dict | None) -> bool:
-    return statut == Statut.ACTIF and bool(consentement) and consentement["base"] == BaseLegale.CONSENTEMENT
-
-
 def _suivre_confirmation(contact: Contact, consentement: dict | None) -> None:
     if consentement is None:
         contact.confirme_le = contact.confirmation_demandee_le = None
-    if contact.confirme_le or not _a_demander(contact.statut, consentement):
+    if contact.confirme_le or contact.statut != Statut.ACTIF or consentement is None:
         contact.confirmation_prevue_le = None
     elif not contact.confirmation_prevue_le and not contact.confirmation_demandee_le:
         contact.confirmation_prevue_le = timezone.now()
@@ -173,7 +169,7 @@ def importer(auteur, lignes: list[dict], consentement: dict | None, simulation: 
             **{champ: ligne.get(champ, "") for champ in CHAMPS},
         )
         contact.preparer_recherche()
-        if _a_demander(contact.statut, consentement):
+        if consentement and contact.statut == Statut.ACTIF:
             contact.confirmation_prevue_le = maintenant
         nouveaux.append(contact)
         noms_tags.append(ligne.get("tags", []))

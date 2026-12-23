@@ -15,6 +15,7 @@ from django.conf import settings
 from django.core.mail import EmailMultiAlternatives, get_connection
 from django.template.loader import render_to_string
 
+from apps.contacts.models import BaseLegale
 from apps.templates.contenu import personnaliser_html, personnaliser_objet, texte_brut, VARIABLES
 from apps.tracking import jetons
 
@@ -132,13 +133,17 @@ def envoyer_test(message: dict, adresses: list[str]) -> None:
 
 
 def demander_confirmation(contact, connexion) -> None:
+    # Une exception autorise à écrire, mais la personne n’a encore rien accepté.
+    accepte = contact.consentements.filter(actuel=True, base=BaseLegale.CONSENTEMENT).exists()
+    objet = "Confirmez votre inscription" if accepte else f"Recevoir les messages d’{settings.EXPEDITEUR_NOM} ?"
     contexte = {
+        "accepte": accepte,
         "prenom": contact.prenom,
         "emetteur": settings.EXPEDITEUR_NOM,
         "lien": jetons.url_confirmation(contact),
     }
     corps = render_to_string("courriel/confirmation.html", contexte)
-    courriel = _composer("Confirmez votre inscription", corps, contact.email, jetons.url_refus(contact))
+    courriel = _composer(objet, corps, contact.email, jetons.url_refus(contact))
     courriel.extra_headers[ENTETE] = f"c{jetons.pour_contact('avis', contact)}"
     _transmettre(courriel, connexion)
 

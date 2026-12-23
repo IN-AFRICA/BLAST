@@ -38,8 +38,8 @@ void main() {
     expect(ajoute.statut, StatutContact.desabonne);
   });
 
-  test('Une exception justifiée rend joignable', () {
-    final contact = Contact(
+  test('Une exception se confirme aussi', () {
+    Contact contact({DateTime? confirmeLe}) => Contact(
       id: '1',
       email: 'contact@entreprise.example',
       nom: '',
@@ -49,9 +49,13 @@ void main() {
         canal: '',
         texte: 'Adresse publiée sur le site',
       ),
+      confirmeLe: confirmeLe,
     );
-    expect(contact.etatConsentement, EtatConsentement.exception);
-    expect(contact.joignable, isTrue);
+    expect(contact().etatConsentement, EtatConsentement.aConfirmer);
+    expect(contact().joignable, isFalse);
+    final confirme = contact(confirmeLe: DateTime(2026, 12, 2));
+    expect(confirme.etatConsentement, EtatConsentement.exception);
+    expect(confirme.joignable, isTrue);
   });
 
   testWidgets('Un administrateur exporte les contacts trouvés', (tester) async {

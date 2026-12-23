@@ -106,17 +106,17 @@ class SaisieConsentement extends StatelessWidget {
                       for (final (choix, titre, detail) in [
                         (_Choix.non, l10n.consentementNon, detailNon),
                         (_Choix.oui, l10n.consentementOui, detailOui),
-                        (_Choix.client, l10n.exceptionClient, null),
+                        (_Choix.client, l10n.exceptionClient, detailOui),
                         (
                           _Choix.impersonnelle,
                           l10n.exceptionImpersonnelle,
-                          null,
+                          detailOui,
                         ),
                       ])
                         RadioListTile(
                           value: choix,
                           title: Text(titre),
-                          subtitle: detail == null ? null : Text(detail),
+                          subtitle: choix.base == base ? Text(detail) : null,
                         ),
                     ],
                   ),

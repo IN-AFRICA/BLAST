@@ -1,4 +1,4 @@
 <p>Bonjour{% if prenom %} {{ prenom }}{% endif %},</p>
-<p>Vous avez accepté de recevoir les messages d’{{ emetteur }}. Confirmez votre inscription pour les recevoir.</p>
+<p>{% if accepte %}Vous avez accepté de recevoir les messages d’{{ emetteur }}. Confirmez votre inscription pour les recevoir.{% else %}{{ emetteur }} souhaite vous envoyer ses messages par e-mail. Confirmez votre inscription pour les recevoir.{% endif %}</p>
 <p style="margin:24px 0"><a href="{{ lien }}" style="display:inline-block;padding:12px 24px;background-color:#004AAD;color:#FFFFFF;text-decoration:none;border-radius:999px;font-weight:600">Confirmer mon inscription</a></p>
-<p>Si vous n’avez rien demandé, ignorez ce message.</p>
+<p>Si vous ne voulez rien recevoir, ignorez ce message.</p>
