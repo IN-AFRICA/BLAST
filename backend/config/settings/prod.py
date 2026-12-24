@@ -19,6 +19,9 @@ STATIC_ROOT = None
 WHITENOISE_ROOT = BASE_DIR / "web"
 WHITENOISE_INDEX_FILE = True
 WHITENOISE_ADD_HEADERS_FUNCTION = entetes
+# Le dossier « v/<empreinte> » change à chaque version : le navigateur le garde sans rien redemander.
+WHITENOISE_IMMUTABLE_FILE_TEST = r"^/v/"
+WHITENOISE_MAX_AGE = 24 * 3600
 
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "cache"}}
 

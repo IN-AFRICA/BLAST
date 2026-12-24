@@ -54,10 +54,15 @@ Le guide pas à pas est dans [DEPLOIEMENT.md](DEPLOIEMENT.md). Pour fabriquer le
 
 ```
 cd frontend
-flutter build web --release --no-web-resources-cdn
+flutter build web --release --wasm --no-web-resources-cdn
 cd ../backend
+pip install brotli
 python paquet.py
 ```
+
+`brotli` ne sert qu’à compresser l’application web sur le poste de travail : le serveur n’en a pas besoin.
+
+Le web est rangé dans `web/v/<empreinte>/`, que le navigateur garde un an. Seul `index.html`, qui désigne la version en cours, est revérifié à chaque visite : une mise à jour est donc visible tout de suite.
 
 Il faut MariaDB 10.5 ou plus. `deploy.sh` installe, met à jour, sauvegarde et programme les tâches :
 
