@@ -644,6 +644,42 @@ abstract class AppLocalizations {
   /// **'Demander la confirmation'**
   String get demanderConfirmation;
 
+  /// No description provided for @demanderDeConfirmer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander une confirmation par e-mail'**
+  String get demanderDeConfirmer;
+
+  /// No description provided for @confirmationNonDemandee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non demandée'**
+  String get confirmationNonDemandee;
+
+  /// No description provided for @accepterSansConfirmation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter sans confirmation'**
+  String get accepterSansConfirmation;
+
+  /// No description provided for @accepterSansConfirmationTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter sans confirmation ?'**
+  String get accepterSansConfirmationTitre;
+
+  /// No description provided for @accepterSansConfirmationMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette personne recevra vos campagnes sans avoir confirmé son inscription.'**
+  String get accepterSansConfirmationMessage;
+
+  /// No description provided for @accepter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get accepter;
+
   /// No description provided for @blocageConsentementRetire.
   ///
   /// In fr, this message translates to:

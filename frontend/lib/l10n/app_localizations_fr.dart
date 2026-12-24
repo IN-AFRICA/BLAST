@@ -321,6 +321,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demanderConfirmation => 'Demander la confirmation';
 
   @override
+  String get demanderDeConfirmer => 'Demander une confirmation par e-mail';
+
+  @override
+  String get confirmationNonDemandee => 'Non demandée';
+
+  @override
+  String get accepterSansConfirmation => 'Accepter sans confirmation';
+
+  @override
+  String get accepterSansConfirmationTitre => 'Accepter sans confirmation ?';
+
+  @override
+  String get accepterSansConfirmationMessage =>
+      'Cette personne recevra vos campagnes sans avoir confirmé son inscription.';
+
+  @override
+  String get accepter => 'Accepter';
+
+  @override
   String get blocageConsentementRetire =>
       'Ne recevra aucune campagne : le consentement a été retiré.';
 

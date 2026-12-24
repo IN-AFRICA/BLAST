@@ -71,6 +71,11 @@ class ConfirmationView(APIView):
         services.demander_confirmation(request.user, get_object_or_404(Contact, pk=pk))
         return Response(status=204)
 
+    @extend_schema(responses={204: None})
+    def delete(self, request, pk):
+        services.dispenser_de_confirmation(request.user, get_object_or_404(Contact, pk=pk))
+        return Response(status=204)
+
 
 class ChoixView(APIView):
     droit = Droit.GERER_CONTACTS

@@ -156,6 +156,25 @@ void main() {
     expect(find.textContaining('Demandée le'), findsNothing);
   });
 
+  testWidgets('Accepter un contact qui n’a pas confirmé', (tester) async {
+    final attente = ContactsFictifs().tous.firstWhere((c) => c.peutRedemander);
+    await lancer(tester, enregistre: _fr, ecran: const Size(360, 720));
+    GoRouter.of(tester.element(find.byType(Coquille)))
+        .go('/contacts/${attente.id}');
+    await attendre(tester);
+    await tester.ensureVisible(find.text('Accepter sans confirmation'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Accepter sans confirmation'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Accepter'));
+    await attendre(tester);
+    expect(find.text('Non demandée'), findsOneWidget);
+    expect(find.text('Reçu'), findsOneWidget);
+    expect(find.textContaining('Ne recevra aucune campagne'), findsNothing);
+    expect(find.text('Accepter sans confirmation'), findsNothing);
+    expect(find.text('Demander la confirmation'), findsNothing);
+  });
+
   testWidgets('L’historique d’un contact, de la fiche à la liste complète', (
     tester,
   ) async {

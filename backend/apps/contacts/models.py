@@ -78,6 +78,8 @@ class Consentement(models.Model):
     date = models.DateField()
     canal = models.CharField(max_length=200, blank=True)
     texte = models.TextField()
+    # Choix de l’équipe : la preuve suffit, aucun e-mail ne demande de confirmer.
+    sans_confirmation = models.BooleanField(default=False)
     source = models.CharField(max_length=200, blank=True)
     retrait = models.DateTimeField(null=True, blank=True)
     cree_le = models.DateTimeField(auto_now_add=True)

@@ -9,7 +9,7 @@ LIGNES_MAX = 20_000
 class ConsentementSerializer(serializers.ModelSerializer):
     class Meta:
         model = Consentement
-        fields = ["base", "date", "canal", "texte", "retrait"]
+        fields = ["base", "date", "canal", "texte", "sans_confirmation", "retrait"]
         read_only_fields = ["retrait"]
 
     def validate_date(self, date):
@@ -23,6 +23,8 @@ class ConsentementSerializer(serializers.ModelSerializer):
         donnees.setdefault("canal", "")
         if donnees["base"] == BaseLegale.CONSENTEMENT and not donnees["canal"]:
             raise serializers.ValidationError({"canal": "Obligatoire pour un consentement."})
+        if donnees["base"] != BaseLegale.CONSENTEMENT and donnees.get("sans_confirmation"):
+            raise serializers.ValidationError({"sans_confirmation": "Une exception se confirme toujours."})
         return donnees
 
 

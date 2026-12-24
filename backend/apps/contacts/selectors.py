@@ -17,12 +17,16 @@ def _autorise() -> Q:
     )
 
 
+def _confirme() -> Q:
+    return Q(confirme_le__isnull=False) | Q(_consentement(sans_confirmation=True))
+
+
 def joignable() -> Q:
-    return _autorise() & Q(confirme_le__isnull=False)
+    return _autorise() & _confirme()
 
 
 def a_confirmer() -> Q:
-    return _autorise() & Q(confirme_le=None)
+    return _autorise() & ~_confirme()
 
 
 def confirmations_prevues() -> QuerySet[Contact]:
@@ -39,9 +43,9 @@ def complets(contacts: QuerySet[Contact]) -> QuerySet[Contact]:
 def _etat_consentement(etat: str) -> Q:
     valable, accord = Q(_consentement(retrait=None)), Q(_consentement(base=BaseLegale.CONSENTEMENT))
     return {
-        "recu": valable & accord & Q(confirme_le__isnull=False),
-        "exception": valable & ~accord & Q(confirme_le__isnull=False),
-        "aConfirmer": valable & Q(confirme_le=None),
+        "recu": valable & accord & _confirme(),
+        "exception": valable & ~accord & _confirme(),
+        "aConfirmer": valable & ~_confirme(),
         "manquant": ~Q(_consentement()),
         "retire": Q(_consentement(retrait__isnull=False)),
     }.get(etat, Q())

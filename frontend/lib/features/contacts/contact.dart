@@ -35,6 +35,7 @@ class Consentement {
     required this.date,
     required this.canal,
     required this.texte,
+    this.sansConfirmation = false,
     this.retrait,
   });
 
@@ -44,6 +45,9 @@ class Consentement {
 
   /// Texte exact accepté par la personne, ou justification.
   final String texte;
+
+  /// La preuve suffit : aucun e-mail ne demande de confirmer.
+  final bool sansConfirmation;
 
   /// Date du retrait, s’il a eu lieu.
   final DateTime? retrait;
@@ -124,7 +128,9 @@ class Contact {
   EtatConsentement get etatConsentement => switch (consentement) {
     null => EtatConsentement.manquant,
     Consentement(retrait: _?) => EtatConsentement.retire,
-    _ when confirmeLe == null => EtatConsentement.aConfirmer,
+    Consentement(:final sansConfirmation)
+        when confirmeLe == null && !sansConfirmation =>
+      EtatConsentement.aConfirmer,
     Consentement(base: BaseLegale.consentement) => EtatConsentement.recu,
     _ => EtatConsentement.exception,
   };

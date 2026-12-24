@@ -186,6 +186,29 @@ class ContactsFictifs implements ContactsRepository {
     _journal?.noter(ActionAudit.confirmationDemandee, _contacts[index].email);
   }
 
+  @override
+  Future<void> dispenserDeConfirmation(String id) async {
+    await Future<void>.delayed(_delai);
+    final index = _contacts.indexWhere((c) => c.id == id);
+    final contact = _contacts[index];
+    final preuve = contact.consentement!;
+    if (contact.etatConsentement != EtatConsentement.aConfirmer ||
+        preuve.base != BaseLegale.consentement) {
+      throw Exception('Impossible');
+    }
+    _contacts[index] = contact.avecStatut(
+      contact.statut,
+      consentement: Consentement(
+        date: preuve.date,
+        canal: preuve.canal,
+        texte: preuve.texte,
+        sansConfirmation: true,
+      ),
+      demandePrevue: false,
+    );
+    _journal?.noter(ActionAudit.contactEnregistre, contact.email);
+  }
+
   /// Pour les campagnes fictives : ce que le serveur mail remonte.
   void signaler(String id, StatutContact statut) {
     final index = _contacts.indexWhere((c) => c.id == id);
@@ -208,6 +231,7 @@ class ContactsFictifs implements ContactsRepository {
           date: c.date,
           canal: c.canal,
           texte: c.texte,
+          sansConfirmation: c.sansConfirmation,
           retrait: c.retrait ?? DateTime.now(),
         ),
       },

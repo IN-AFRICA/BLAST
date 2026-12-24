@@ -39,6 +39,10 @@ abstract interface class ContactsRepository {
   /// Renvoie l’e-mail qui demande de confirmer l’inscription.
   Future<void> demanderConfirmation(String id);
 
+  /// Rend joignable un contact qui n’a pas confirmé, sur la seule preuve de son
+  /// consentement.
+  Future<void> dispenserDeConfirmation(String id);
+
   Future<({List<AdresseBloquee> adresses, int total})> adressesBloquees(
     int page,
   );

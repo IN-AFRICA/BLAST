@@ -88,6 +88,44 @@ class ConfirmationsTest(ApiTest):
         self.assertEqual(Contact.objects.filter(joignable()).count(), 1)
         self.assertEqual((self.etat("aConfirmer"), self.etat("exception"), self.etat("recu")), (1, 1, 0))
 
+    def test_l_equipe_peut_se_passer_de_confirmation(self):
+        contact = self.inscrire(consentement={**PREUVE, "sans_confirmation": True})
+        self.assertIsNone(contact.confirmation_prevue_le)
+        self.assertTrue(Contact.objects.filter(joignable()).exists())
+        self.assertEqual((self.etat("aConfirmer"), self.etat("recu")), (0, 1))
+        # Une application plus ancienne n’envoie pas ce choix : il est gardé.
+        self.appeler("put", f"contacts/{contact.pk}", {"email": contact.email, "consentement": PREUVE})
+        self.assertTrue(self.appeler("get", f"contacts/{contact.pk}")["consentement"]["sans_confirmation"])
+        self.appeler("post", f"contacts/{contact.pk}/confirmation", statut=409)
+        self.appeler("delete", f"contacts/{contact.pk}/confirmation", statut=409)
+
+        lignes = [{"numero": 1, "email": "b@test.example"}]
+        preuve = {**PREUVE, "sans_confirmation": True}
+        demande = {"lignes": lignes, "consentement": preuve, "simulation": False}
+        self.assertTrue(self.appeler("post", "contacts/import", demande)["apercu"][0]["consentement"]["sans_confirmation"])
+        envoyer_demandes()
+        self.assertEqual(mail.outbox, [])
+        self.assertEqual(Contact.objects.filter(joignable()).count(), 2)
+
+        Suppression.objects.create(email="b@test.example", raison="desabonne")
+        self.assertEqual(Contact.objects.filter(joignable(), email="b@test.example").count(), 0)
+
+    def test_dispenser_un_contact_en_attente(self):
+        contact = self.inscrire()
+        self.appeler("delete", f"contacts/{contact.pk}/confirmation", statut=204)
+        envoyer_demandes()
+        self.assertEqual(mail.outbox, [])
+        self.assertEqual(self.etat("recu"), 1)
+        self.assertEqual(Entree.objects.latest("pk").action, "contactEnregistre")
+
+    def test_une_exception_ne_se_dispense_pas(self):
+        exception = {**PREUVE, "base": "clientExistant", "canal": ""}
+        donnees = {"email": "x@test.example", "consentement": {**exception, "sans_confirmation": True}}
+        self.appeler("post", "contacts", donnees, 400)
+        contact = self.inscrire(consentement=exception)
+        self.appeler("delete", f"contacts/{contact.pk}/confirmation", statut=409)
+        self.assertFalse(Contact.objects.filter(joignable()).exists())
+
     def test_sans_preuve_rien_n_est_demande(self):
         self.inscrire("a@test.example", consentement=None)
         Suppression.objects.create(email="c@test.example", raison="desabonne")

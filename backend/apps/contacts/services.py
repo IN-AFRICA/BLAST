@@ -12,7 +12,7 @@ from apps.audit.services import noter
 from common.erreurs import ErreurMetier
 from common.texte import email_valide, normaliser_email
 
-from .models import Consentement, Contact, Statut, Suppression, Tag
+from .models import BaseLegale, Consentement, Contact, Statut, Suppression, Tag
 from .selectors import a_confirmer
 
 CHAMPS = (
@@ -82,7 +82,8 @@ def _suivre_adresse(contact: Contact) -> None:
 def _suivre_confirmation(contact: Contact, consentement: dict | None) -> None:
     if consentement is None:
         contact.confirme_le = contact.confirmation_demandee_le = None
-    if contact.confirme_le or contact.statut != Statut.ACTIF or consentement is None:
+    inutile = consentement is None or consentement.get("sans_confirmation")
+    if contact.confirme_le or contact.statut != Statut.ACTIF or inutile:
         contact.confirmation_prevue_le = None
     elif not contact.confirmation_prevue_le and not contact.confirmation_demandee_le:
         contact.confirmation_prevue_le = timezone.now()
@@ -97,6 +98,16 @@ def demander_confirmation(auteur, contact: Contact) -> None:
     if not en_attente.exclude(recents).update(confirmation_prevue_le=maintenant, confirmation_essais=0):
         raise ErreurMetier("confirmationImpossible")
     noter(auteur, Action.CONFIRMATION_DEMANDEE, contact.email)
+
+
+@transaction.atomic
+def dispenser_de_confirmation(auteur, contact: Contact) -> None:
+    preuve = Consentement.objects.filter(contact=contact, actuel=True, base=BaseLegale.CONSENTEMENT)
+    en_attente = Contact.objects.filter(a_confirmer(), pk=contact.pk)
+    if not en_attente.exists() or not preuve.update(sans_confirmation=True):
+        raise ErreurMetier("confirmationImpossible")
+    Contact.objects.filter(pk=contact.pk).update(confirmation_prevue_le=None)
+    noter(auteur, Action.CONTACT_ENREGISTRE, contact.email)
 
 
 def confirmer(contact: Contact) -> None:
@@ -169,7 +180,7 @@ def importer(auteur, lignes: list[dict], consentement: dict | None, simulation: 
             **{champ: ligne.get(champ, "") for champ in CHAMPS},
         )
         contact.preparer_recherche()
-        if consentement and contact.statut == Statut.ACTIF:
+        if consentement and not consentement.get("sans_confirmation") and contact.statut == Statut.ACTIF:
             contact.confirmation_prevue_le = maintenant
         nouveaux.append(contact)
         noms_tags.append(ligne.get("tags", []))

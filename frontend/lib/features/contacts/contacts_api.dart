@@ -87,6 +87,10 @@ class ContactsApi implements ContactsRepository {
       _api.post('contacts/$id/confirmation');
 
   @override
+  Future<void> dispenserDeConfirmation(String id) =>
+      _api.delete('contacts/$id/confirmation');
+
+  @override
   Future<({List<AdresseBloquee> adresses, int total})> adressesBloquees(
     int page,
   ) async {
@@ -183,6 +187,7 @@ Contact _lire(Json json) => Contact(
       date: lireDate(c['date'])!,
       canal: c['canal'] as String,
       texte: c['texte'] as String,
+      sansConfirmation: c['sans_confirmation'] as bool? ?? false,
       retrait: lireDate(c['retrait']),
     ),
     _ => null,
@@ -215,4 +220,5 @@ Json? _ecrireConsentement(Consentement? c) => c == null
         'date': ecrireJour(c.date),
         'canal': c.canal,
         'texte': c.texte,
+        'sans_confirmation': c.sansConfirmation,
       };

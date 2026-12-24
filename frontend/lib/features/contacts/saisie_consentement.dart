@@ -26,6 +26,14 @@ class ConsentementController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Faux : la preuve suffit. Une exception se confirme toujours.
+  bool get confirmation => _confirmation || _base != BaseLegale.consentement;
+  bool _confirmation = true;
+  set confirmation(bool valeur) {
+    _confirmation = valeur;
+    notifyListeners();
+  }
+
   /// La preuve saisie, ou null s’il n’y en a pas. À lire une fois le formulaire
   /// validé.
   Consentement? get valeur => switch (_base) {
@@ -35,6 +43,7 @@ class ConsentementController extends ChangeNotifier {
       date: _date!,
       canal: base == BaseLegale.consentement ? canal.text.trim() : '',
       texte: texte.text.trim(),
+      sansConfirmation: !confirmation,
     ),
   };
 
@@ -43,6 +52,7 @@ class ConsentementController extends ChangeNotifier {
     texte.clear();
     _base = null;
     _date = null;
+    _confirmation = true;
     notifyListeners();
   }
 
@@ -116,7 +126,11 @@ class SaisieConsentement extends StatelessWidget {
                         RadioListTile(
                           value: choix,
                           title: Text(titre),
-                          subtitle: choix.base == base ? Text(detail) : null,
+                          subtitle:
+                              choix.base == base &&
+                                  (base == null || controller.confirmation)
+                              ? Text(detail)
+                              : null,
                         ),
                     ],
                   ),
@@ -151,6 +165,15 @@ class SaisieConsentement extends StatelessWidget {
                   helperMaxLines: 2,
                 ),
               ),
+              if (consentement) ...[
+                const SizedBox(height: Espace.xs),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: controller.confirmation,
+                  onChanged: (oui) => controller.confirmation = oui,
+                  title: Text(l10n.demanderDeConfirmer),
+                ),
+              ],
             ],
           ],
         );

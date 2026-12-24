@@ -68,7 +68,7 @@ Il faut MariaDB 10.5 ou plus. `deploy.sh` installe, met à jour, sauvegarde et p
 
 `notify@inkappi.com` envoie, `contact@inkappi.com` reçoit les réponses. `python manage.py verifier_envoi` contrôle la boîte et le domaine, et `--envoyer adresse` ajoute un message d’essai. Aucune campagne ne part tant que le domaine n’est pas vérifié.
 
-Une personne dont le consentement ou l’exception est enregistré, à la main ou par import, reçoit d’abord un e-mail qui lui demande de confirmer son inscription. Sans sa réponse, aucune campagne ne lui est envoyée : la loi permet d’écrire aux exceptions (client existant, adresse générale), mais Namecheap exige l’accord de chaque destinataire. La demande peut être renvoyée depuis la fiche, une fois par jour. Pendant une campagne, ces demandes prennent au plus la moitié de `ENVOIS_PAR_HEURE`.
+Une personne dont le consentement ou l’exception est enregistré, à la main ou par import, reçoit d’abord un e-mail qui lui demande de confirmer son inscription. Sans sa réponse, aucune campagne ne lui est envoyée : la loi permet d’écrire aux exceptions (client existant, adresse générale), mais Namecheap exige l’accord de chaque destinataire. La demande peut être renvoyée depuis la fiche, une fois par jour. Pour un consentement prouvé, l’équipe peut s’en passer, à l’ajout, à l’import ou depuis la fiche : `sans_confirmation` le garde avec la preuve. Une exception se confirme toujours. Pendant une campagne, ces demandes prennent au plus la moitié de `ENVOIS_PAR_HEURE`.
 
 Namecheap coupe un script qui dépasse la limite de son offre, comptée pour tout le domaine : 50 messages par heure en Stellar, 200 en Stellar Plus. `ENVOIS_PAR_HEURE` garde Blast en dessous.
 

@@ -125,6 +125,23 @@ class _Fiche extends ConsumerWidget {
     );
   }
 
+  Future<void> _dispenser(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final oui = await confirmer(
+      context,
+      titre: l10n.accepterSansConfirmationTitre,
+      message: l10n.accepterSansConfirmationMessage,
+      action: l10n.accepter,
+    );
+    if (!oui || !context.mounted) return;
+    await _agir(
+      context,
+      ref,
+      (contacts) => contacts.dispenserDeConfirmation(contact.id),
+      l10n.contactEnregistre,
+    );
+  }
+
   Future<void> _agir(
     BuildContext context,
     WidgetRef ref,
@@ -211,6 +228,8 @@ class _Fiche extends ConsumerWidget {
                   ],
                   if (contact.confirmeLe case final confirmeLe?)
                     (l10n.confirmation, dates.formatShortDate(confirmeLe))
+                  else if (consentement.sansConfirmation)
+                    (l10n.confirmation, l10n.confirmationNonDemandee)
                   else if (aConfirmer && contact.demandePrevue)
                     (l10n.confirmation, l10n.demandePrevue)
                   else if (contact.demandeLe case final demandeLe?
@@ -236,6 +255,13 @@ class _Fiche extends ConsumerWidget {
                         (contacts) => contacts.demanderConfirmation(contact.id),
                         l10n.demandePrevue,
                       ),
+                    ),
+                  if (aConfirmer &&
+                      consentement?.base == BaseLegale.consentement)
+                    ListTile(
+                      leading: const Icon(Icons.check_circle_outline),
+                      title: Text(l10n.accepterSansConfirmation),
+                      onTap: () => _dispenser(context, ref),
                     ),
                   ListTile(
                     leading: const Icon(Icons.unsubscribe_outlined),

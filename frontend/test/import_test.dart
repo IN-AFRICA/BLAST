@@ -245,6 +245,38 @@ void main() {
     expect(find.text('La demande va partir'), findsOneWidget);
   });
 
+  testWidgets('Importer sans demander de confirmation', (tester) async {
+    await ouvrir(tester, csv, const Size(360, 720));
+    await appuyer(tester, 'Continuer');
+    Future<void> toucher(String texte) async {
+      await tester.ensureVisible(find.text(texte));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(texte));
+      await tester.pumpAndSettle();
+    }
+
+    await toucher('Exception : client existant');
+    expect(find.text('Demander une confirmation par e-mail'), findsNothing);
+    await toucher('Oui, et je peux le prouver');
+    const detail = 'Chaque personne devra confirmer par e-mail.';
+    expect(find.text(detail), findsOneWidget);
+    await toucher('Demander une confirmation par e-mail');
+    expect(find.text(detail), findsNothing);
+
+    await toucher('Date du consentement');
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'Salon');
+    await tester.enterText(find.byType(TextFormField).last, 'J’accepte.');
+    await appuyer(tester, 'Vérifier');
+    await appuyer(tester, 'Importer 2 contacts');
+    await appuyer(tester, 'Voir les contacts');
+    await tester.tap(find.text('Zoé Essai'));
+    await tester.pumpAndSettle();
+    expect(find.text('Non demandée'), findsOneWidget);
+    expect(find.textContaining('Ne recevra aucune campagne'), findsNothing);
+  });
+
   testWidgets('Sans colonne d’adresses, on ne peut pas continuer', (
     tester,
   ) async {
