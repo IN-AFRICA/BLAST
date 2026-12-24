@@ -27,6 +27,41 @@ workflows:
     artifacts:
       - $CM_BUILD_DIR/frontend/build/ios/ipa/blast-ios.ipa
 
+  ios-testflight:
+    name: TestFlight (signé)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    working_directory: frontend
+    integrations:
+      app_store_connect: BUJITO_APP
+    environment:
+      <<: *outils
+      # Contient CERTIFICATE_PRIVATE_KEY, la clé du certificat de distribution.
+      groups:
+        - ios_signing
+    scripts:
+      - name: Trousseau
+        script: keychain initialize
+      - *paquets
+      - name: Signature
+        script: |
+          set -e
+          app-store-connect fetch-signing-files tech.inafrica.blast --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles --project ios/Runner.xcodeproj
+      - name: Compilation
+        script: |
+          flutter build ipa --release \
+            --build-number=$PROJECT_BUILD_NUMBER \
+            --export-options-plist=/Users/builder/export_options.plist \
+            --dart-define=API_URL=$API_URL
+    artifacts:
+      - $CM_BUILD_DIR/frontend/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+
   ios-simulateur:
     name: Simulateur iPhone
     instance_type: mac_mini_m2
