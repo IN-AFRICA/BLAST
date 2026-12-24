@@ -26,6 +26,7 @@ class VerifierEnvoiTest(TestCase):
         self.assertEqual(mail.outbox, [])
         self.verifier(envoyer="x@test.example")
         self.assertEqual(mail.outbox[0].to, ["x@test.example"])
+        self.assertEqual(mail.outbox[0].from_email, "IN AFRICA <notify@inkappi.com>")
 
     @override_settings(LIRE_RETOURS=True)
     def test_chaque_souci_est_nomme(self):

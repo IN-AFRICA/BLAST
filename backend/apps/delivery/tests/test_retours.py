@@ -107,6 +107,20 @@ class RetoursTest(CampagnePrete):
         self.assertEqual(Destinataire.objects.filter(etat="rebond").count(), 1)
         self.assertEqual(Evenement.objects.filter(type="rebond").count(), 1)
 
+    def test_port_993_bloque_la_boite_se_lit_par_le_143_chiffre(self):
+        for erreur in [ConnectionRefusedError(), TimeoutError()]:
+            with (
+                patch("apps.delivery.boite.imaplib.IMAP4_SSL", side_effect=erreur),
+                patch("apps.delivery.boite.imaplib.IMAP4") as simple,
+            ):
+                boite = simple.return_value
+                boite.__enter__.return_value = boite
+                boite.uid.return_value = ("OK", [b""])
+                self.assertEqual(relever(), 0)
+            noms = [appel[0] for appel in boite.method_calls]
+            self.assertLess(noms.index("starttls"), noms.index("login"))
+            self.assertTrue(boite.starttls.call_args.args[0].check_hostname)
+
     @override_settings(LIRE_RETOURS=True)
     def test_une_boite_injoignable_ne_bloque_pas_les_envois(self):
         chemin = "apps.delivery.boite.imaplib.IMAP4_SSL"

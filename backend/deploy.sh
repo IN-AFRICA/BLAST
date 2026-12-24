@@ -65,7 +65,14 @@ esac
 [ -n "$(valeur EXPEDITEUR_ADRESSE)" ] || echo "À VOIR  EXPEDITEUR_ADRESSE est vide : l’adresse postale manquera au bas des messages."
 
 etape "Dépendances"
-pip install --quiet --disable-pip-version-check --prefer-binary -r requirements.txt
+# L’hébergeur limite le nombre de fichiers : ni cache, ni copies compilées d’avance.
+PIP="pip install --quiet --disable-pip-version-check --prefer-binary --no-cache-dir --no-compile"
+if ! $PIP -r requirements.txt; then
+  printf '\nDossiers qui contiennent le plus de fichiers :\n'
+  du --inodes -d 2 "$HOME" 2>/dev/null | sort -rn | head -n 15 || true
+  echec "les dépendances ne sont pas installées. Si le message parle de quota, supprimez des fichiers inutiles, puis relancez."
+fi
+python -c 'import zoneinfo; zoneinfo.ZoneInfo("Africa/Lubumbashi")' 2>/dev/null || $PIP tzdata
 echo "Installées."
 
 etape "Vérification de Django"
@@ -122,7 +129,7 @@ SOUCIS=0
 controler() {
   local code
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$ADRESSE$1" || true)"
-  if [ "$code" = "$2" ]; then
+  if [ "$code" = "$2" ] || [ "$code" = "${3:-$2}" ]; then
     echo "OK      $ADRESSE$1"
   else
     echo "À VOIR  $ADRESSE$1 : $code au lieu de $2"
@@ -132,7 +139,8 @@ controler() {
 controler / 200
 controler /confidentialite 200
 controler /api/v1/contacts 401
-controler /.env 404
+# Refusé par Django, ou avant lui par le serveur de l’hébergeur.
+controler /.env 404 403
 
 [ "$MAILS" = 0 ] || printf '\nLes e-mails ne sont pas prêts : corrigez .env, puis « python manage.py verifier_envoi ».\n'
 if [ "$SOUCIS" = 1 ]; then

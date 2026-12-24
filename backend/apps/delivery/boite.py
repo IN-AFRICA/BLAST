@@ -13,13 +13,24 @@ _PAR_PASSAGE = 200
 _MOIS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
+def _ouvrir():
+    contexte = ssl.create_default_context()
+    hote, delai = settings.EMAIL_HOST, settings.EMAIL_TIMEOUT
+    try:
+        return imaplib.IMAP4_SSL(hote, ssl_context=contexte, timeout=delai)
+    except (ConnectionRefusedError, TimeoutError):
+        # Certains hébergeurs bloquent le port 993 en sortie : le 143, chiffré avant la connexion.
+        boite = imaplib.IMAP4(hote, timeout=delai)
+        boite.starttls(contexte)
+        return boite
+
+
 def relever() -> int:
     """Lit les avis de non-remise arrivés dans la boîte d’envoi.
 
     Les autres messages ne sont pas lus, et aucun n’est marqué comme lu ni supprimé.
     """
-    contexte = ssl.create_default_context()
-    with imaplib.IMAP4_SSL(settings.EMAIL_HOST, ssl_context=contexte, timeout=settings.EMAIL_TIMEOUT) as boite:
+    with _ouvrir() as boite:
         boite.login(settings.EMAIL_HOST_USER, settings.EMAIL_HOST_PASSWORD)
         boite.select("INBOX")
         depuis = timezone.now() - timedelta(days=_JOURS)

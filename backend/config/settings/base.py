@@ -1,5 +1,6 @@
 import os
 from datetime import timedelta
+from email.utils import formataddr
 from pathlib import Path
 
 import environ
@@ -136,7 +137,7 @@ EXPEDITEUR_ADRESSE = env("EXPEDITEUR_ADRESSE", default="")
 # Reçoit les réponses aux messages, et figure sur la page de confidentialité.
 CONTACT_EMAIL = env("CONTACT_EMAIL", default="contact@inkappi.com")
 EXIGER_DOMAINE_VERIFIE = env.bool("EXIGER_DOMAINE_VERIFIE", default=True)
-DEFAULT_FROM_EMAIL = EXPEDITEUR_EMAIL
+DEFAULT_FROM_EMAIL = formataddr((EXPEDITEUR_NOM, EXPEDITEUR_EMAIL))
 DOMAINE_RETOURS = env("DOMAINE_RETOURS", default="")
 # Lit les avis de non-remise dans la boîte d’envoi, avec les accès de EMAIL_URL.
 LIRE_RETOURS = env.bool("LIRE_RETOURS", default=False)
